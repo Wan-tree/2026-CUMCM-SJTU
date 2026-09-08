@@ -22,6 +22,9 @@ __pycache__/
 venv/
 .env
 
+# Executables
+*.exe
+
 # OS/editor
 .DS_Store
 Thumbs.db
