@@ -1,0 +1,6 @@
+## _Proof._ Note that the ergodic metric (7) can be written as _J_ E =
+
+B( _ti_ + _T_ , _x_ (·)) with B( _t_ , _x_ (·)) := _Q_<sup>�</sup> _k_ ∈K<sup>Λ</sup> _k ck_ ( _x_ (·), _t_ ) − φ _k_ � �2 with _ck_ ( _x_ (·), _t_ ) defined in Definition 4. Using this definition and converting _J_ E from Mayer to Lagrange form yields _J_ E = � _t_ 0<sup>_erg_</sup> _ti_ + _T L_ ( _x_ (·), _u_ , _t_ ) _dt_ with _L_ ( _x_ (·), _u_ , _t_ ) = _dtd_<sup>B(</sup><sup>_t_,</sup><sup>_x_(·))resultingin</sup> the expression in (18). Going back to Definition 4 and the ergodic open-loop problem (8) in Section IV-A, we note that condition (9) with CE in (19) is a contractive constraint applied in order to generate actions that sufficiently improve the cost between time steps. To see that this is true, one can rewrite (9) as
+
+
+since from (10), _u_<sup>_de f_</sup> _i_ ( _t_ ) ≡ _u_<sup>∗</sup> _i_ −1<sup>(</sup><sup>_t_)in[</sup><sup>_ti_,</sup><sup>_ti_−1 +</sup><sup>_T_].Thiscontrac-</sup> tive constraint directly proves that the integral � _t_ 0<sup>_erg_</sup> _t_<sup>M(</sup><sup>_x_(·),</sup><sup>_s_)</sup><sup>_ds_</sup> is bounded for _t_ →∞, which, according to Barbalat’s lemma found, e.g., in [91]–[93], guarantees asymptotic convergence, i.e., that _x_ (·) →Q _d_ or equivalently that _ck_ ( _x_ (·)) − φ _k_ → 0 as _t_ →∞. □
