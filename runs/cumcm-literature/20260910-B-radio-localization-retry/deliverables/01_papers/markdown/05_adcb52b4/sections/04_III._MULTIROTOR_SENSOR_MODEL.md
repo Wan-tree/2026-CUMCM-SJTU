@@ -1,0 +1,5 @@
+## III. MULTIROTOR SENSOR MODEL
+
+Sensor modeling is critical for successful information gathering; the sensor model dictates the quality of observations and therefore directly affects the accuracy of the target estimate. An inaccurate sensor model may result in poor planning decisions that place the robot in states where the target is less likely to be found or tracked. Here we present the hardware and software components of our sensor model and discuss its implementation.
+
+There are three main considerations in designing a sensor model for a multirotor UAV: 1) multipath propagation can cause erroneous observations in cluttered environments, 2) the sensor array must balance weight and quality of readings to maximize the number of useful observations and flight time, and 3) the rotors can cause electromagnetic interfere with a nearby antenna. We approach the first issue by remaining stationary during an observation and obtaining a bearingonly observation. The latter issues are overcome by our novel design of a two-point phased array system.
