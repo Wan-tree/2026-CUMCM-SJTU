@@ -1,0 +1,22 @@
+{
+  "q3_geometry.py": {
+    "original_file": "q3_geometry.py",
+    "original_sha256": "7ff18c0989d9e1746db25806e68f5aa5f489ae43e1a77dc6701d52f435f21845",
+    "source_run": "随机案例实验_20260911_v2_main01"
+  },
+  "q3_state.py": {
+    "original_file": "q3_state.py",
+    "original_sha256": "1a6fa1257be229fe91f66d1b56fda6e0a3cf9ce7d6146ba66e7b7f6492c75f50",
+    "source_run": "随机案例实验_20260911_v2_main01"
+  },
+  "q3_planner.py": {
+    "original_file": "q3_synthetic_planner.py",
+    "original_sha256": "17265679c6b6e8e3616051d525aad7e1106144a8d0ba66cd55104273b5a898b0",
+    "source_run": "随机案例实验_20260911_v2_main01"
+  },
+  "q3_policy.py": {
+    "original_file": "q3_benchmark_controller.py",
+    "original_sha256": "b3aac44ab2c900762a75de36bdef9743657b2531a1de75d93c52feb6279f4fb8",
+    "source_run": "随机案例实验_20260911_v2_main01"
+  }
+}
