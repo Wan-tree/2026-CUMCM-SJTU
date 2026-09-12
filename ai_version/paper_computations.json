@@ -1,0 +1,361 @@
+{
+  "scope": "Local computations and synthetic cases, not official scores",
+  "q3": {
+    "cases": 20,
+    "sources": 247,
+    "cleared_sources": 247,
+    "completed_cases": 20,
+    "all_audits_passed": true,
+    "time_s": 57502.011986,
+    "time_per_source_s": 232.80166795951416,
+    "case_time_mean_s": 2875.1005993,
+    "case_time_min_s": 2356.628347,
+    "case_time_max_s": 3245.989426,
+    "shortest_case": {
+      "seed": 8293107,
+      "source_count": 11,
+      "virtual_time_s": 2356.628347
+    },
+    "longest_case": {
+      "seed": 8293115,
+      "source_count": 15,
+      "virtual_time_s": 3245.989426
+    },
+    "case_time_per_source_min_s": 194.76059146666665,
+    "case_time_per_source_max_s": 300.6096703,
+    "fastest_case_per_source": {
+      "seed": 8293102,
+      "source_count": 15,
+      "virtual_time_s": 2921.408872,
+      "time_per_source_s": 194.76059146666665
+    },
+    "slowest_case_per_source": {
+      "seed": 8293116,
+      "source_count": 10,
+      "virtual_time_s": 3006.096703,
+      "time_per_source_s": 300.6096703
+    },
+    "costs_s": {
+      "movement": 43574.011975597474,
+      "measurement": 10470.0,
+      "channel_switch": 1950.0,
+      "clear_success": 1235.0,
+      "clear_failed": 273.0
+    },
+    "costs_per_source_s": {
+      "movement": 176.41300394978734,
+      "measurement": 42.388663967611336,
+      "channel_switch": 7.894736842105263,
+      "clear_success": 5.0,
+      "clear_failed": 1.105263157894737
+    },
+    "costs_pct": {
+      "movement": 75.7782388313759,
+      "measurement": 18.208058532889474,
+      "channel_switch": 3.3911856866413057,
+      "clear_success": 2.147750934872827,
+      "clear_failed": 0.4747659961297828
+    },
+    "counts": {
+      "measure": 2094,
+      "channel_switch": 1950,
+      "no_signal": 1417,
+      "direction": 677,
+      "clear": 338,
+      "clear_success": 247,
+      "clear_failed": 91
+    },
+    "error_models": {
+      "smooth": 16,
+      "hashed": 4
+    },
+    "distributions": {
+      "uniform": 20
+    },
+    "controller_wall_mean_s": 1.7643333299973165,
+    "controller_wall_max_s": 2.2034209999837913
+  },
+  "q4_normal20": {
+    "cases": 20,
+    "sources": 257,
+    "cleared_sources": 257,
+    "completed_cases": 20,
+    "all_audits_passed": true,
+    "time_s": 115413.720946,
+    "time_per_source_s": 449.08062624902726,
+    "case_time_mean_s": 5770.6860473,
+    "case_time_min_s": 3404.264622,
+    "case_time_max_s": 6584.856143,
+    "shortest_case": {
+      "seed": 8292115,
+      "source_count": 16,
+      "virtual_time_s": 3404.264622
+    },
+    "longest_case": {
+      "seed": 8292112,
+      "source_count": 10,
+      "virtual_time_s": 6584.856143
+    },
+    "case_time_per_source_min_s": 212.766538875,
+    "case_time_per_source_max_s": 658.4856143,
+    "fastest_case_per_source": {
+      "seed": 8292115,
+      "source_count": 16,
+      "virtual_time_s": 3404.264622,
+      "time_per_source_s": 212.766538875
+    },
+    "slowest_case_per_source": {
+      "seed": 8292112,
+      "source_count": 10,
+      "virtual_time_s": 6584.856143,
+      "time_per_source_s": 658.4856143
+    },
+    "costs_s": {
+      "movement": 86752.72094691888,
+      "measurement": 23040.0,
+      "channel_switch": 4207.0,
+      "clear_success": 1285.0,
+      "clear_failed": 129.0
+    },
+    "costs_per_source_s": {
+      "movement": 337.5592254743925,
+      "measurement": 89.64980544747081,
+      "channel_switch": 16.36964980544747,
+      "clear_success": 5.0,
+      "clear_failed": 0.5019455252918288
+    },
+    "costs_pct": {
+      "movement": 75.16673081488197,
+      "measurement": 19.962964378195554,
+      "channel_switch": 3.645147184855412,
+      "clear_success": 1.1133858170998823,
+      "clear_failed": 0.11177180576333448
+    },
+    "counts": {
+      "measure": 4608,
+      "channel_switch": 4207,
+      "no_signal": 3993,
+      "direction": 615,
+      "clear": 300,
+      "clear_success": 257,
+      "clear_failed": 43
+    },
+    "error_models": {
+      "smooth": 16,
+      "hashed": 4
+    },
+    "distributions": {
+      "mixed_random": 20
+    },
+    "controller_wall_mean_s": 3.4419748600004825,
+    "controller_wall_max_s": 7.484817100019427
+  },
+  "q4_extended100": {
+    "cases": 100,
+    "sources": 1359,
+    "cleared_sources": 1359,
+    "completed_cases": 100,
+    "all_audits_passed": true,
+    "time_s": 584110.238268,
+    "time_per_source_s": 429.8088581810154,
+    "case_time_mean_s": 5841.102382679999,
+    "case_time_min_s": 3213.343552,
+    "case_time_max_s": 7598.57018,
+    "shortest_case": {
+      "seed": 8290144,
+      "source_count": 16,
+      "virtual_time_s": 3213.343552
+    },
+    "longest_case": {
+      "seed": 8290133,
+      "source_count": 16,
+      "virtual_time_s": 7598.57018
+    },
+    "case_time_per_source_min_s": 200.833972,
+    "case_time_per_source_max_s": 603.6214244,
+    "fastest_case_per_source": {
+      "seed": 8290144,
+      "source_count": 16,
+      "virtual_time_s": 3213.343552,
+      "time_per_source_s": 200.833972
+    },
+    "slowest_case_per_source": {
+      "seed": 8290104,
+      "source_count": 10,
+      "virtual_time_s": 6036.214244,
+      "time_per_source_s": 603.6214244
+    },
+    "costs_s": {
+      "movement": 441497.2382718292,
+      "measurement": 114180.0,
+      "channel_switch": 20825.0,
+      "clear_success": 6795.0,
+      "clear_failed": 813.0
+    },
+    "costs_per_source_s": {
+      "movement": 324.86919666801265,
+      "measurement": 84.0176600441501,
+      "channel_switch": 15.323767476085356,
+      "clear_success": 5.0,
+      "clear_failed": 0.5982339955849889
+    },
+    "costs_pct": {
+      "movement": 75.58457451130356,
+      "measurement": 19.547679961673985,
+      "channel_switch": 3.5652516658071534,
+      "clear_success": 1.163307806442238,
+      "clear_failed": 0.1391860554286298
+    },
+    "counts": {
+      "measure": 22836,
+      "channel_switch": 20825,
+      "no_signal": 19681,
+      "direction": 3147,
+      "clear": 1630,
+      "clear_success": 1359,
+      "clear_failed": 271,
+      "near": 8
+    },
+    "error_models": {
+      "smooth": 70,
+      "hashed": 20,
+      "constant_plus": 5,
+      "constant_minus": 5
+    },
+    "distributions": {
+      "mixed_random": 60,
+      "outward_ring": 10,
+      "grid_nodes": 10,
+      "all_omni": 10,
+      "bearing_wrap": 10
+    },
+    "controller_wall_mean_s": 2.0134297419973883,
+    "controller_wall_max_s": 3.1859496000106446
+  },
+  "input_sha256": {
+    "q3_results.json": "a3afdb9ac6330476c97b4d0f104444cf24624df1ce35083e670eec7192ca08f2",
+    "q4_results.json": "33fdbe119203259b039847313b5487e52a7e1d11a0adf992cd485201e7f84e74",
+    "question2_results.json": "fae8c7a297bb09a86aca99e45521dc7caac60b5ae889eb3c79aa20a72b0f62b4",
+    "q4_geometry_results.json": "bba3bfa8e242695a5c9f25a6cc71e14f83daa55aa7da841a8829a800de43babf"
+  },
+  "claims": {
+    "q3.cases": "20",
+    "q3.sources": "247",
+    "q3.cleared_sources": "247",
+    "q3.completed_cases": "20",
+    "q3.time_s": "57502.01",
+    "q3.time_per_source_s": "232.80",
+    "q3.case_time_mean_s": "2875.10",
+    "q3.case_time_min_s": "2356.63",
+    "q3.case_time_max_s": "3245.99",
+    "q3.case_time_per_source_min_s": "194.76",
+    "q3.case_time_per_source_max_s": "300.61",
+    "q3.controller_wall_mean_s": "1.76",
+    "q3.controller_wall_max_s": "2.20",
+    "q3.time_s.precise": "57502.011986",
+    "q3.case_time_mean_s.precise": "2875.100599",
+    "q3.case_time_min_s.precise": "2356.628347",
+    "q3.case_time_max_s.precise": "3245.989426",
+    "q3.costs_s.movement": "43574.012",
+    "q3.costs_s.measurement": "10470.000",
+    "q3.costs_s.channel_switch": "1950.000",
+    "q3.costs_s.clear_success": "1235.000",
+    "q3.costs_s.clear_failed": "273.000",
+    "q3.costs_per_source_s.movement": "176.413",
+    "q3.costs_per_source_s.measurement": "42.389",
+    "q3.costs_per_source_s.channel_switch": "7.895",
+    "q3.costs_per_source_s.clear_success": "5.000",
+    "q3.costs_per_source_s.clear_failed": "1.105",
+    "q3.costs_pct.movement": "75.778",
+    "q3.costs_pct.measurement": "18.208",
+    "q3.costs_pct.channel_switch": "3.391",
+    "q3.costs_pct.clear_success": "2.148",
+    "q3.costs_pct.clear_failed": "0.475",
+    "q3.counts.measure": "2094",
+    "q3.counts.channel_switch": "1950",
+    "q3.counts.no_signal": "1417",
+    "q3.counts.direction": "677",
+    "q3.counts.clear": "338",
+    "q3.counts.clear_success": "247",
+    "q3.counts.clear_failed": "91",
+    "q4_normal20.cases": "20",
+    "q4_normal20.sources": "257",
+    "q4_normal20.cleared_sources": "257",
+    "q4_normal20.completed_cases": "20",
+    "q4_normal20.time_s": "115413.72",
+    "q4_normal20.time_per_source_s": "449.08",
+    "q4_normal20.case_time_mean_s": "5770.69",
+    "q4_normal20.case_time_min_s": "3404.26",
+    "q4_normal20.case_time_max_s": "6584.86",
+    "q4_normal20.case_time_per_source_min_s": "212.77",
+    "q4_normal20.case_time_per_source_max_s": "658.49",
+    "q4_normal20.controller_wall_mean_s": "3.44",
+    "q4_normal20.controller_wall_max_s": "7.48",
+    "q4_normal20.time_s.precise": "115413.720946",
+    "q4_normal20.case_time_mean_s.precise": "5770.686047",
+    "q4_normal20.case_time_min_s.precise": "3404.264622",
+    "q4_normal20.case_time_max_s.precise": "6584.856143",
+    "q4_normal20.costs_s.movement": "86752.721",
+    "q4_normal20.costs_s.measurement": "23040.000",
+    "q4_normal20.costs_s.channel_switch": "4207.000",
+    "q4_normal20.costs_s.clear_success": "1285.000",
+    "q4_normal20.costs_s.clear_failed": "129.000",
+    "q4_normal20.costs_per_source_s.movement": "337.559",
+    "q4_normal20.costs_per_source_s.measurement": "89.650",
+    "q4_normal20.costs_per_source_s.channel_switch": "16.370",
+    "q4_normal20.costs_per_source_s.clear_success": "5.000",
+    "q4_normal20.costs_per_source_s.clear_failed": "0.502",
+    "q4_normal20.costs_pct.movement": "75.167",
+    "q4_normal20.costs_pct.measurement": "19.963",
+    "q4_normal20.costs_pct.channel_switch": "3.645",
+    "q4_normal20.costs_pct.clear_success": "1.113",
+    "q4_normal20.costs_pct.clear_failed": "0.112",
+    "q4_normal20.counts.measure": "4608",
+    "q4_normal20.counts.channel_switch": "4207",
+    "q4_normal20.counts.no_signal": "3993",
+    "q4_normal20.counts.direction": "615",
+    "q4_normal20.counts.clear": "300",
+    "q4_normal20.counts.clear_success": "257",
+    "q4_normal20.counts.clear_failed": "43",
+    "q4_extended100.cases": "100",
+    "q4_extended100.sources": "1359",
+    "q4_extended100.cleared_sources": "1359",
+    "q4_extended100.completed_cases": "100",
+    "q4_extended100.time_s": "584110.24",
+    "q4_extended100.time_per_source_s": "429.81",
+    "q4_extended100.case_time_mean_s": "5841.10",
+    "q4_extended100.case_time_min_s": "3213.34",
+    "q4_extended100.case_time_max_s": "7598.57",
+    "q4_extended100.case_time_per_source_min_s": "200.83",
+    "q4_extended100.case_time_per_source_max_s": "603.62",
+    "q4_extended100.controller_wall_mean_s": "2.01",
+    "q4_extended100.controller_wall_max_s": "3.19",
+    "q4_extended100.time_s.precise": "584110.238268",
+    "q4_extended100.case_time_mean_s.precise": "5841.102383",
+    "q4_extended100.case_time_min_s.precise": "3213.343552",
+    "q4_extended100.case_time_max_s.precise": "7598.570180",
+    "q4_extended100.costs_s.movement": "441497.238",
+    "q4_extended100.costs_s.measurement": "114180.000",
+    "q4_extended100.costs_s.channel_switch": "20825.000",
+    "q4_extended100.costs_s.clear_success": "6795.000",
+    "q4_extended100.costs_s.clear_failed": "813.000",
+    "q4_extended100.costs_per_source_s.movement": "324.869",
+    "q4_extended100.costs_per_source_s.measurement": "84.018",
+    "q4_extended100.costs_per_source_s.channel_switch": "15.324",
+    "q4_extended100.costs_per_source_s.clear_success": "5.000",
+    "q4_extended100.costs_per_source_s.clear_failed": "0.598",
+    "q4_extended100.costs_pct.movement": "75.585",
+    "q4_extended100.costs_pct.measurement": "19.548",
+    "q4_extended100.costs_pct.channel_switch": "3.565",
+    "q4_extended100.costs_pct.clear_success": "1.163",
+    "q4_extended100.costs_pct.clear_failed": "0.139",
+    "q4_extended100.counts.measure": "22836",
+    "q4_extended100.counts.channel_switch": "20825",
+    "q4_extended100.counts.no_signal": "19681",
+    "q4_extended100.counts.direction": "3147",
+    "q4_extended100.counts.clear": "1630",
+    "q4_extended100.counts.clear_success": "1359",
+    "q4_extended100.counts.clear_failed": "271",
+    "q4_extended100.counts.near": "8"
+  }
+}

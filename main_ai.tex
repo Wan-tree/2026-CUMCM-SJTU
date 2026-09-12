@@ -1,273 +1,307 @@
-% ============================================================
-% 2026 全国大学生数学建模竞赛（CUMCM）电子版论文模板
-% 编译：XeLaTeX / latexmk
-% ------------------------------------------------------------
-% 1. 比赛写作主要修改本 main.tex；
-% 2. 图片全部放 figs/；源码和支撑材料放 support/；
-% 3. 【...】为模板占位内容，正式提交前必须全部替换或删除；
-% 4. 正式提交前运行：python tools/preflight.py
-% ============================================================
-
 \documentclass{cumcm2026}
 
-% BEGIN merged: commons/preamble.tex
-% ============================================================
-% 用户导言区：自己的宏、额外宏包统一放这里。
-% 不建议修改 cumcm2026.cls，避免比赛中误伤版式。
-% ============================================================
 \newcommand{\R}{\mathbb{R}}
 \newcommand{\E}{\mathbb{E}}
 \newcommand{\Var}{\operatorname{Var}}
 \newcommand{\Cov}{\operatorname{Cov}}
 \usepackage{tikz}
-% Keep Chinese support filenames in the CJK font instead of url's Latin font.
+\urlstyle{same}
 \renewcommand{\SupportFile}[2]{\item \texttt{\detokenize{#1}}：#2}
-% END merged: commons/preamble.tex
+
+\title{有界误差下无线电干扰源的定位与快速清除}
 
 
-\title{有界误差下无线电干扰源的定位与完整清除}
+% BEGIN COMPUTED CLAIMS
+\providecommand{\ClaimValue}[1]{\csname claim:#1\endcsname}
+\expandafter\def\csname claim:q3.case_time_max_s\endcsname{3245.99}
+\expandafter\def\csname claim:q3.case_time_max_s.precise\endcsname{3245.989426}
+\expandafter\def\csname claim:q3.case_time_mean_s\endcsname{2875.10}
+\expandafter\def\csname claim:q3.case_time_mean_s.precise\endcsname{2875.100599}
+\expandafter\def\csname claim:q3.case_time_min_s\endcsname{2356.63}
+\expandafter\def\csname claim:q3.case_time_min_s.precise\endcsname{2356.628347}
+\expandafter\def\csname claim:q3.case_time_per_source_max_s\endcsname{300.61}
+\expandafter\def\csname claim:q3.case_time_per_source_min_s\endcsname{194.76}
+\expandafter\def\csname claim:q3.cases\endcsname{20}
+\expandafter\def\csname claim:q3.cleared_sources\endcsname{247}
+\expandafter\def\csname claim:q3.completed_cases\endcsname{20}
+\expandafter\def\csname claim:q3.controller_wall_max_s\endcsname{2.20}
+\expandafter\def\csname claim:q3.controller_wall_mean_s\endcsname{1.76}
+\expandafter\def\csname claim:q3.costs_pct.channel_switch\endcsname{3.391}
+\expandafter\def\csname claim:q3.costs_pct.clear_failed\endcsname{0.475}
+\expandafter\def\csname claim:q3.costs_pct.clear_success\endcsname{2.148}
+\expandafter\def\csname claim:q3.costs_pct.measurement\endcsname{18.208}
+\expandafter\def\csname claim:q3.costs_pct.movement\endcsname{75.778}
+\expandafter\def\csname claim:q3.costs_per_source_s.channel_switch\endcsname{7.895}
+\expandafter\def\csname claim:q3.costs_per_source_s.clear_failed\endcsname{1.105}
+\expandafter\def\csname claim:q3.costs_per_source_s.clear_success\endcsname{5.000}
+\expandafter\def\csname claim:q3.costs_per_source_s.measurement\endcsname{42.389}
+\expandafter\def\csname claim:q3.costs_per_source_s.movement\endcsname{176.413}
+\expandafter\def\csname claim:q3.costs_s.channel_switch\endcsname{1950.000}
+\expandafter\def\csname claim:q3.costs_s.clear_failed\endcsname{273.000}
+\expandafter\def\csname claim:q3.costs_s.clear_success\endcsname{1235.000}
+\expandafter\def\csname claim:q3.costs_s.measurement\endcsname{10470.000}
+\expandafter\def\csname claim:q3.costs_s.movement\endcsname{43574.012}
+\expandafter\def\csname claim:q3.counts.channel_switch\endcsname{1950}
+\expandafter\def\csname claim:q3.counts.clear\endcsname{338}
+\expandafter\def\csname claim:q3.counts.clear_failed\endcsname{91}
+\expandafter\def\csname claim:q3.counts.clear_success\endcsname{247}
+\expandafter\def\csname claim:q3.counts.direction\endcsname{677}
+\expandafter\def\csname claim:q3.counts.measure\endcsname{2094}
+\expandafter\def\csname claim:q3.counts.no_signal\endcsname{1417}
+\expandafter\def\csname claim:q3.sources\endcsname{247}
+\expandafter\def\csname claim:q3.time_per_source_s\endcsname{232.80}
+\expandafter\def\csname claim:q3.time_s\endcsname{57502.01}
+\expandafter\def\csname claim:q3.time_s.precise\endcsname{57502.011986}
+\expandafter\def\csname claim:q4_extended100.case_time_max_s\endcsname{7598.57}
+\expandafter\def\csname claim:q4_extended100.case_time_max_s.precise\endcsname{7598.570180}
+\expandafter\def\csname claim:q4_extended100.case_time_mean_s\endcsname{5841.10}
+\expandafter\def\csname claim:q4_extended100.case_time_mean_s.precise\endcsname{5841.102383}
+\expandafter\def\csname claim:q4_extended100.case_time_min_s\endcsname{3213.34}
+\expandafter\def\csname claim:q4_extended100.case_time_min_s.precise\endcsname{3213.343552}
+\expandafter\def\csname claim:q4_extended100.case_time_per_source_max_s\endcsname{603.62}
+\expandafter\def\csname claim:q4_extended100.case_time_per_source_min_s\endcsname{200.83}
+\expandafter\def\csname claim:q4_extended100.cases\endcsname{100}
+\expandafter\def\csname claim:q4_extended100.cleared_sources\endcsname{1359}
+\expandafter\def\csname claim:q4_extended100.completed_cases\endcsname{100}
+\expandafter\def\csname claim:q4_extended100.controller_wall_max_s\endcsname{3.19}
+\expandafter\def\csname claim:q4_extended100.controller_wall_mean_s\endcsname{2.01}
+\expandafter\def\csname claim:q4_extended100.costs_pct.channel_switch\endcsname{3.565}
+\expandafter\def\csname claim:q4_extended100.costs_pct.clear_failed\endcsname{0.139}
+\expandafter\def\csname claim:q4_extended100.costs_pct.clear_success\endcsname{1.163}
+\expandafter\def\csname claim:q4_extended100.costs_pct.measurement\endcsname{19.548}
+\expandafter\def\csname claim:q4_extended100.costs_pct.movement\endcsname{75.585}
+\expandafter\def\csname claim:q4_extended100.costs_per_source_s.channel_switch\endcsname{15.324}
+\expandafter\def\csname claim:q4_extended100.costs_per_source_s.clear_failed\endcsname{0.598}
+\expandafter\def\csname claim:q4_extended100.costs_per_source_s.clear_success\endcsname{5.000}
+\expandafter\def\csname claim:q4_extended100.costs_per_source_s.measurement\endcsname{84.018}
+\expandafter\def\csname claim:q4_extended100.costs_per_source_s.movement\endcsname{324.869}
+\expandafter\def\csname claim:q4_extended100.costs_s.channel_switch\endcsname{20825.000}
+\expandafter\def\csname claim:q4_extended100.costs_s.clear_failed\endcsname{813.000}
+\expandafter\def\csname claim:q4_extended100.costs_s.clear_success\endcsname{6795.000}
+\expandafter\def\csname claim:q4_extended100.costs_s.measurement\endcsname{114180.000}
+\expandafter\def\csname claim:q4_extended100.costs_s.movement\endcsname{441497.238}
+\expandafter\def\csname claim:q4_extended100.counts.channel_switch\endcsname{20825}
+\expandafter\def\csname claim:q4_extended100.counts.clear\endcsname{1630}
+\expandafter\def\csname claim:q4_extended100.counts.clear_failed\endcsname{271}
+\expandafter\def\csname claim:q4_extended100.counts.clear_success\endcsname{1359}
+\expandafter\def\csname claim:q4_extended100.counts.direction\endcsname{3147}
+\expandafter\def\csname claim:q4_extended100.counts.measure\endcsname{22836}
+\expandafter\def\csname claim:q4_extended100.counts.near\endcsname{8}
+\expandafter\def\csname claim:q4_extended100.counts.no_signal\endcsname{19681}
+\expandafter\def\csname claim:q4_extended100.sources\endcsname{1359}
+\expandafter\def\csname claim:q4_extended100.time_per_source_s\endcsname{429.81}
+\expandafter\def\csname claim:q4_extended100.time_s\endcsname{584110.24}
+\expandafter\def\csname claim:q4_extended100.time_s.precise\endcsname{584110.238268}
+\expandafter\def\csname claim:q4_normal20.case_time_max_s\endcsname{6584.86}
+\expandafter\def\csname claim:q4_normal20.case_time_max_s.precise\endcsname{6584.856143}
+\expandafter\def\csname claim:q4_normal20.case_time_mean_s\endcsname{5770.69}
+\expandafter\def\csname claim:q4_normal20.case_time_mean_s.precise\endcsname{5770.686047}
+\expandafter\def\csname claim:q4_normal20.case_time_min_s\endcsname{3404.26}
+\expandafter\def\csname claim:q4_normal20.case_time_min_s.precise\endcsname{3404.264622}
+\expandafter\def\csname claim:q4_normal20.case_time_per_source_max_s\endcsname{658.49}
+\expandafter\def\csname claim:q4_normal20.case_time_per_source_min_s\endcsname{212.77}
+\expandafter\def\csname claim:q4_normal20.cases\endcsname{20}
+\expandafter\def\csname claim:q4_normal20.cleared_sources\endcsname{257}
+\expandafter\def\csname claim:q4_normal20.completed_cases\endcsname{20}
+\expandafter\def\csname claim:q4_normal20.controller_wall_max_s\endcsname{7.48}
+\expandafter\def\csname claim:q4_normal20.controller_wall_mean_s\endcsname{3.44}
+\expandafter\def\csname claim:q4_normal20.costs_pct.channel_switch\endcsname{3.645}
+\expandafter\def\csname claim:q4_normal20.costs_pct.clear_failed\endcsname{0.112}
+\expandafter\def\csname claim:q4_normal20.costs_pct.clear_success\endcsname{1.113}
+\expandafter\def\csname claim:q4_normal20.costs_pct.measurement\endcsname{19.963}
+\expandafter\def\csname claim:q4_normal20.costs_pct.movement\endcsname{75.167}
+\expandafter\def\csname claim:q4_normal20.costs_per_source_s.channel_switch\endcsname{16.370}
+\expandafter\def\csname claim:q4_normal20.costs_per_source_s.clear_failed\endcsname{0.502}
+\expandafter\def\csname claim:q4_normal20.costs_per_source_s.clear_success\endcsname{5.000}
+\expandafter\def\csname claim:q4_normal20.costs_per_source_s.measurement\endcsname{89.650}
+\expandafter\def\csname claim:q4_normal20.costs_per_source_s.movement\endcsname{337.559}
+\expandafter\def\csname claim:q4_normal20.costs_s.channel_switch\endcsname{4207.000}
+\expandafter\def\csname claim:q4_normal20.costs_s.clear_failed\endcsname{129.000}
+\expandafter\def\csname claim:q4_normal20.costs_s.clear_success\endcsname{1285.000}
+\expandafter\def\csname claim:q4_normal20.costs_s.measurement\endcsname{23040.000}
+\expandafter\def\csname claim:q4_normal20.costs_s.movement\endcsname{86752.721}
+\expandafter\def\csname claim:q4_normal20.counts.channel_switch\endcsname{4207}
+\expandafter\def\csname claim:q4_normal20.counts.clear\endcsname{300}
+\expandafter\def\csname claim:q4_normal20.counts.clear_failed\endcsname{43}
+\expandafter\def\csname claim:q4_normal20.counts.clear_success\endcsname{257}
+\expandafter\def\csname claim:q4_normal20.counts.direction\endcsname{615}
+\expandafter\def\csname claim:q4_normal20.counts.measure\endcsname{4608}
+\expandafter\def\csname claim:q4_normal20.counts.no_signal\endcsname{3993}
+\expandafter\def\csname claim:q4_normal20.sources\endcsname{257}
+\expandafter\def\csname claim:q4_normal20.time_per_source_s\endcsname{449.08}
+\expandafter\def\csname claim:q4_normal20.time_s\endcsname{115413.72}
+\expandafter\def\csname claim:q4_normal20.time_s.precise\endcsname{115413.720946}
+% END COMPUTED CLAIMS
+
 
 \begin{document}
-
-% ============================================================
-% 摘要专用页：电子版第一页必须是摘要页，且摘要原则上不超过一页
-% ============================================================
 \maketitle
 \begin{abstract}
-针对无线电干扰源位置、数量和有效接收半径未知，且示向度存在有界误差的情形，本文研究半径1800米目标圆域内的交会定位、第二检测点选择及全向源自动搜索清除。模型以几何可行域保存位置不确定性，将定位质量优化与完整发现、接收和清除条件相结合。
+\noindent\hspace*{2em}针对测向误差有界、接收半径未知及部分干扰源定向发射的定位清除问题，本文以观测约束确定源的可能位置，以几何覆盖判断接收和清除条件，并根据移动、检测及操作费用安排后续行动。
 
-针对问题一，将有界示向误差转化为半平面约束，通过交会定位构造凸多边形；证明区域直径可由顶点对最大距离求得，并给出直径圆域的覆盖判据。以可实现的等边三角形反例说明，区域直径不超过40米不足以保证单个20米圆完全覆盖。针对问题二，由首次成功接收给出的条件半径区间，证明保证第二次接收的测点集合恰为四个等半径圆盘的交集，并给出放弃该保证时无信号后验的解析界，据此建立第二次反馈后的最坏后验直径最小化模型，用观测角区间外包与空间网格加密求解。在首次位置为原点、示向度为$0^\circ$的离线算例中，保证接收域内的较优局部坐标为$(840,\pm550)$米，最坏后验直径上界约111.00米；允许一次无信号反馈后，$(930,\pm560)$米的目标值降至约98.74米，此时无信号意味着源位于距首次点102.74米以内。另以二圆覆盖半径建立面向后续清除的拓展指标。
+针对问题一，将每次示向转换为两个半平面，求交得到定位区域，通过顶点对求区域直径，再检验直径端点的中点能否作为覆盖圆心。构造直径为36米的可实现三角形，其最小包围圆半径为20.7846米，说明区域直径不超过40米并不足以保证一次清除。
 
-针对问题三，采用七责任区自由停靠搜索、保留位置不确定性的联合开放路线、主动测向与完整光学覆盖策略，并以圆心收缩和统一补测额度维持完成后备。证明1130米外围站构型覆盖目标圆域，首次发现后至多六次圆心补测可将保证半径降至19.5米以内；在每源12次额外检测、至多六次光学操作下，正常混合路径的有效动作总数不超过428次。有限情景评分用于改善费用选择，完整发现、接收和清除由独立几何条件保证。本文报告离线几何算例与实现核对结果，官方三次测试成绩及问题四尚待补充。
+针对问题二，利用首次成功接收推得接收半径随候选位置变化的条件下界，定义保证第二次接收的测点集合；当首次环扇形未被目标圆裁切时，将该集合化为四个圆盘的交集。在其中按最坏后验直径选点，以连续观测角区间的几何外包计算目标上界。标准算例得到第二测点$(840,\pm550)$米，对应上界111.00米；结果限定于所搜索的有限候选，不作连续全域最优性声明。
 
-\keywords{有界误差\quad 交会定位\quad 鲁棒选点\quad 区域覆盖\quad 在线调度}
+针对问题三，以七个责任区保证全向源的完整搜索，根据位置不确定性构造带权任务距离，证明其三角性质及节点压缩误差界。源内采用主动测向和少量光学点覆盖，并保留圆心补测的完成方法。六次圆心补测可将初始包围圆半径缩至11.7314米。20个本地合成案例中247个源全部清除，平均每源虚拟时间为\ClaimValue{q3.time_per_source_s}秒。
+
+针对问题四，以21站的连续覆盖保证任意发射方向下均可发现源；推导测点对在正反馈或双负反馈下的距离收缩界，结合额外单测的费用估计和有向任务排序安排检测与清除。20个正常案例和100个扩展案例分别清除257个和1359个源，平均每源虚拟时间为\ClaimValue{q4_normal20.time_per_source_s}秒和\ClaimValue{q4_extended100.time_per_source_s}秒。本文给出几何证明、具体数值、逐项费用和可运行程序；性能统计均来自本地合成环境。
+\keywords{有界测向误差\quad 几何定位\quad 保证接收域\quad 任务距离\quad 定向源清除}
 \end{abstract}
-
-% 此标签供提交前检查脚本验证“摘要只占第一页”。不要删除。
 \phantomsection\label{cumcm:body-start}
 
-% CUMCM 正文不要目录，直接开始正文。
+\section{问题与求解安排}
+干扰源位于半径1800米的圆域内。20个频道各至多对应一个固定源，源总数为10至16；每个源的接收半径在1000至1500米之间固定不变。有效示向误差不超过$1^\circ$，同点重复检测不改变该点误差。机器狗以5米/秒移动，检测、换台、失败光学操作和成功清除分别耗时5、1、3和5秒。可见源距离不超过5米时返回近距离提示，不提供示向度；20米内可以光学清除。第四问还包含发射方向未知的半平面定向源。
 
-% ============================================================
-% 一、问题重述
-% ============================================================
-\section{问题重述}
+四问按实际计算的先后关系处理。第一问从多次示向求定位区域，区分区域直径与固定圆心的覆盖半径。第二问在首次接收信息下选择下一测点：先证明一定能接收，再计算各可能示向下的剩余区域，按最坏直径选点。第三问将这些几何计算用于多频道搜索、定位和清除，解决下一任务与下一动作的选择。第四问重新处理定向源的负反馈，并给出全部发现和有限次清除的条件。
 
-\subsection{问题背景}
-无线电干扰源的定位通常包括初步监测、区域排查和精准定位三个阶段。固定监测站、移动监测车或无人机可以完成大范围信号采集并确定干扰源的大致分布区域，但受环境遮挡、发射功率和设备灵敏度等因素影响，干扰源的最终确认与清除仍需在目标区域内进行近距离排查。传统人工排查方式耗时较长，且在危险环境中存在人员安全风险，因此有必要研究能够自主完成搜索、定位和清除任务的机器狗系统。
+搜索中尚未发现的频道不能直接视为无源，某个已发现源也不能因数值计算得到空集而被判为不存在。本文分别保存观测所限定的位置集合、已完成的搜索区域和剩余检测次数；费用估计只用于选择行动，停止条件由完整排除或成功清除给出。
 
-本题的目标区域为以原点为圆心、半径为$1800\,\mathrm{m}$的圆域，共设置20个候选频道，每个频道至多对应一个干扰源。不同干扰源的频道互不相同，且信号互不干扰。干扰源分为全向和定向两类：全向源在各方向均匀辐射；定向源仅在其定向方向两侧各$90^\circ$的范围内辐射。各源的有效接收半径均位于$1000\sim1500\,\mathrm{m}$之间。
+\section{假设、符号与观测约束}
+\subsection{建模约定}
+按题设在二维平面内计算，测点坐标视为已知，不另设位置误差。同一频道的有效反馈来自同一个固定源，其位置、接收半径和发射方向在任务中不变。误差只采用给定的绝对界，不假设独立、同分布或正态分布。第三、四问用于路线和测点排序的有限权重是计算辅助量，不参与判定无源和保证清除的证明。
 
-机器狗只能在停止移动后进行检测。一次示向度测量或无信号确认耗时5秒，示向度相对于真实方位角存在不超过$1^\circ$的误差；切换检测频道耗时1秒，机器狗以$5\,\mathrm{m/s}$的速度沿直线移动。当机器狗与干扰源距离不超过20米时，可利用光学设备完成精确定位并实施清除；光学定位耗时3秒，成功清除还需2秒。因此，机器狗需要根据不断获得的检测结果动态更新干扰源的位置范围，并统筹检测点选择、频道扫描、移动路径和清除时机，在保证任务完整性的同时缩短总任务时间。
+控制器只读取接口给出的方向、近距离、无信号和清除结果。源真值只用于本地环境生成和运行结束后的独立检查。论文中的模拟结果不替代正式测试成绩。
 
-\subsection{问题提出}
-根据题目给出的设备特性、检测规则及任务要求，需要解决以下四个问题：
-\begin{enumerate}[
-  label=\textbf{问题\arabic*：},
-  leftmargin=*,
-  labelsep=0.8em
-]
-  \item 已知多个检测点的坐标及同一干扰源在各点的示向度，在考虑示向度有界误差的条件下，利用交会定位法构造干扰源的多边形定位区域，设计计算该区域直径的算法，并判断以该区域直径为直径的圆域能否完全覆盖定位区域。
-  \item 已知某全向干扰源在一个检测点处的示向度，根据第一次观测形成的位置不确定区域，确定第二个检测点应满足的几何与信号接收条件，给出第二个检测点的候选区域，并制定能够改善交会定位效果的选点策略。
-  \item 假设目标区域内仅存在全向干扰源，干扰源总数为10至16个，但具体数量及所占频道未知。机器狗从原点出发，测向机初始处于频道1。需要建立机器狗自主搜索、频道检测、位置更新、路径移动及光学清除的一体化策略，在保证全部干扰源均被清除的前提下尽可能缩短任务总时间；同时通过模拟器开展演练和三次正式测试，统计干扰源清除比例、平均定位清除时间及程序运行时间，并保存相应测试日志。
-  \item 在目标区域内同时存在全向和定向干扰源的条件下，干扰源总数仍为10至16个，但各源的类型、定向源数量及定向方向均未知。需要处理定向辐射造成的无信号歧义，在问题三模型的基础上重新设计搜索、辨识、定位和清除策略，并利用模拟器演练及正式测试评价策略的完整性与时效性。
-\end{enumerate}
-
-% ============================================================
-% 二、问题分析
-% ============================================================
-\section{问题分析}
-
-各子问题共享有界测向误差形成的几何可行域，但决策目标逐步由区域计算转为主动观测和完整清除。模型分别处理观测相容性、行动可行性和费用选择，以便追溯每一步行动的依据。
-
-\subsection{问题一分析}
-问题一的核心是将测向误差引起的位置不确定性转化为可计算的几何区域。单次有效示向度对应一个张角为$2^\circ$的闭角域，多次观测的角域交集由有限个半平面共同确定。交集非空、有界且具有内部时为凸多边形，其直径可归结为有限顶点之间的最远距离。圆域覆盖则需要额外判定：直径控制的是区域内点对的距离，而清除能力取决于所有可能位置到同一选定中心的距离，两者不能直接等同。
-
-\subsection{问题二分析}
-第一次示向度主要约束源的方向，沿该方向的距离仍不确定；同时，这次成功接收给出接收半径的下界，越远的源半径下界越大。第二点需要通过侧向位移改善交会角度，因此本文先由该条件半径推导精确的保证接收域，再考察放弃接收保证的代价：无信号反馈只可能来自紧邻首次检测点的源，其剩余位置范围可以解析界定。两种情形统一以第二次所有相容反馈下的最大后验直径为目标选点，并通过连续观测角外包避免有限角度采样遗漏不利反馈。二圆覆盖用于衡量后续少量清除的可行性，作为主模型的扩展。
-
-\subsection{问题三分析}
-源数量与占用频道未知，使问题三同时包含发现、定位、清除和路线排序。只优化已发现源会遗漏尚未检测到的频道，固定扫描完所有站点再定位又可能增加移动。本文用七个有完整覆盖保证的责任区组织发现，并将责任区搜索与已发现源服务联合排序。源内先比较完整光学覆盖与圆心后备，再选择主动测点；每次采用真实反馈更新状态，同时保留足够测量次数执行后备，以控制启发式预测不准确时的完成风险。
-
-% ============================================================
-% 三、模型假设
-% ============================================================
-\section{模型假设}
-以下约定用于问题一至三；路线评分的附加假设仅在其适用环节使用。
-\begin{enumerate}[
-  label=\textbf{假设\arabic*：},
-  leftmargin=*,
-  labelsep=0.8em
-]
-  \item 输入观测均对应同一固定干扰源，检测点坐标按题设平面坐标系给定；题目未提供坐标误差，故不额外引入位置扰动；
-  \item 有效示向度满足题设$\pm1^\circ$误差界，不额外假设误差的分布形式或独立性；
-  \item 按题设忽略高度差，以二维欧氏距离度量定位区域的大小；
-  \item 问题一的多边形按测向角域交集定义；问题二、三另叠加接收距离和目标圆域约束；
-  \item 每个全向源的接收半径在整个任务中固定，且位于1000至1500米之间；不将多次接收事件解释为独立随机试验；
-  \item 问题三仅在路线代理中采用位置面积均匀、固定接收半径均匀的辅助权重模型，角误差仍只作为有界约束，不赋予已校准的似然；发现、接收和清除证明均不依赖该权重。
-\end{enumerate}
-
-% ============================================================
-% 四、符号说明
-% ============================================================
-\section{符号说明}
-为便于后文表述，定义主要符号如\cref{tab:symbols}所示，其余局部符号在首次出现时说明。
-
-\begin{table}[htbp]
-  \centering
-  \caption{主要符号及含义}
-  \label{tab:symbols}
-  \begin{tabularx}{0.90\textwidth}{cXc}
-    \toprule
-    符号 & 含义 & 单位 \\
-    \midrule
-    $n,m$ & 有效测向观测数、定位区域极点数 & -- \\
-    $\bm{s}_i,\theta_i$ & 第$i$个检测点坐标及其示向度 & 米、度 \\
-    $\delta$ & 示向度误差的绝对值上界，取$1^\circ$ & 度 \\
-    $P,\bm{v}_j$ & 交会定位可行域及其第$j$个顶点 & --、米 \\
-    $D,\bm{c},R_c$ & 区域直径、直径端点中点及该中心的覆盖半径 & 米 \\
-    $\mathcal D,F_j,\widehat F_j$ & 源目标圆域、相容位置集合及其保守外包 & -- \\
-    $\delta_e$ & 问题三包含舍入保护的误差半宽，取$1.005^\circ$ & 度 \\
-    $r,L$ & 接收半径的下界1000米与上界1500米 & 米 \\
-    $a,b$ & 第二点相对首次示向的沿向、侧向位移 & 米 \\
-    $\mathcal C,\mathcal C_{\rm ext}$ & 精确保证接收域、允许无信号的两圆候选域 & -- \\
-    $\rho_{\max}$ & 与无信号反馈相容的最大首次距离 & 米 \\
-    $J_D,r_2$ & 第二次反馈后的最坏后验直径、最小二圆覆盖半径 & 米 \\
-    $R_j,C_j=(\bm c_j,r_j)$ & 固定接收半径、源的保证包围圆 & 米 \\
-    $T,C_{\rm fb},C_{\rm clr}$ & 总任务时间、圆心后备及完整清除费用上界 & 秒 \\
-    $M,K$ & 每源额外检测上限、光学尝试上限 & 次 \\
-    \bottomrule
-  \end{tabularx}
+\begin{table}[!htbp]
+\centering\small
+\caption{主要符号}
+\label{tab:symbols}
+\begin{tabularx}{0.94\textwidth}{cXc}
+\toprule 符号 & 含义 & 单位\\\midrule
+$\mathcal D$ & 半径1800米的目标圆域 & --\\
+$\bm s_i,\theta_i$ & 第$i$次测点及有效示向度 & 米、度\\
+$\delta,\delta_e$ & 题设误差半宽$1^\circ$及实现保护半宽$1.005^\circ$ & 度\\
+$F_j,\widehat F_j$ & 频道$j$的相容位置集及其保守外包 & --\\
+$R_j$ & 源$j$固定但未知的接收半径 & 米\\
+$D(P),r(P,\bm c)$ & 区域直径、给定中心的覆盖半径 & 米\\
+$\mathcal C$ & 保证第二次接收的测点集合 & --\\
+$C=(\bm c,r),n(r)$ & 保证包围圆、完成圆心补测所需次数 & 米、次\\
+$d_\mu(i,j),c_{ij}$ & 带权任务距离、有向任务费用估计 & 米、秒\\
+$L_{\rm move},T$ & 总移动距离、总虚拟时间 & 米、秒\\
+$N_m,N_s,N_f,N_c$ & 检测、换台、清除失败及成功次数 & 次\\
+\bottomrule
+\end{tabularx}
 \end{table}
 
-% ============================================================
-% 五、数据与预处理
-% ============================================================
-\section{数据与预处理}
+设$\bm u_\theta=(\cos\theta,\sin\theta)$。在测点$\bm s$取得示向$\theta$，意味着源处于从$\bm s$出发、方向为$\theta\pm\delta$的角域。问题一只按题目要求求角域交集；后续问题再加入目标圆域、接收距离以及清除反馈约束。计算中始终区分真实相容集与多边形外包：外包可以保留额外位置，但必须包含每个与已知反馈相容的位置。
 
-\subsection{数据来源与说明}
-问题一以检测点坐标与同一干扰源的有效示向度为输入，不需要外部统计数据。题面没有给出一组固定观测数值，本文通过自建几何算例验证通用算法。算例的构造方法、全部输入和计算结果见第\ref{sec:question1}节及支撑材料；所引用文献用于说明几何性质与算法背景，不作为观测数据来源。
 
-问题二使用标准化首次观测进行离线几何计算，保存空间网格、角度外包精度及各候选点指标。问题三的模型以v6策略说明和项目当前生产配置为依据，程序运行时只读取公开接口反馈。本稿未取得当前版本的官方三次测试成绩及加密日志；已有二圆热力图仅作为问题二拓展的离线证据，不充当问题三测试数据。
-
-\subsection{缺失值与异常值处理}
-仅将有限数值的检测点坐标及有效示向度输入角域模型。“无信号”和“近距离无法获得示向度”具有不同的物理含义，不能用平均角度或插值补全。若角域交集为空，应核查频道对应关系、角度单位、数据记录和误差界，不能任意删除约束以获得表面上的可行结果。
-
-\subsection{角度与坐标预处理}
-将示向度按$360^\circ$取模后转换为弧度，用正弦和余弦表示方向。坐标保持米为单位，不对横纵坐标分别作极差标准化，以免改变角度与欧氏距离。必要时可以统一平移、旋转或按同一比例缩放两个坐标轴，并同步变换观测方向及距离容差，最后将计算结果还原到原坐标系。
-
-% ============================================================
-% 六、模型建立与求解
-% ============================================================
-\section{模型建立与求解}
-
-\subsection{问题一：交会定位区域的直径与圆域覆盖}
+\section{问题一：定位区域的直径与圆覆盖}
 \label{sec:question1}
+问题一的程序接收同一干扰源的观测表$\{(x_i,y_i,\theta_i)\}_{i=1}^n$，输出定位区域的状态、顶点、直径及直径圆覆盖判定。计算顺序为“生成角域约束—求交并检查状态—枚举最远顶点—验证覆盖”。区域直径用于衡量位置不确定性的尺度，覆盖检验则决定一个清除位置能否照顾到全部可能源位置；这两个输出分别进入后续选点和清除决策。
 
-\subsubsection{测向误差的半平面表示}
-设$n\geq1$个检测点为$\bm{s}_i=(x_i,y_i)^{\mathsf T}$，对同一固定干扰源测得有效示向度$\theta_i$；无信号或近距离无法返回示向度的观测不构成角度约束。题设的圆周角误差界$\delta=1^\circ$是确定性的，不附带分布或独立性假设，因此同一地点重复测量并不能缩小该界。
-
-记$\alpha_i=\theta_i-\delta$、$\beta_i=\theta_i+\delta$。未知源位置记为$\bm{p}=(x,y)^{\mathsf T}$。真实位置必落在以$\bm{s}_i$为顶点、张角$2\delta$的闭角域$W_i$内，而该角域由两个半平面确定。将$n$次观测的$2n$条半平面不等式按行排成约束矩阵$A\in\R^{2n\times 2}$与右端$\bm{b}\in\R^{2n}$，交会定位区域为
+\subsection{输入转换：每次示向度生成两个半平面}
+设$\bm{s}_i=(x_i,y_i)^{\mathsf T}$，$\delta=1^\circ$，并记
+$\alpha_i=\theta_i-\delta$、$\beta_i=\theta_i+\delta$。
+程序的\texttt{halfplanes}函数将每次有效示向度转换为
 \begin{equation}
-\begin{split}
- P&=\bigcap_{i=1}^{n}W_i=\{\bm{p}\in\R^2:A\bm{p}\leq\bm{b}\},\\
- A_{2i-1,:}&=(\sin\alpha_i,-\cos\alpha_i),\quad
- b_{2i-1}=A_{2i-1,:}\bm{s}_i,\\
- A_{2i,:}&=(-\sin\beta_i,\cos\beta_i),\quad
- b_{2i}=A_{2i,:}\bm{s}_i,
-\end{split}
+\begin{aligned}
+ (\sin\alpha_i,-\cos\alpha_i)(\bm{g}-\bm{s}_i)&\le0,\\
+ (-\sin\beta_i,\cos\beta_i)(\bm{g}-\bm{s}_i)&\le0.
+\end{aligned}
 \label{eq:q1-halfplanes}
 \end{equation}
-其中每行法向量均为单位向量。因$2\delta=2^\circ<180^\circ$，这两条不等式同时排除了检测点后方的反向区域；采用正弦、余弦而非斜率，则$0^\circ$与$360^\circ$附近的跨界无需特殊处理。半平面是闭凸集，凸集的交集仍为凸集\cite{boyd2004}，故$P$为闭凸多面集：非空、有界且有内点时为凸多边形，也可能退化为线段或单点；交集为空说明各次观测互不相容，交集无界则仅凭这些角度无法给出有限直径。为保持区域闭合，$P$保留了角域顶点，即检测点自身。成功返回示向度还意味着源到检测点的距离大于5米且不超过接收半径，本问按题目交会定位示意图只使用角域交集；接收半径与目标圆域的耦合放在问题二。
+因此$n$次观测形成$2n$条线性不等式，定位区域为
+$P=\{\bm{g}:A\bm{g}\le\bm{b}\}$。
+法向量均为单位向量，约束误差可以直接按米处理。正弦、余弦表示避免了竖直方向斜率不存在的问题，$359^\circ$附近的跨界也无须单独拼接角域。同一点的电磁误差固定，重复输入同一观测只会得到重复约束。
 
-\subsubsection{接收半径的条件相容区间}
-设各次观测取自同一全向源，其固定而未知的接收半径为$R\in[r,L]$，$r=1000$米、$L=1500$米。既然每次都返回了示向度，候选位置$\bm{p}$到各检测点的距离都不超过$R$，故相容半径区间为
+这里计算的是题面交会定位图所定义的角域交集，其边界为直线；半平面与凸集的基本性质见文献\cite{boyd2004}。后续定位还可叠加目标圆及接收距离约束，但加入圆弧后不能把新的物理相容集当成相同的多边形，直接套用未增补圆弧极值点的顶点算法。
+
+\subsection{求交计算：先检查空集和无界，再提取顶点}
+令第$j$条约束为$\bm{a}_j^{\mathsf T}\bm{g}\le b_j$。\texttt{region}函数枚举不平行的边界对；当
+$\Delta_{jk}=a_{jx}a_{ky}-a_{jy}a_{kx}\ne0$时，交点为
 \begin{equation}
- \max\Bigl\{r,\ \max_{1\leq i\leq n}\|\bm{p}-\bm{s}_i\|\Bigr\}
- \leq R\leq L ,
- \label{eq:q1-radius-interval}
+ \bm{v}_{jk}=\frac{1}{\Delta_{jk}}
+ \begin{pmatrix}b_j a_{ky}-a_{jy}b_k\\a_{jx}b_k-b_j a_{kx}\end{pmatrix}.
+ \label{eq:q1-intersection}
 \end{equation}
-它非空当且仅当$\max_i\|\bm{p}-\bm{s}_i\|\leq L$。检测点的位置约束了接收半径的下界：在远处仍被测到的源必然拥有较大的接收半径。第\ref{sec:question2}节用该性质扩大第二检测点的可行范围。
+将交点代回全部不等式，仅保留可行者。没有保留下来的交点时，还不能直接报告空集，例如平行带状区域没有顶点却非空。程序补查原点及原点到各边界的垂足；非空闭凸多面集到原点的最近点必为原点、某条边界垂足或边界交点，因此三类点全部不可行时才报告\texttt{empty}。
 
-将其与目标圆域、近距排除合并，得物理相容位置集
+对于非空区域，再检查
 \begin{equation}
- P_{\rm phys}=P\cap\mathcal D\cap
- \bigcap_{i=1}^{n}\{\bm{p}:5<\|\bm{p}-\bm{s}_i\|\leq L\}
- \subseteq P .
- \label{eq:q1-physical}
+ \mathcal K=\{\bm{d}:A\bm{d}\le0\}.
+ \label{eq:q1-recession}
 \end{equation}
-本问按题目交会定位示意图计算角域交集$P$，其直径与覆盖判定不依赖式\eqref{eq:q1-physical}；由包含关系，以$P$为准的直径是$P_{\rm phys}$直径的上界。$P_{\rm phys}$的边界可能包含圆弧，不能沿用仅针对多边形顶点的计算公式。
+若存在非零$\bm{d}\in\mathcal K$，任意可行点$\bm{g}$都满足
+$\bm{g}+t\bm{d}\in P$（$t\ge0$），故区域无界，返回\texttt{unbounded}。
+二维实现枚举各边界的正、反切向，并补充坐标轴方向，检验这些方向是否满足全部齐次不等式。确认有界后，\texttt{hull}函数对可行交点求单调链凸包，去除重复点和边上的中间点，得到逆时针顶点序列$V=(\bm{v}_1,\ldots,\bm{v}_m)$。单点和线段按退化凸包保留，不强行构造面积非零的多边形。
 
-\subsubsection{区域直径与直径圆域覆盖的判据}
-以下设$P$非空有界。称不能写成$P$中其他点凸组合的点为极点，记全部极点为$V=\{\bm{v}_1,\ldots,\bm{v}_m\}$，则$P$等于$V$的凸包$\operatorname{conv}(V)$。乘积集合$P\times P=\{(\bm{p},\bm{q}):\bm{p},\bm{q}\in P\}$紧，距离函数连续，故两点间距离的最大值存在。定义区域直径为
+\subsection{直径与覆盖：两次有限枚举即可完成判定}
+对非空有界的$P=\operatorname{conv}(V)$，直径由顶点对给出：
 \begin{equation}
- D=\max_{\bm{p},\bm{q}\in P}\|\bm{p}-\bm{q}\|_2
-   =\max_{1\leq j,k\leq m}\|\bm{v}_j-\bm{v}_k\|_2 .
+ \boxed{D=\max_{1\le j,k\le m}\|\bm{v}_j-\bm{v}_k\|_2.}
  \label{eq:q1-diameter}
 \end{equation}
-将$\bm{p},\bm{q}$写成极点的凸组合$\bm{p}=\sum_j\lambda_j\bm{v}_j$、$\bm{q}=\sum_k\mu_k\bm{v}_k$，其中权重$\lambda_j,\mu_k\ge0$且$\sum_j\lambda_j=\sum_k\mu_k=1$。对
-$\|\bm{p}-\bm{q}\|_2=\bigl\|\sum_{j,k}\lambda_j\mu_k(\bm{v}_j-\bm{v}_k)\bigr\|_2$
-用三角不等式，即得左端不超过右端；极点本身属于$P$，故两端相等。因此枚举全部顶点对即可得到全局直径，既不必在区域内部离散采样，也不能只比较某条选定的对角线。退化情形下，单点的直径为0，线段的直径为其长度。
-
-题目中的“圆覆盖”理解为包含圆周及内部的闭圆域。设$\bm{a},\bm{b}\in V$为实现直径的任意一对最远顶点，$\bm{c}=(\bm{a}+\bm{b})/2$为其连线中点，$B(\bm{c},D/2)$表示以$\bm{c}$为心、$D/2$为半径的闭圆盘。若另有半径为$D/2$、中心为$\bm{o}$的闭圆域覆盖$P$，由中线公式
+为说明枚举没有遗漏内部点，取
+$\bm{x}=\sum_j\lambda_j\bm{v}_j$、$\bm{y}=\sum_k\mu_k\bm{v}_k$，
+其中系数非负且分别和为1，则
 \begin{equation}
- \|\bm{a}-\bm{o}\|_2^2+\|\bm{b}-\bm{o}\|_2^2
- =\frac{D^2}{2}+2\|\bm{o}-\bm{c}\|_2^2
- \leq\frac{D^2}{2}
+ \|\bm{x}-\bm{y}\|
+ \le\sum_{j,k}\lambda_j\mu_k\|\bm{v}_j-\bm{v}_k\|
+ \le\max_{j,k}\|\bm{v}_j-\bm{v}_k\|.
 \end{equation}
-可得$\bm{o}=\bm{c}$：该半径下的圆心已由直径端点唯一确定，覆盖失败不能通过平移圆心补救。又闭圆域为凸集，覆盖全部顶点即覆盖其凸包，于是得到充要条件
+顶点本身属于$P$，所以该上界可以达到。程序的\texttt{diameter\_disk}函数同时返回最远点$\bm{a},\bm{b}$及中点$\bm{c}=(\bm{a}+\bm{b})/2$。
+
+题目中的覆盖圆按闭圆盘理解。若半径$D/2$的某个圆盘能够覆盖$P$，其圆心只能是$\bm{c}$：设另一个中心为$\bm{o}$，由
 \begin{equation}
- \boxed{\quad P\subseteq B(\bm{c},D/2)
- \quad\Longleftrightarrow\quad
- R_c:=\max_{1\leq j\leq m}\|\bm{v}_j-\bm{c}\|_2\leq D/2,\quad}
+ \|\bm{a}-\bm{o}\|^2+\|\bm{b}-\bm{o}\|^2
+ =\frac{D^2}{2}+2\|\bm{o}-\bm{c}\|^2\le\frac{D^2}{2}
+\end{equation}
+立即得到$\bm{o}=\bm{c}$。圆盘又是凸集，覆盖全部顶点就覆盖其凸包，因此第二次枚举只需计算
+\begin{equation}
+ R_c=\max_j\|\bm{v}_j-\bm{c}\|,
+ \qquad \boxed{P\subseteq B(\bm{c},D/2)\iff R_c\le D/2.}
  \label{eq:q1-coverage}
 \end{equation}
-等价于各顶点满足$(\bm{v}_j-\bm{a})^{\mathsf T}(\bm{v}_j-\bm{b})\leq0$。该判据回答的是“是否存在直径为$D$的覆盖圆域”，而不只是检验某个随意选定的圆心。
+若判定失败，平移同样大小的圆盘也不能补救。
 
-覆盖条件并非总能成立。边长为$\ell$的等边三角形直径为$\ell$，以任一边为直径的圆域半径为$\ell/2$，而第三个顶点到该边中点的距离为$\sqrt{3}\ell/2>\ell/2$；其最小覆盖圆半径为$\ell/\sqrt{3}$，因为重心可达到该半径，而任意中心到三个顶点的平方距离的均值等于$\ell^2/3$加上该中心到重心的平方距离，最大距离不可能更小。
+求交点共需$O(n^2)$次二元方程求解，每点检查$2n$条约束，总时间为$O(n^3)$；顶点对和覆盖检查分别为$O(m^2)$、$O(m)$。少量测向观测下直接枚举便于核验，程序未用区域内随机点替代极值计算。实现的距离容差为$10^{-7}$米、平行行列式阈值为$10^{-12}$；近乎平行且交点极远的病态输入需提高数值精度，这些舍入容差不改变题设的$1^\circ$误差界。
 
-\subsubsection{半平面求交与算法实现}
-令$k=2n$，以边界交点枚举作为可复现的基础算法。
-\begin{enumerate}[label=\arabic*)]
- \item 构造约束并求交点。按\cref{eq:q1-halfplanes}生成$k$个半平面，枚举不平行的边界直线对，解对应的二元线性方程组，保留满足全部约束的交点。
- \item 判定可行性。除上述交点外，还检查原点及其在各条边界直线上的正交投影：非空闭凸集到原点的最近点必为原点、某条边界上的垂足或边界交点，三类候选点均不可行时交集为空。仅凭“没有边界交点”不能判空，平行带状区域即为反例。
- \item 判定有界性。检查衰退锥$C=\{\bm{d}:A\bm{d}\leq0\}$：存在非零$\bm{d}\in C$时，任一可行点沿$\bm{d}$均可无限延伸，区域无界。二维实现检查各边界的正、反切向并补充坐标轴方向，因为非全平面的二维多面锥必有边界射线。
- \item 提取顶点并求直径。对保留的交点用单调链凸包算法去除重复点与共线中间点，得到逆时针排列的极点，再按\cref{eq:q1-diameter}枚举顶点对求$D$及一对端点$\bm{a},\bm{b}$。
- \item 判定覆盖。取$\bm{c}=(\bm{a}+\bm{b})/2$，按\cref{eq:q1-coverage}比较$R_c$与$D/2$。
-\end{enumerate}
+\subsection{完整算例：从观测表算到覆盖结果}
+题目没有给定第一问的数值观测表，以下采用可复现几何算例。先输入两次正交观测
+$(-500,0,0^\circ)$和$(0,-500,90^\circ)$，令$t=\tan1^\circ$，其约束化为
+\begin{equation}
+ |y|\le t(x+500),\qquad |x|\le t(y+500).
+\end{equation}
+程序保留的四个顶点按环绕顺序为
+\begin{equation}
+ \begin{pmatrix}
+ -8.877167& 8.572581\\
+ -8.577806&-8.577806\\
+  8.572581&-8.877167\\
+  8.882578& 8.882578
+ \end{pmatrix}\ {\rm m}.
+ \label{eq:q1-worked-vertices}
+\end{equation}
+最远点为第2、4个顶点，因此
+\begin{equation}
+ \begin{aligned}
+ D&=\sqrt{2}(8.8825784476+8.5778062982)=24.69271291\ \mathrm{m},\\
+ \bm{c}&=(0.15238607,0.15238607)\ \mathrm{m}.
+ \end{aligned}
+\end{equation}
+代回四个顶点得$R_c=12.34635646=D/2$米，故本例可以覆盖。
 
-边界交点至多$O(n^2)$个，每个交点检查$2n$条约束，故求交耗时$O(n^3)$，其后的凸包排序不改变该阶数；极点数$m\leq2n$，直径枚举耗时$O(m^2)$、覆盖检查$O(m)$，因此总时间复杂度为$O(n^3)$，保存候选交点的空间复杂度为$O(n^2)$。检测点较多时可将直径枚举替换为旋转卡壳，对有序凸多边形耗时$O(m)$\cite{toussaint1983}；本文验证程序采用顶点对枚举。实现使用双精度浮点，约束距离容差取$10^{-7}$米、平行判定的行列式阈值取$10^{-12}$，覆盖判断用$R_c\leq D/2+10^{-7}$米；这些容差只吸收舍入误差，不改变物理误差界$\delta$。边界近乎平行、可行域极细或覆盖余量接近容差时应以更高精度复核，浮点实现不构成对病态输入的严格数值认证。
-
-\subsubsection{可复现算例与对后续清除的启示}
-题目第一问未附检测点数据，故构造以下算例检验算法；所有数值均为自建几何算例结果，不是模拟器演练或正式测试结果。算例A取两次观测$(-500,0,0^\circ)$、$(0,-500,90^\circ)$，三元组依次为检测点横坐标、纵坐标与示向度。算例B用于确认上述三角形反例可以由本题的测向约束产生：
+覆盖成立并非普遍结论。构造第二组观测
 \begin{equation}
 \begin{array}{ll}
- \bm{s}_1=(-1018,0), &\theta_1=1^\circ,\\
- \bm{s}_2=(518,-500\sqrt{3}), &\theta_2=121^\circ,\\
- \bm{s}_3=(500,518\sqrt{3}), &\theta_3=241^\circ .
+ \bm{s}_1=(-1018,0),&\theta_1=1^\circ,\\
+ \bm{s}_2=(518,-500\sqrt3),&\theta_2=121^\circ,\\
+ \bm{s}_3=(500,518\sqrt3),&\theta_3=241^\circ.
 \end{array}
 \label{eq:q1-example-input}
 \end{equation}
-三条下边界分别沿等边三角形的三条有向边并保留内侧，三条上边界均不切入三角形，故角域交集恰为$\operatorname{conv}\{(-18,0),(18,0),(0,18\sqrt{3})\}$。取真实源为重心$(0,6\sqrt{3})$，三次观测的角误差均约$0.4151^\circ$、检测距离均约1018.0530米，配以有效接收半径1500米的全向源即满足题设：源位于目标圆域内，且距各检测点均超过5米，能够返回有效示向度。算例C在B的基础上增加观测$(0,-500,90^\circ)$。
+三条下边界沿三角形的有向边保留内侧，另外三条边界不切入该三角形，求交结果恰为
+$\operatorname{conv}\{(-18,0),(18,0),(0,18\sqrt3)\}$。
+取真实源为$(0,6\sqrt3)$，三次测向误差均约$0.4151^\circ$、到检测点距离均约1018.0530米，配以1500米接收半径即可满足题设，因而这不是脱离观测条件的任意几何反例。
 
-\begin{table}[htbp]
+该三角形有$D=36$米；取底边为直径端点时，第三个顶点到中点的距离为
+$18\sqrt3=31.1769>18$米，覆盖判定失败。
+\cref{fig:q1-counterexample}直接展示了超出圆盘的顶点。
+\begin{figure}[!htbp]
  \centering
- \caption{自建算例的直径及直径圆域覆盖判定（长度单位：米）}
- \label{tab:q1-result}
- \begin{tabular}{ccccccc}
-  \toprule
-  算例 & 观测数 & 顶点数 & $D$ & $D/2$ & $R_c$ & 是否覆盖\\
-  \midrule
-  A & 2 & 4 & 24.6927 & 12.3464 & 12.3464 & 是\\
-  B & 3 & 3 & 36.0000 & 18.0000 & 31.1769 & 否\\
-  C & 4 & 5 & 32.3755 & 16.1877 & 20.3564 & 否\\
-  \bottomrule
- \end{tabular}
-\end{table}
-
-\begin{figure}[htbp]
- \centering
- \begin{tikzpicture}[x=0.083cm,y=0.083cm,font=\small]
+ \begin{tikzpicture}[x=0.070cm,y=0.070cm,font=\small]
   \fill[black!6] (-18,0)--(18,0)--(0,31.1769)--cycle;
   \draw[dashed,thick] (0,0) circle[radius=18];
   \draw[thick] (-18,0)--(18,0)--(0,31.1769)--cycle;
@@ -277,306 +311,344 @@ $\|\bm{p}-\bm{q}\|_2=\bigl\|\sum_{j,k}\lambda_j\mu_k(\bm{v}_j-\bm{v}_k)\bigr\|_2
   \fill (0,31.1769) circle[radius=0.5] node[above] {$C$};
   \fill (0,0) circle[radius=0.5] node[below right] {$O$};
   \node at (0,-23) {$AB=D=36$};
-  \node[anchor=west] at (24,23) {$OC=18\sqrt{3}>18$};
-  \node[anchor=west] at (24,12) {虚线：半径18的圆周};
+  \node[anchor=west] at (24,20) {$OC=18\sqrt3>18$};
+  \node[anchor=west] at (24,9) {虚线为半径18的圆周};
  \end{tikzpicture}
- \caption{算例B：定位区域不能被其直径圆域覆盖}
+ \caption{三次合法观测形成的等边三角形不能被直径圆盘覆盖}
  \label{fig:q1-counterexample}
 \end{figure}
 
-\cref{tab:q1-result}由附录程序直接计算，算例B的覆盖关系见\cref{fig:q1-counterexample}。程序另外检查单点、线段、正方形、空交集、无界角域及无顶点的平行带状区域，并核对重复约束、示向度加$360^\circ$以及平移旋转变换下的结果一致性，上述解析与边界检查均通过；完整观测与未舍入的顶点坐标保存在支撑材料中。该验证只说明程序与本节理论在所测几何情形下一致，不涉及问题三、四的实际定位清除性能。
+再增加观测$(0,-500,90^\circ)$，程序得到5个顶点、直径32.3755米。三组完整输出汇总于\cref{tab:q1-result}。
+\begin{table}[!htbp]
+ \centering\small
+ \caption{观测输入的几何计算结果（长度单位：米）}
+ \label{tab:q1-result}
+ \begin{tabular}{lrrrrc}
+ \toprule
+ 观测组 & 顶点数 & $D$ & $D/2$ & $R_c$ & 直径圆覆盖\\
+ \midrule
+ 两次正交观测 &4&24.6927&12.3464&12.3464&是\\
+ 三次三角形观测 &3&36.0000&18.0000&31.1769&否\\
+ 增加一次纵向观测 &5&32.3755&16.1877&20.3564&否\\
+ \bottomrule
+ \end{tabular}
+\end{table}
 
-增加一次相容观测有$P_{n+1}=P_n\cap W_{n+1}\subseteq P_n$，故非空有界区域的直径单调不增：算例C相对B由36米减至32.3755米，但直径圆域仍无法覆盖，可见信息增加与覆盖条件成立是两个不同的判断。若要在单个位置保证清除，真正应控制的是最小覆盖半径
+\subsection{边界检查与清除判定的衔接}
+程序还核验了空交集、无界单角域、无顶点平行带、单点、线段和正方形；重复观测、示向度加$360^\circ$及整体平移旋转均保持相应输出。新增相容观测满足$P_{n+1}\subseteq P_n$，所以直径不能增加，但表中的第三组说明直径减小后仍需独立检查圆覆盖。
+
+若要进一步决定能否从单个位置保证光学清除，应求覆盖半径
 \begin{equation}
- R_* =\min_{\bm{o}\in\R^2}\max_{1\leq j\leq m}
-           \|\bm{v}_j-\bm{o}\|_2 ,
+ R_*=\min_{\bm{o}\in\mathbb R^2}\max_j\|\bm{v}_j-\bm{o}\|.
  \label{eq:q1-min-radius}
 \end{equation}
-只有$R_*\leq20$米，才存在一个位置使所有候选源位置都进入光学清除范围。条件$D\leq40$米必要而不充分：算例B的$D=36<40$米，却有$R_*=36/\sqrt{3}\approx20.7846>20$米。若以直径端点中点作为实际行动位置，应直接检查$R_c\leq20$米；$R_c>20$米只说明该中心不能保证覆盖，不能据此断言其他中心也不可行。
+只有$R_*\le20$米，才存在满足题设光学半径的统一清除点。上述等边三角形的最小覆盖圆心为重心，半径为
+$36/\sqrt3=20.7846>20$米，尽管$D=36<40$米仍不能一次保证清除。这个计算决定了后续算法必须保存完整覆盖证据，不能把“定位区域直径不超过40米”作为清除判据。
 
 
-% BEGIN merged: ai_version/sections/question2.tex
-\subsection{问题二：首次接收信息约束下的第二检测点选择}
+\section{问题二：在保证接收的区域内选择第二检测点}
 \label{sec:question2}
+第二问的输入为首次检测点$\bm{s}$及该处的有效示向度$\theta_1$。程序先根据这次成功接收构造第二点的合法候选区域，再预测各候选点可能得到的示向度，逐一计算剩余定位区域的直径，选取最坏结果较小的点。这样把“第二次是否能获得有效信息”和“信息能把区域缩到多小”分别落实为约束与目标。
 
-\subsubsection{源位置与接收半径的联合相容条件}
-设首次检测点为$\bm{s}$，所测示向度为$\theta_1$，未知全向源位置为$\bm{g}$，其固定而未知的接收半径为$R$。记接收半径下、上界分别为$r=1000$米、$L=1500$米，目标圆域为以原点为心、半径1800米的闭圆盘$\mathcal D=B(\bm{0},1800)$。首次返回有效示向度，同时给出方向、距离和接收三类约束：源落在问题一的闭角域$W(\bm{s},\theta_1,\delta)$内，$\delta=1^\circ$，且距离满足$5<\|\bm{g}-\bm{s}\|\le R$。因此位置相容集为
+\subsection{由首次观测确定源位置和固定接收半径}
+记目标圆为$\mathcal D=B(\bm0,1800)$，源位置为$\bm{g}$，其固定而未知的接收半径为$R\in[r,L]$，其中$r=1000$米、$L=1500$米。首次已返回示向度，故
 \begin{equation}
  F_1=\mathcal D\cap W(\bm{s},\theta_1,\delta)
-       \cap\{\bm{g}:5<\|\bm{g}-\bm{s}\|\le L\}.
+       \cap\{\bm{g}:5<\|\bm{g}-\bm{s}\|\le L\},\qquad\delta=1^\circ.
  \label{eq:q2-first-region}
 \end{equation}
-位置与接收半径不能独立取值。对任意$\bm{g}\in F_1$，与这次成功接收相容的半径须满足$R\ge\|\bm{g}-\bm{s}\|$且$R\ge r$，同时又不超过$L$，即
+对每个候选源位置，相容的接收半径必须满足
 \begin{equation}
- \max\{r,\|\bm{g}-\bm{s}\|\}\le R\le L.
+ \boxed{\max\{r,\|\bm{g}-\bm{s}\|\}\le R\le L.}
  \label{eq:q2-radius-conditional}
 \end{equation}
-例如，距首次检测点1400米的候选源只能与$R\ge1400$米的半径相容，而不能与1000米接收半径组合。该约束来自已发生的接收事件，不涉及源位置或接收半径的概率假设。因此首次检测点的位置本身携带半径信息：源离首次点越远，其接收半径的下界越大，第二点可以离它越远而仍然接收。
+例如，源若距首次点1400米，则已发生的成功接收必然意味着$R\ge1400$米。不能同时把该源放在1400米处，又任取1000米接收半径；两者与已有观测不相容。
 
-令$\bm{p}$为拟选的第二检测点。要求第二次对所有与首次观测相容的$(\bm{g},R)$均能接收，等价于
+要求第二点$\bm{p}$对每个相容的$(\bm{g},R)$均能够接收，准确地写成
 \begin{equation}
- \boxed{\mathcal C=
- \bigcap_{\bm{g}\in F_1}
- B\bigl(\bm{g},\max\{r,\|\bm{g}-\bm{s}\|\}\bigr).}
+ \mathcal C=\bigcap_{\bm{g}\in F_1}
+ B\bigl(\bm{g},\max\{r,\|\bm{g}-\bm{s}\|\}\bigr).
  \label{eq:q2-safe-general}
 \end{equation}
-充分性由$\|\bm{p}-\bm{g}\|\le\max\{r,\|\bm{g}-\bm{s}\|\}\le R$直接得到。反之，若$\bm{p}\notin\mathcal C$，则存在一个相容位置$\bm{g}$使距离约束不成立；取$R=\max\{r,\|\bm{g}-\bm{s}\|\}$，该源在首次点可接收，在第二点却不可接收，因而不能保证第二次获得信号。
+其充分性来自$\|\bm{p}-\bm{g}\|\le\max\{r,\|\bm{g}-\bm{s}\|\}\le R$。
+必要性则由取最小相容半径$R=\max\{r,\|\bm{g}-\bm{s}\|\}$得到：任何保证接收的点都必须属于对应圆盘。$F_1$非空时，$\mathcal C$是包含$\bm{s}$的紧凸集。实际搜索排除$\bm{p}=\bm{s}$，因为同一地点重复测向不会改变固定误差。
 
-当$F_1$非空时，$\mathcal C$是非空紧凸集，且必含首次点$\bm{s}$：各圆盘都包含$\bm{s}$，其交集闭、凸，并被其中任一有限半径圆盘所界定。首次点虽满足接收条件，但同一地点的测向误差固定，重复检测不产生独立的新角度约束，因此实际选点须满足$\bm{p}\ne\bm{s}$。式\eqref{eq:q2-safe-general}描述的是保证接收的测点集合，而非源的位置集合或光学清除区域。
-
-\subsubsection{精确保证接收域的四圆表示}
-为得到不依赖首次绝对坐标的显式构造，定义局部坐标
+\subsection{候选区域的四圆计算式及其证明}
+采用以首次示向度为横轴的局部坐标
 \begin{equation}
  \bm{u}=(\cos\theta_1,\sin\theta_1)^{\mathsf T},\quad
  \bm{v}=(-\sin\theta_1,\cos\theta_1)^{\mathsf T},\quad
- \bm{p}=\bm{s}+a\bm{u}+b\bm{v},
+ \bm{p}=\bm{s}+a\bm{u}+b\bm{v}.
  \label{eq:q2-coordinate}
 \end{equation}
-其中$a,b$分别为沿向与侧向位移，并记$\bm{u}(\xi)=(\cos\xi,\sin\xi)^{\mathsf T}$、
-$\bm{a}_\pm(\varepsilon)=\bm{s}+\varepsilon\bm{u}(\theta_1\pm\delta)$。
-
-\textbf{命题1（精确稳健域）}\quad 若$\mathcal D$不切割$F_1$，则
+令$\bm{a}_{\pm}(\rho)=\bm{s}+\rho\bm{u}(\theta_1\pm\delta)$，其中
+$\bm{u}(\xi)=(\cos\xi,\sin\xi)^{\mathsf T}$。
+程序采用下列四个圆盘的交集作为候选区域：
 \begin{equation}
- \boxed{\mathcal C=B\bigl(\bm{a}_-(5),r\bigr)\cap B\bigl(\bm{a}_+(5),r\bigr)
- \cap B\bigl(\bm{a}_-(r),r\bigr)\cap B\bigl(\bm{a}_+(r),r\bigr);}
+ \boxed{\mathcal C_4=
+ \bigcap_{\rho\in\{5,r\}}\left[
+ B(\bm{a}_{-}(\rho),r)\cap B(\bm{a}_{+}(\rho),r)\right].}
  \label{eq:q2-four-disks}
 \end{equation}
-一般情形下右端仍是$\mathcal C$的子集。等价的局部坐标形式为
+当目标圆不裁切首次环扇形时，有$\mathcal C_4=\mathcal C$；若发生裁切，仍有$\mathcal C_4\subseteq\mathcal C$，因此四圆内的点始终合法。其局部坐标判定只需两次距离计算：
 \begin{equation}
- \mathcal C=\left\{\bm{s}+a\bm{u}+b\bm{v}:
- \begin{aligned}
+ \boxed{\begin{aligned}
  (a-5\cos\delta)^2+(|b|+5\sin\delta)^2&\le r^2,\\
- (a-r\cos\delta)^2+(|b|+r\sin\delta)^2&\le r^2
- \end{aligned}\right\}.
+ (a-r\cos\delta)^2+(|b|+r\sin\delta)^2&\le r^2.
+ \end{aligned}}
  \label{eq:q2-safe-explicit}
 \end{equation}
+这正是\texttt{exact\_safe\_distance}函数的判断式；函数名中的精确性以未裁切条件为前提。
 
-\textbf{证明}\quad 平移、旋转后取$\bm{s}=\bm{0},\theta_1=0$，记$\bm{z}=\bm{p}-\bm{s}$。当$\mathcal D$不切割$F_1$时，
-$F_1=\{\rho\bm{u}(\varphi):5<\rho\le L,\ |\varphi|\le\delta\}$。
-
-必要性取$\rho\in\{5,r\}$、$\varphi=\pm\delta$四个位置，其所需半径均为$r$，直接给出四个圆约束；$\rho=5$处的约束由式\eqref{eq:q2-first-region}的开区间与连续性得到，若在$\rho=5$处违反，则近旁的$\rho>5$同样违反。
-
-充分性分三段。记$m(\varphi)=\bm{z}^{\mathsf T}\bm{u}(\varphi)$。由$\bm{a}_\pm(r)$两圆约束得
-\begin{equation}
- m(\pm\delta)\ge\frac{\|\bm{z}\|^2}{2r}\ge0.
-\end{equation}
-任意$|\varphi|\le\delta$的单位方向可写成
+\textbf{证明。}在局部坐标中写$\bm{z}=(a,b)$，任意候选源写为
+$\rho\bm{u}(\varphi)$，其中$5<\rho\le L$、$|\varphi|\le\delta$。
+记$m(\varphi)=\bm{z}^{\mathsf T}\bm{u}(\varphi)$。
+由半径$r$处的两个圆约束，有
+$m(\pm\delta)\ge\|\bm{z}\|^2/(2r)\ge0$。
+而对全部$|\varphi|\le\delta$，
 \begin{equation}
  \bm{u}(\varphi)=\lambda\bm{u}(-\delta)+\mu\bm{u}(\delta),\quad
  \lambda=\frac{\sin(\delta-\varphi)}{\sin2\delta},\quad
  \mu=\frac{\sin(\delta+\varphi)}{\sin2\delta},
  \label{eq:q2-cone}
 \end{equation}
-其中$\lambda,\mu\ge0$且$\lambda+\mu=\cos\varphi/\cos\delta\ge1$，故
-$m(\varphi)\ge\|\bm{z}\|^2/(2r)$，即$\|\bm{z}-r\bm{u}(\varphi)\|\le r$对全部$|\varphi|\le\delta$成立。同理，$\|\bm{z}-5\bm{u}(\varphi)\|^2=\|\bm{z}\|^2-10m(\varphi)+25$关于$\varphi$的最大值在$\varphi=\pm\delta$取得，因为$m(\varphi)=\|\bm{z}\|\cos(\varphi-\psi)$在$|\varphi|\le\delta$上的最小值必在端点。于是$5$米和$r$米两族约束都可由端点情形推出。对$5\le\rho\le r$，距离平方$\|\bm{z}-\rho\bm{u}(\varphi)\|^2$关于$\rho$为凸函数，其在$\rho=5$与$\rho=r$两端均不超过$r^2$，故整段可接收。对$r\le\rho\le L$，
+其中$\lambda,\mu\ge0$且$\lambda+\mu=\cos\varphi/\cos\delta\ge1$，所以
+$m(\varphi)\ge\min\{m(-\delta),m(\delta)\}$。
+因此对固定的$\rho=5$或$r$，
+$\|\bm{z}-\rho\bm{u}(\varphi)\|^2=\|\bm{z}\|^2+\rho^2-2\rho m(\varphi)$
+在角度端点取最大值，四个端点的约束足以覆盖两条圆弧。
+
+当$5\le\rho\le r$时，上式关于$\rho$为凸函数，其两端均不超过$r^2$，故整个近段都有
+$\|\bm{z}-\rho\bm{u}(\varphi)\|\le r$。
+当$r\le\rho\le L$时，
 \begin{equation}
  \|\bm{z}-\rho\bm{u}(\varphi)\|^2-\rho^2
  =\|\bm{z}\|^2-2\rho m(\varphi)
- \le\|\bm{z}\|^2-2r m(\varphi)\le0,
+ \le\|\bm{z}\|^2-2r m(\varphi)\le0.
  \label{eq:q2-far-branch}
 \end{equation}
-即第二点到该源的距离不超过$\rho$，而首次接收已保证$R\ge\rho$。三段合并即得充分性。若$\mathcal D$切割$F_1$，则$F_1$更小，交集只可能更大，故右端仍为子集。\hfill$\square$
+此时第二点到源的距离不超过$\rho$，首次接收又已保证$R\ge\rho$。两段合并证明四圆约束充分。
+未裁切时，取$\rho=r,\varphi=\pm\delta$直接得到两个必要圆约束，另两个由$\rho\downarrow5$的连续极限得到，故也必要。裁切只会减少相容源位置，因此保留充分性。\hfill$\square$
 
-$\rho=5$来自“返回示向度意味着距离超过5米”这一题设规则。若把$F_1$放宽为包含$\rho=0$的完整扇形
-$F_{\rm out}=\{\bm{s}+\rho\bm{u}(\theta_1+\varphi):0\le\rho\le L,\ |\varphi|\le\delta\}$，
-则同一推导给出三圆交集
-\begin{equation}
- \mathcal C_{\rm out}=B(\bm{s},r)\cap B\bigl(\bm{a}_-(r),r\bigr)
- \cap B\bigl(\bm{a}_+(r),r\bigr)\subseteq\mathcal C.
- \label{eq:q2-three-disks}
-\end{equation}
-其中$B(\bm{s},r)$对应$\rho=0$，即“源与首次检测点重合”。该位置不可能返回示向度，因此$\mathcal C_{\rm out}$把一个虚构位置的约束保留了下来。作为另一个对照，若不使用式\eqref{eq:q2-radius-conditional}而统一要求第二点到$F_{\rm out}$中所有位置的距离不超过$r$，则得到更保守的
-\begin{equation}
- \mathcal C_{1000}=\left\{\bm{s}+a\bm{u}+b\bm{v}:
- \begin{aligned}
- a^2+b^2&\le r^2,\\
- (a-L\cos\delta)^2+(|b|+L\sin\delta)^2&\le r^2
- \end{aligned}\right\}
- \subseteq\mathcal C_{\rm out}.
- \label{eq:q2-old-domain}
-\end{equation}
-包含关系均为严格包含，其几何差别见\cref{tab:q2-domains}与\cref{fig:q2-design}：条件半径把最大侧移由648.2478米放大到857.1673米，5米排除再把沿向最远距离由1000米放大到1004.9992米。前者是量级上的改变，后者只在紧贴边界处生效，但\cref{tab:q2-comparison}中的$(840,550)$正落在这条窄带内。
+在$\delta=1^\circ$时，对式\eqref{eq:q2-safe-explicit}作一维二分计算，沿向最远位置为1004.9992米；最大侧向位移为858.5620米，出现在$a=517.5628$米附近。这给出了有限搜索的几何范围，第二点无须位于狭长的源位置扇形内部。
 
-\begin{table}[htbp]
- \centering\small
- \caption{候选域的几何范围（首次点取原点、示向度$0^\circ$，长度单位：米）}
- \label{tab:q2-domains}
- \begin{tabular}{llrr}
- \toprule
- 候选域 & 定义 & 沿向最远 & 最大侧移\\
- \midrule
- $\mathcal C_{1000}$ 统一距离域 & 式\eqref{eq:q2-old-domain} & 1000.0000 & 648.2478\\
- $\mathcal C_{\rm out}$ 三圆域 & 式\eqref{eq:q2-three-disks} & 1000.0000 & 857.1673\\
- $\mathcal C$ 精确保证接收域 & 式\eqref{eq:q2-safe-explicit} & 1004.9992 & 858.5620\\
- $\mathcal C_{\rm ext}$ 两圆域 & 式\eqref{eq:q2-ext-domain} & 1999.6954 & 982.5476\\
- \bottomrule
- \end{tabular}
-\end{table}
-
-\begin{figure}[htbp]
- \centering
- \includegraphics[width=0.98\textwidth]{ai_version/figures/q2_design.pdf}
- \caption{候选域层次与候选点比较。左图采用等比例局部坐标：实线为精确保证接收域式\eqref{eq:q2-safe-explicit}，点划线为两圆域式\eqref{eq:q2-ext-domain}，灰虚线为统一距离域式\eqref{eq:q2-old-domain}；三圆域式\eqref{eq:q2-three-disks}与精确域相差不足5米，在此比例下无法分辨，未单独绘出。灰虚点线为无信号可达半径$\rho_{\max}$的等值线，其数值只在两圆域内有效。橙色窄扇形为首次位置外包。右图为同一外包模型下各候选点的分支上界，横轴为对数刻度；示向度分支的角度采样值与区间上界之差不超过0.01米，不是统计置信区间。缺少橙色标记表示该点的无信号分支为空集。}
- \label{fig:q2-design}
-\end{figure}
-
-\subsubsection{无信号分支与候选域的进一步扩大}
-保证接收是一种便于论证的策略约束，题面并未要求第二次必须收到信号。为判断放弃该约束的代价，定义与无信号反馈相容的位置集合
-\begin{equation}
- F_0(\bm{p})=\{\bm{g}\in F_1:
- \|\bm{g}-\bm{p}\|>\max\{r,\|\bm{g}-\bm{s}\|\}\}.
- \label{eq:q2-nosignal-set}
-\end{equation}
-由式\eqref{eq:q2-radius-conditional}，位置$\bm{g}$能够解释一次无信号反馈，当且仅当它与最小相容半径也收不到信号，即当且仅当$\bm{g}\in F_0(\bm{p})$。与式\eqref{eq:q2-safe-general}对照可得
-\begin{equation}
- \bm{p}\in\mathcal C\iff F_0(\bm{p})=\varnothing,
- \label{eq:q2-duality}
-\end{equation}
-即精确保证接收域恰好是“无信号在逻辑上不可能”的测点集合。域外的测点并不失去全部保证，只是多出一个后验分支，其大小可以解析地界定。
-
-\textbf{命题2（无信号分支的近端刻画）}\quad 设$\bm{p}$属于两圆域
-\begin{equation}
- \mathcal C_{\rm ext}=B\bigl(\bm{a}_-(r),r\bigr)\cap B\bigl(\bm{a}_+(r),r\bigr),
- \label{eq:q2-ext-domain}
-\end{equation}
-记$\bm{z}=\bm{p}-\bm{s}$，$\|\bm{z}\|^2=a^2+b^2$，$m_{\min}=a\cos\delta-|b|\sin\delta$，
-\begin{equation}
- \rho_{\max}=m_{\min}-\sqrt{m_{\min}^2-\|\bm{z}\|^2+r^2}.
- \label{eq:q2-reach}
-\end{equation}
-两圆条件保证根号内非负：由$\|\bm{z}\|^2\le2rm_{\min}$得
-$m_{\min}^2-\|\bm{z}\|^2+r^2\ge(\|\bm{z}\|^2/(2r)-r)^2\ge0$。
-则一切与首次点距离不小于$r$的源仍保证被接收，且
-\begin{equation}
- F_0(\bm{p})\subseteq
- \{\rho\bm{u}(\varphi):5<\rho<\rho_{\max},\ |\varphi|\le\delta\}.
- \label{eq:q2-nosignal-sliver}
-\end{equation}
-特别地，$F_0(\bm{p})=\varnothing$当且仅当$\rho_{\max}\le5$，此即式\eqref{eq:q2-safe-explicit}。
-
-\textbf{证明}\quad 远段结论即式\eqref{eq:q2-far-branch}，其中只用到$\bm{a}_\pm(r)$两个圆约束。对$5<\rho<r$，无信号相容等价于$\|\bm{z}-\rho\bm{u}(\varphi)\|^2>r^2$，即
-\begin{equation}
- q_\varphi(\rho)=\rho^2-2m(\varphi)\rho+\|\bm{z}\|^2-r^2>0 .
-\end{equation}
-两圆约束给出$\|\bm{z}\|^2\le2rm(\varphi)$，因此$q_\varphi(r)=\|\bm{z}\|^2-2rm(\varphi)\le0$，说明$q_\varphi$的两个实根满足$\rho_-(\varphi)\le r\le\rho_+(\varphi)$。于是在$(5,r)$上$q_\varphi>0$只可能出现在$\rho<\rho_-(\varphi)$。又$\rho_-=m-\sqrt{m^2-\|\bm{z}\|^2+r^2}$关于$m$严格递减，而$m(\varphi)$在$|\varphi|\le\delta$上的最小值$m_{\min}$在端点取得，故$\rho_-(\varphi)\le\rho_{\max}$，得式\eqref{eq:q2-nosignal-sliver}。空集条件由式\eqref{eq:q2-duality}与命题1给出。\hfill$\square$
-
-式\eqref{eq:q2-nosignal-sliver}的几何含义是：在两圆域内，只有紧邻首次检测点的源才可能给出无信号反馈。这类反馈本身就是强定位信息——它把源限制在首次点附近半径$\rho_{\max}$的窄扇形内。由$|\varphi|$差不超过$2\delta$及$\rho\in(5,\rho_{\max})$，并注意二次型$\rho_1^2+\rho_2^2-2\rho_1\rho_2\cos2\delta$关于$(\rho_1,\rho_2)$为凸，其在方格$[5,\rho_{\max}]^2$上的最大值必在顶点取得，故
-\begin{equation}
- \operatorname{diam}F_0(\bm{p})\le
- \max_{\rho_1,\rho_2\in\{5,\rho_{\max}\}}
- \sqrt{\rho_1^2+\rho_2^2-2\rho_1\rho_2\cos2\delta}.
- \label{eq:q2-nosignal-diam}
-\end{equation}
-两圆约束不可同时放弃：一旦某个远源可能收不到信号，无信号分支将同时包含近端薄片与该远源附近的位置，其直径与$L$同量级，任何以后验直径为目标的比较都会立即排除这类测点。因此本文以$\mathcal C_{\rm ext}$作为扩展搜索域，并在目标中显式计入式\eqref{eq:q2-nosignal-diam}。
-
-\subsubsection{第二次反馈后的最坏后验直径模型}
-第二次观测有近距离、示向度和无信号三类反馈。前两类的位置相容集为
+\subsection{选点目标：计算最不利反馈下的剩余直径}
+在$\mathcal C_4$内，第二次检测得到近距或示向度反馈。相应源位置集合为
 \begin{align}
  F_{\rm near}(\bm{p})&=F_1\cap B(\bm{p},5),\label{eq:q2-near}\\
  F_{\rm dir}(\bm{p},\gamma)&=F_1\cap W(\bm{p},\gamma,\delta)
-                  \cap\{\bm{g}:\|\bm{g}-\bm{p}\|>5\}.
+ \cap\{\bm{g}:5<\|\bm{g}-\bm{p}\|\le L\}.
  \label{eq:q2-update}
 \end{align}
-距离恰为5米时归入近距离分支。第二次接收的1500米距离上界在$\bm{p}\in\mathcal C_{\rm ext}$时已由条件接收约束蕴含，无需重复裁剪。由于存在严格距离不等式，$F_1$、方向分支与无信号分支未必闭合，统一采用
-$\operatorname{diam}(F)=\sup_{\bm{x},\bm{y}\in F}\|\bm{x}-\bm{y}\|$。
+距离恰为5米时归入近距反馈，可直接在第二点光学清除。其相容集直径不超过10米。示向度反馈则继续按照第一问的半平面求交方法缩小区域。
 
-令$\mathcal Z(\bm{p})$为所有能够产生非空相容集的第二次反馈，建立模型
+令$\mathcal Z(\bm{p})$表示相容集非空的全部第二次反馈，建立最坏直径目标
 \begin{equation}
  J_D(\bm{p})=\sup_{z\in\mathcal Z(\bm{p})}\operatorname{diam}F_z(\bm{p}),
- \qquad \inf_{\bm{p}\in\mathcal C_{\rm ext},\,\bm{p}\ne\bm{s}}J_D(\bm{p}).
+ \qquad \inf_{\bm{p}\in\mathcal C_4,\,\bm{p}\ne\bm{s}}J_D(\bm{p}).
  \label{eq:q2-minimax}
 \end{equation}
-$\mathcal Z(\bm{p})$按式\eqref{eq:q2-duality}自动包含或排除无信号：在$\mathcal C$内该分支为空集，模型退化为只比较示向度与近距离分支；在$\mathcal C_{\rm ext}\setminus\mathcal C$上，该分支以式\eqref{eq:q2-nosignal-diam}参与取最大值。该目标以最不利相容反馈下的剩余位置范围衡量交会定位质量，与有界测向不确定性下的最坏直径方法一致\cite{tokekar2013}；接收条件与候选域构造则由本题的固定半径规则推导。模型不增加移动时间目标，也不对未知位置和测向误差赋予概率。连续问题写为下确界，避免在尚未证明可达性时预设最优点存在；有限候选集上的最小值可直接比较。
+集合可能含严格距离边界，直径统一按点对距离的上确界解释。
+这里不假定源的位置概率和测向误差概率，也不把某个预设源位置处的$90^\circ$交会当成最优条件。侧向移动通常能改善交会，但它同时改变到源的距离；程序直接评价完整区域，最终由式\eqref{eq:q2-minimax}决定取舍。移动和后续清除的总费用由第三问另行处理。
 
-按式\eqref{eq:q2-minimax}选点时，$\mathcal C$内与$\mathcal C$外的测点在后续动作上并不等价：无信号反馈不提供新的示向度，需要再安排一次检测，只是此时源已被限制在首次点附近。本文以后验直径统一比较各类反馈，不对二者的后续费用差异建模；若把后续动作时间计入目标，应重新推导相应的费用模型。
-
-交会角是影响定位质量的因素，但不足以单独确定最优测点。设真实源到两点的距离为$d_1,d_2$，真实方位为$\beta_1,\beta_2$，方位函数对源位置的导数组成矩阵$H$，则
+\subsection{数值求解：对空间候选枚举，对连续读数作外包}
+\texttt{score}函数先核验四圆约束，域外点不进入评价。首次扇形的1500米圆弧用切线多边形外包，切线间隔不超过$0.1^\circ$，最大径向外扩量为
 \begin{equation}
- |\det H|=\frac{|\sin(\beta_2-\beta_1)|}{d_1d_2}.
+ L\bigl(\sec0.05^\circ-1\bigr)=0.00057116\ {\rm m}.
 \end{equation}
-近共线使局部交会退化，距离增大则减弱角度对位置变化的辨识能力。选点会同时改变距离和交会角，真实源又尚未确定，故本文直接评价完整相容区域，不以$90^\circ$交会作为全局最优条件。
+目标圆及第二接收圆也只用包含整个圆盘的切线半平面裁剪，所得多边形记为$P(\bm{p})$。
+程序在评分时放宽两个5米排除孔，从而$P(\bm{p})$包含实际可能返回示向度的位置。使用的保守评价为
+\begin{equation}
+ \overline J_D(\bm{p})=\max\left\{10,
+ \sup_{\gamma}\operatorname{diam}\bigl[P(\bm{p})\cap W(\bm{p},\gamma,\delta)\bigr]\right\}
+ \ge J_D(\bm{p}).
+ \label{eq:q2-upper-proxy}
+\end{equation}
+所有多边形直径均由第一问的顶点对公式计算。
 
-\subsubsection{连续观测角外包与有限候选搜索}
-采用圆弧切线构成的外接多边形$\widehat F_1\supseteq F_{\rm out}$计算保守评价。切线方向的相邻间隔不超过$0.1^\circ$，不以圆内采样点凸包替代外包。对第二示向度区间$I=[\gamma_-,\gamma_+]$，记中点为$\bar\gamma$、半宽为$\eta$，则
+连续角度不能只取若干离散读数。对一个读数区间$I=[\gamma_-,\gamma_+]$，设其中点为$\bar\gamma$、半宽为$\eta$，则
 \begin{equation}
  \bigcup_{\gamma\in I}W(\bm{p},\gamma,\delta)
  \subseteq W(\bm{p},\bar\gamma,\delta+\eta).
  \label{eq:q2-angle-enclosure}
 \end{equation}
-因此，$\operatorname{diam}[\widehat F_1\cap W(\bm{p},\bar\gamma,\delta+\eta)]$为该区间方向分支的直径上界。近距离分支的直径至多10米，无信号分支由式\eqref{eq:q2-nosignal-diam}界定，最终评价取三类分支上界的最大值。
+由此得到整个区间的直径上界。程序以不超过$2^\circ$的初始区间覆盖可出现的读数范围，在各区间端点和中点求直径，再优先二分上界最大的区间；当最大区间上界与已算读数最大值之差小于容差时停止。返回值$\widehat J_D$仍是上界，避免遗漏两个采样角之间的不利反馈。
 
-数值求解分为以下步骤。
+空间搜索按以下步骤执行：
 \begin{enumerate}[label=\arabic*)]
- \item 构造保证接收解。在式\eqref{eq:q2-safe-explicit}的包围盒内建立规则网格并筛选，排除首次点，保留$10^{-6}$米的圆约束余量，得到$\mathcal C$内的参照解及其目标值。
- \item 扩展并剪枝。在式\eqref{eq:q2-ext-domain}的两圆域上重复上述网格，并剔除$\rho_{\max}$对应的无信号上界已不低于参照目标值的候选点。被剔除者的目标值必不低于参照解，故该剪枝不会遗漏更优解。
- \item 覆盖可能读数。由$\widehat F_1$各顶点相对第二点的方位确定连续方向范围，再向两端扩展$\delta$。跨界角先展开；不能用单一角区间可靠表示时，采用完整$360^\circ$范围。
- \item 细分观测角。初始角区间宽度不超过$2^\circ$，在各区间端点和中点计算外包多边形的直径，并以式\eqref{eq:q2-angle-enclosure}计算区间上界。优先二分当前上界最大的区间，直至最大区间上界与已检查读数的最大值之差小于设定容差。
- \item 加密并选择。在粗网格最小上界点附近加密空间网格，选择评价上界最小者；取得实际第二次反馈后，再由式\eqref{eq:q2-near}、式\eqref{eq:q2-update}或式\eqref{eq:q2-nosignal-sliver}更新相容集。
+ \item 在局部坐标中生成规则网格，保留四圆约束余量不小于$10^{-6}$米的非首点候选。
+ \item 对每个候选调用\texttt{score}，利用切线裁剪和读数区间细分得到$\widehat J_D$。
+ \item 在粗网格最小值附近加密，枚举局部候选；评价相同时按坐标确定固定次序。
+ \item 对最终候选降低角度计算容差后复核，并由式\eqref{eq:q2-coordinate}还原实际坐标；到达后按照真实的近距或示向度更新相容集。
 \end{enumerate}
-观测角间隙仅控制同一外包模型内的角度细分误差。采样最大值不是精确物理后验最坏直径的可靠下界，因为外包仍包含被距离条件排除的位置。空间网格也未提供未搜索区域的下界，故上述过程产生可执行的有限候选解，而非连续全局最优性证书。全部数值使用双精度浮点计算，不等同于定向舍入的区间算术认证。
+首次点在目标圆中心时，两侧具有镜像对称性，只需计算$b\ge0$再反射。一般位置下，目标圆在局部坐标中的圆心为
+$(-\bm{s}^{\mathsf T}\bm{u},-\bm{s}^{\mathsf T}\bm{v})$，必须纳入裁剪并分别评价两侧，不能直接搬用中心算例的最优坐标。
 
-\subsubsection{数值结果与候选域扩大的影响}
-取首次点$(0,0)$、示向度$0^\circ$。首次1500米扇形完全位于目标圆域内，故式\eqref{eq:q2-four-disks}给出精确稳健域；正负侧移具有镜像对称性。以50米步长遍历$a,b\in[0,1000]$，在$\mathcal C$内得到251个满足余量条件的非首点候选，随后在较优点两个坐标方向各$\pm50$米范围内以5米步长得到237个局部候选。两圆域上以同样步长并按上述剪枝规则，分别得到291个粗网格候选与277个局部候选，剪枝阈值为第一阶段所得的111.0353米。粗网格、局部网格的角度评价容差分别为0.1米和0.05米，代表点再以0.01米容差复核。
-
-\begin{table}[htbp]
+\subsection{候选计算及一次实际反馈后的更新}
+取$\bm{s}=(0,0)$、$\theta_1=0^\circ$。首次扇形完全位于目标圆中，四圆表示精确成立。程序以50米步长枚举$a,b\in[0,1000]$，得到251个合法粗网格点；再在较优点的两个坐标方向各$\pm50$米内以5米步长得到237个局部点。粗网格和局部网格的角度容差分别为0.1米、0.05米，最终代表点以0.01米容差复核。部分候选的计算值见\cref{tab:q2-candidates}。
+\begin{table}[!htbp]
  \centering\small
- \caption{第二检测点的候选域归属与最坏后验直径上界（长度单位：米）}
- \label{tab:q2-comparison}
- \begin{tabular}{crrrrr}
+ \caption{保证接收域内的候选点计算（长度单位：米）}
+ \label{tab:q2-candidates}
+ \begin{tabular}{crrrr}
  \toprule
- 局部坐标$(a,b)$ & 精确域余量 & $\rho_{\max}$
- & 示向度分支 & 无信号分支 & 目标值$J_D$\\
+ $(a,b)$ & 四圆约束余量 & 示向度直径上界 & 近距直径上界 & $\widehat J_D$\\
  \midrule
- $(750,0)$   &254.9992&0.0000&750.2284&0&750.2284\\
- $(750,250)$ &214.1439&0.0000&199.7272&0&199.7272\\
- $(835,550)$ &4.2604&0.0000&111.6701&0&111.6701\\
- $(750,650)$ &11.2434&0.0000&114.7087&0&114.7087\\
- $(840,550)$ &0.0889&4.8923&110.9958&0&110.9958\\
- $(930,560)$ &$-81.3529$&102.7378&98.7432&97.7410&98.7432\\
+ $(750,0)$ &254.9992&750.2284&10&750.2284\\
+ $(750,250)$ &214.1439&199.7272&10&199.7272\\
+ $(750,650)$ &11.2434&114.7087&10&114.7087\\
+ $(835,550)$ &4.2604&111.6701&10&111.6701\\
+ $(840,550)$ &0.0889&110.9958&10&110.9958\\
  \bottomrule
  \end{tabular}
 \end{table}
-
-
-表中精确域余量定义为$r-\max_{\varepsilon\in\{5,r\}}\max_\pm\|\bm{p}-\bm{a}_\pm(\varepsilon)\|$，非负即表示第二次必有信号，它不表示实际未知源的接收余量。$\rho_{\max}\le5$米时无信号分支为空。$\mathcal C$内的较优网格点为$(840,\pm550)$，复核上界110.9958米；它的三圆域余量为$-4.0418$米，即被$\mathcal C_{\rm out}$错误排除，而其$\rho_{\max}=4.8923$米小于5米，第二次接收仍然得到保证。$(750,650)$落在$\mathcal C$内而不在$\mathcal C_{1000}$内，说明条件半径的作用；$(835,550)$则是三圆域内的较优点，上界111.6701米。
-
-放弃保证接收后，两圆域内的较优网格点为$(930,\pm560)$，目标值98.7432米，相对$\mathcal C$内的110.9958米减少11.04\%。该点的示向度分支上界98.7432米与无信号分支上界97.7410米接近，说明取值落在两类反馈的折中位置，而不是被域边界截断：其两圆余量为418.3386米，远未触及式\eqref{eq:q2-ext-domain}。相应代价是第二次可能返回无信号，此时源位于距首次点102.7378米以内。上述比较是同一外包模型下有限候选点的数值结果，不是连续全局最优；其他首次位置需重新加入目标圆域裁剪、分别评价两侧，本算例坐标不构成通用最优参数。
-
-固定$(930,560)$，将误差半宽依次设为$0.5^\circ$、$1^\circ$、$1.005^\circ$和$1.5^\circ$，在0.02米角度评价容差下，示向度分支上界为51.3054、98.7514、99.2085和142.8869米，无信号分支上界为97.1151、97.7410、97.7474和98.3856米。示向度分支随误差界近似线性变化，无信号分支几乎不变，故$0.5^\circ$时目标值由无信号分支决定，$1.5^\circ$时由示向度分支决定。该计算未重新优化位置，其中$1.005^\circ$与$1.5^\circ$均为题设外的灵敏度情景。
-
-\subsubsection{面向清除的二圆覆盖拓展}
-区域直径控制位置不确定性的尺度，后续清除还要求有限个光学圆完整覆盖相容集。对非空有界集合$F$，定义二圆覆盖半径及其选点指标
+这里四圆约束余量是$r$减去式\eqref{eq:q2-safe-explicit}左端两项开方后的较大值。对选中的$(840,550)$，两次距离计算分别为
 \begin{equation}
- r_2(F)=\inf_{\bm{c}_1,\bm{c}_2}\sup_{\bm{g}\in F}
-             \min_{i=1,2}\|\bm{g}-\bm{c}_i\|,\qquad
- J_2(\bm{p})=\sup_{z\in\mathcal Z(\bm{p})}r_2(F_z(\bm{p})).
- \label{eq:q2-two-cover}
+ \sqrt{(840-5\cos1^\circ)^2+(550+5\sin1^\circ)^2}=999.91112985,
 \end{equation}
-若对各可能反馈均构造并验证两个半径不超过20米的覆盖圆，则第二次观测后至多两次光学操作即可保证清除；采用19.5米半径可预留数值余量。该条件是清除保证，不能由$J_D\le40$米直接替代，也不能仅凭平均覆盖半径判定。使用扩展候选域时，无信号分支同样须纳入$J_2$。
+\begin{equation}
+ \sqrt{(840-1000\cos1^\circ)^2+(550+1000\sin1^\circ)^2}=589.53669879.
+\end{equation}
+两者均小于1000米，故第二次接收具有0.08887015米的四圆约束余量。
+其方向采样最大直径为110.98652928米，区间上界为110.99577582米，两者间隙0.00924655米小于规定容差。
+因此该中心算例采用$\bm{p}=(840,\pm550)$，报告最坏后验直径上界为111.00米。它是已搜索候选中的较优解，尚未证明未搜索位置的下界，不能称为连续区域上的全局最优点；角度间隙也不是空间最优误差或统计置信区间。
 
-一种保守实现是将完整凸外包分为两个凸分区，分别求覆盖各分区全部顶点的圆，并验证两分区覆盖原区域。圆盘的凸性保证分区内部同样被覆盖；仅检查原多边形顶点落入两圆并集则不足以排除内部空隙。二圆指标可替代最坏直径形成面向后续清除的独立选点模型，但需在相同候选域内重新计算。本文数值表仅验证直径目标，未据此认证两次清除；问题三再根据实际更新后的区域比较完整覆盖与继续测向。
-% END merged: ai_version/sections/question2.tex
+为展示“选点后如何计算”，另设合成真实源$\bm{g}=(1200,0)$、$R=1500$米，在第二点$(840,550)$的真实方位为$303.20657032^\circ$。取允许的$+1^\circ$误差，反馈示向度为$304.20657032^\circ$；源到第二点的距离为657.34313718米，接收条件满足。将该读数转成两个半平面，裁剪首次区域后得到外包顶点
+\begin{equation}
+ \begin{pmatrix}
+ 1213.135574& 21.175360\\
+ 1186.444711& 20.709469\\
+ 1213.868611&-21.188155\\
+ 1243.390621&-21.703464
+ \end{pmatrix}\ {\rm m}.
+\end{equation}
+顶点对枚举得到直径71.00488453米，程序同时验证真实源包含在该区域内。这是一个具体相容反馈的计算结果；111.00米则是第二点选择时为全部相容读数预留的最坏上界，两者含义不同。
+
+\subsection{接收保证和计算边界的复核}
+程序对5个合法候选、41个首次真实方向和8个距离端点或内部值组合进行独立检查，共1640组；每组直接验证
+$\|\bm{p}-\bm{g}\|\le\max\{1000,\|\bm{g}-\bm{s}\|\}$，全部通过。另检查左右镜像、坐标平移旋转、圆弧外包、读数区间包含关系，并在首次点$(2000,0)$、示向度$180^\circ$的场景检验目标圆裁切。有限检查用于发现实现错误，接收保证本身仍由前面的四圆证明给出。
+
+固定$(840,550)$进行误差参数检验，在统一0.02米角度容差下，$\delta=0.5^\circ,1^\circ,1.5^\circ$对应的直径上界依次为58.0049、111.0029、159.7507米，四圆约束余量依次为0.11335、0.08887、0.06408米。除$1^\circ$外均只是参数检验，未替换题设误差界，也未重新优化坐标。结果说明选点后仍须用真实误差界重新构造相容区域。
+
+由此，第二问的具体策略是：先通过首次成功接收构造四圆候选域，在该域内以最坏后验直径上界评价测点，再将实际反馈转为新的几何约束。第三问沿用这两步，但把有限候选的评价目标换成检测、移动和清除的后续费用。
 
 
-% BEGIN merged: ai_version/sections/question3.tex
-\subsection{问题三：责任区搜索与带完成后备的在线定位清除}
+\section{问题三、四的费用计算与任务排序}
+\label{sec:cost-metric}
+\subsection{实际费用与优化目标}
+设整局移动距离为$L_{\rm move}$，各动作次数按表\ref{tab:symbols}定义，则实际费用为
+\begin{equation}
+\boxed{T=\frac{L_{\rm move}}5+5N_m+N_s+3N_f+5N_c.}
+\label{eq:q3-time}
+\end{equation}
+方向、近距离和无信号检测均支付5秒。光学操作不改变测向机频道，只有真正切换测向频道才支付1秒。目标是在清除全部实际源并完成其余频道排除的条件下最小化$T$，不能在最后一个源被清除时提前截去后续搜索费用。由于源位置未知，排序使用由当前信息得到的费用估计，实际成绩始终按式\eqref{eq:q3-time}计算。
+
+\subsection{从欧氏距离到移动与换频道费用}
+将机器人状态写成$\xi=(\bm{x},h)$，其中$\bm{x}$为位置、$h$为当前频道。若下一步在$\bm{y}$检测频道$k$，转移费用为
+\begin{equation}
+ d_{\rm RF}(\xi,\zeta)=\frac{\|\bm{x}-\bm{y}\|_2}{5}
+                 +\mathbf1_{\{h\ne k\}},\qquad \zeta=(\bm{y},k).
+ \label{eq:metric-rf}
+\end{equation}
+它是位置与频道乘积空间上的度量：非负性、对称性与零距离的同一性直接成立；三角不等式由欧氏三角不等式及
+$\mathbf1_{\{h\ne k\}}\le\mathbf1_{\{h\ne l\}}+\mathbf1_{\{l\ne k\}}$
+相加得到。检测本身的5秒另计；光学操作不改变当前测向频道，故只能计移动与成功或失败的操作费，不能机械套入换台项。全局目标仍为式\eqref{eq:q3-time}的实际费用，距离系数$1/5$由题设速度确定，不是需要拟合的参数。
+
+\subsection{不确定任务节点上的加权度量}
+用离散加权节点$\mu_i=\{(\bm{x}_{ia},w_{ia})\}$表示任务$i$的位置不确定性，$w_{ia}\ge0$且$\sum_aw_{ia}=1$；确定搜索站及当前位置只有一个权重为1的节点。定义
+\begin{equation}
+ d_\mu(i,j)=
+ \begin{cases}
+ 0,&i=j,\\
+ \displaystyle\sum_{a,b}w_{ia}w_{jb}
+           \|\bm{x}_{ia}-\bm{x}_{jb}\|_2,&i\ne j.
+ \end{cases}
+ \label{eq:metric-distribution}
+\end{equation}
+该定义是第三问路线程序的归一化数学模型，采用不同任务间的带权平均距离及零自环。它取辅助独立位置权重下的交叉平均距离，使相距较远的可能位置也进入评分。权重的实际构造见式\eqref{eq:q3-node-weight}，不是题目给出的真实概率。以下性质对精确归一化权重成立；实现的极小尾权截断和浮点舍入会带来数值偏差，路线距离不作为接收或清除条件的证明。
+
+对三个互异任务$i,j,k$，逐个节点应用三角不等式，再乘$w_{ia}w_{jb}w_{kc}$求和，得到
+\begin{equation}
+ d_\mu(i,k)\le d_\mu(i,j)+d_\mu(j,k).
+ \label{eq:metric-triangle}
+\end{equation}
+重复节点的情形由零自环直接成立。因此$d_\mu$在任务标签集合上是伪度量；若不同任务不同时退化为同一坐标的确定点，则具有严格正性，是度量。源位置相同的两个频道仍可表示不同任务，零距离只表示无须移动，服务费用依然存在。将$d_\mu$除以5即得到以秒计的移动费用估计。自环置零不可省略，因为从同一源的权重分布独立抽取两点，其平均距离一般不为零。
+两个不同任务即使采用同一非退化分布，边长也可大于零；因此这里定义的是任务标签之间的距离，不能将其视为概率分布空间的度量。
+
+记加权均值为$\bar{\bm{x}}_i=\sum_aw_{ia}\bm{x}_{ia}$，由范数的凸性得
+\begin{equation}
+ \|\bar{\bm{x}}_i-\bar{\bm{x}}_j\|_2\le d_\mu(i,j).
+ \label{eq:metric-jensen}
+\end{equation}
+该式给出带权距离的解析下界。程序把原积分节点压缩为至多七组。等质量分组允许把一个节点的权重拆入不同组；以下$a$遍历拆分后的带权副本。每组以加权均值$\tilde{\bm{x}}$代替该组节点，并令
+$\epsilon_i=\sum_aw_{ia}\|\bm{x}_{ia}-\tilde{\bm{x}}_{ia}\|$，
+条件凸性与三角不等式进一步给出
+\begin{equation}
+ 0\le d_{\rm raw}(i,j)-d_\mu(i,j)\le\epsilon_i+\epsilon_j,\qquad i\ne j.
+ \label{eq:metric-compression}
+\end{equation}
+这里$d_{\rm raw}$只指压缩前的离散积分，尚不是精确物理后验；该界说明压缩保留了什么、损失了什么。
+
+
+\subsection{六条路线的逐项计算}
+取当前位置$S=(0,0)$，不确定任务$A$在$(100,-600)$和$(100,600)$各赋权$1/2$，
+任务$B=(200,0)$、$C=(500,0)$为确定点，坐标单位均为米。
+由式\eqref{eq:metric-distribution}直接得到
+\begin{equation}
+ \begin{aligned}
+ d_\mu(S,A)=d_\mu(A,B)&=\sqrt{100^2+600^2}=608.276253,\\
+ d_\mu(A,C)&=\sqrt{400^2+600^2}=721.110255.
+ \end{aligned}
+\end{equation}
+其余边为$d(S,B)=200,d(S,C)=500,d(B,C)=300$。穷举三个任务的六条开放路线，得到表\ref{tab:metric-example}。
+\begin{table}[!htbp]
+\centering\small
+\caption{带权任务距离下的六条路线}
+\label{tab:metric-example}
+\begin{tabular}{lrlr}
+\toprule 路线 & 距离估计/米 & 路线 & 距离估计/米\\\midrule
+$SABC$&1516.552506&$SBCA$&1221.110255\\
+$SACB$&1629.386508&$SCAB$&1829.386508\\
+$SBAC$&1529.386508&$SCBA$&1408.276253\\
+\bottomrule
+\end{tabular}
+\end{table}
+最小值对应$S\to B\to C\to A$，其移动费用估计为
+\[
+\frac{200+300+721.110255}{5}=244.222051\ \text{秒}.
+\]
+该结果是当前三个任务位置权重固定时的枚举解，不包括检测和清除，也不预知下一次反馈。实际控制程序执行首任务后重新计算节点及路线。
+
+\subsection{有向服务费用及其求解边界}
+第四问的源任务包含接近、探测和预计离开位置。记任务$i$的预计出口为$\bm e_i$，任务$j$的入口候选集为$E_j$、预计出口为$\bm e_j$、内部费用估计为$s_j$。计算时采用
+\begin{equation}
+ \bm p_j^*(i)=\arg\min_{\bm p\in E_j}\|\bm e_i-\bm p\|,\qquad
+ c_{ij}=\frac{\|\bm e_i-\bm p_j^*(i)\|+
+                   \|\bm p_j^*(i)-\bm e_j\|}{5}+s_j.
+ \label{eq:metric-directed}
+\end{equation}
+$c_{ij}$一般不等于$c_{ji}$；入口仅按接近距离选取，也未证明其满足三角不等式。因此它是由欧氏度量构造的有向服务费用，不具有已证明的度量性质。设当前位置为$x$、待排序任务有$m$个、访问次序为$\pi$，两问分别最小化以下费用估计：
+\begin{equation}
+\begin{aligned}
+J_3(\pi)&=\frac{d_\mu(x,\pi_1)+\sum_{t=1}^{m-1}d_\mu(\pi_t,\pi_{t+1})}{5},\\
+J_4(\pi)&=c_{x,\pi_1}+\sum_{t=1}^{m-1}c_{\pi_t,\pi_{t+1}}.
+\end{aligned}
+\label{eq:route-objectives}
+\end{equation}
+当前位置在第三问中视为单个确定节点，在第四问中作为首段的起点；两者均不要求返回起点。第三问的对称边允许用反转片段两端的四条边之差评价2-opt；第四问反转后内部边的方向也改变，必须重算整条路线费用。第四问的排序费用未显式计入未来换台及搜索站扫描费，实际运行计费仍全部保留。每次观测会改变节点、权重与服务费用，因此三角性质只针对当前信息固定时的任务图，不能据此保证整局启发式的性能。
+
+
+\section{问题三：全向源的搜索、定位与清除}
 \label{sec:question3}
 
-\subsubsection{总体结构与任务费用}
-问题三需要同时决定搜索哪些未知频道、先处理哪个已发现源、到哪里补测以及何时清除。本文采用v6策略：以七个责任区保证完整发现，以保守可行域保存观测证据，通过联合开放路线和主动测向选择较低费用的行动，再由完整光学覆盖或圆心收缩完成清除。所有决策只使用公开反馈和动作历史，源真实位置、接收半径及总数不进入控制器。
+\subsection{决策内容与计算参数}
+每轮先在“搜索尚未排除的区域”和“处理已发现源”之间选择任务，再决定源内的测点与清除位置。搜索依据七站覆盖，定位依据保守位置外包，清除依据20米圆盘覆盖。为避免有限候选的费用预测失准后无法完成，在选择额外测点时保留足够次数执行圆心补测。
 
-设总移动距离为$L_{\rm move}$，检测次数为$N_m$，实际换频道次数为$N_s$，失败及成功清除次数分别为$N_f,N_c$。任务虚拟时间为
-\begin{equation}
- \boxed{T=\frac{L_{\rm move}}5+5N_m+N_s+3N_f+5N_c.}
- \label{eq:q3-time}
-\end{equation}
-其中方向、近距离和无信号检测均计入$N_m$。光学操作指定目标频道但不改变测向机当前频道，故不单独增加换频道费。以所有实际源均被清除为前提最小化$T$，平均定位清除时间为$T/N_c$。清除10个源后仍可能有其余源存在，因此源数下界不能作为停止条件。
-
-当前生产参数列于表\ref{tab:q3-policy}。每轮规划默认最多分配0.35秒现实计算时间，且受整局剩余时间约束；该预算用于可选优化，不是机器狗移动或检测的虚拟耗时。预算耗尽时执行已保存的完整方案或圆心后备，后续用真实反馈继续更新。
+实际参数列于表\ref{tab:q3-policy}。每次可选规划调用默认分配0.35秒现实计算时间，且受整局剩余时间约束；源内收紧圆、覆盖规划和主动选点可分别申请预算，因此0.35秒不是整个决策轮的总耗时上限；也不是机器狗移动或检测的虚拟耗时。预算耗尽时执行已保存的完整方案或圆心后备，后续用真实反馈继续更新。
 
 \begin{table}[htbp]
  \centering\small
- \caption{v6主要参数及其决策作用}
+ \caption{全向源策略的主要参数}
  \label{tab:q3-policy}
  \begin{tabularx}{0.96\textwidth}{l l X}
  \toprule
@@ -588,13 +660,13 @@ $\mathcal Z(\bm{p})$按式\eqref{eq:q2-duality}自动包含或排除无信号：
  每源光学覆盖点数上限$K$ &6点&包括失败尝试及最后成功操作\\
  圆心后备清除阈值$r_f$ &19.5米&保留光学范围余量\\
  完整分区覆盖半径$r_c$ &19.99999米&逐分区验证完整覆盖\\
- 每源路线代理节点数 &至多7个&用带权距离评价联合路线\\
+ 每源路线代表节点数 &至多7个&用带权距离评价联合路线\\
  源服务方式 &连续服务&选中源后处理至清除，再更新外层路线\\
  \bottomrule
  \end{tabularx}
 \end{table}
 
-\subsubsection{频道状态与固定接收半径约束}
+\subsection{频道状态与固定接收半径约束}
 对20个频道分别维护未知、已发现、已清除和已排除四种状态，记为UNKNOWN、ACTIVE、CLEARED和ABSENT。UNKNOWN仍允许该频道没有源；一旦获得方向或近距离反馈便确认存在，转为ACTIVE；成功清除后转为CLEARED。ABSENT必须由完整排除证据支持。
 
 对已存在的源$j$，记所有与公开观测相容的位置为$F_j$，程序保存的凸单元并集外包为$\widehat F_j$，维持
@@ -626,7 +698,7 @@ $\mathcal Z(\bm{p})$按式\eqref{eq:q2-duality}自动包含或排除无信号：
 
 为保持式\eqref{eq:q3-invariant}，包含约束使用外接多边形，圆外排除约束使用内接多边形做差，严格半平面使用带容差的闭半平面外包。差集保存为凸单元并集，不因碎片面积小而任意删除。目标圆使用64边外接多边形；后续圆心投影或最小包围圆计算均重新验证完整顶点覆盖。最小包围圆算法可参考Welzl\cite{welzl1991}，但用于行动的圆必须完成包含性检验，计算未完成时保留旧圆。
 
-\subsubsection{七责任区的完整发现与自由停靠}
+\subsection{七责任区的完整发现与自由停靠}
 构造中心站和六个正六边形顶点站：
 \begin{equation}
  \bm{s}_0=\bm0,\qquad
@@ -647,12 +719,12 @@ $\mathcal Z(\bm{p})$按式\eqref{eq:q2-duality}自动包含或排除无信号：
 \end{equation}
 程序在保持原站作为后备的同时，允许选择更接近当前位置的实际停靠点$\bm{p}$。只有$\Omega_{jk}$的每个凸单元顶点$\bm{v}$均满足$\|\bm{p}-\bm{v}\|<1000$并留出数值余量时，该停靠点才可承担相应搜索任务。圆盘的凸性保证全部顶点由同一圆盘覆盖即可覆盖整个凸单元。
 
-若$\Omega_{jk}$已被证明为空，直接完成该责任区排除；若覆盖证书成立且实际检测返回无信号，则源不可能位于$\Omega_{jk}$；若返回方向或近距离反馈，则确认源存在并取消其余发现任务。责任区排除必须对应真实负反馈或完整空集证明，不能以预测无信号代替。对同一点可认证的未知频道批量检测，当前频道优先，以减少切换。
+若$\Omega_{jk}$已被证明为空，直接完成该责任区排除；若覆盖条件成立且实际检测返回无信号，则源不可能位于$\Omega_{jk}$；若返回方向或近距离反馈，则确认源存在并取消其余发现任务。责任区排除必须对应真实负反馈或完整空集证明，不能以预测无信号代替。对同一点满足接收条件的未知频道批量检测，当前频道优先，以减少切换。
 
-每次未知频道的有效搜索至少排除一个未完成责任区，或首次发现该源。因此每个频道至多需要七次发现检测，20个频道合计不超过140次。自由停靠点无法认证或规划超时时返回原站，其当前责任区覆盖仍通过顶点校验。
+每次未知频道的有效搜索至少排除一个未完成责任区，或首次发现该源。因此每个频道至多需要七次发现检测，20个频道合计不超过140次。自由停靠点未通过覆盖检验或规划超时时返回原站，其当前责任区覆盖仍通过顶点校验。
 
-\subsubsection{保留位置不确定性的联合开放路线}
-每次外层规划将尚有未知频道的责任区搜索任务与全部ACTIVE源任务放入同一任务集合。搜索任务的位置为已认证停靠点；源任务的位置仍不确定，因此用带权节点近似从一个任务转移至另一个任务的移动距离。
+\subsection{保留位置不确定性的开放路线}
+每次外层规划将尚有未知频道的责任区搜索任务与全部ACTIVE源任务放入同一任务集合。搜索任务的位置为已满足覆盖条件的停靠点；源任务的位置仍不确定，因此用带权节点近似从一个任务转移至另一个任务的移动距离。
 
 对每个凸单元按顶点扇形划分为三角形：若顶点按序为$\bm{v}_0,\ldots,\bm{v}_{h-1}$，则取$T_t=(\bm{v}_0,\bm{v}_t,\bm{v}_{t+1})$，$t=1,\ldots,h-2$。在每个三角形中使用重心坐标$(2/3,1/6,1/6)$及其两个排列构成三个正权积分节点。记三角形面积为$A_T$，节点为$\bm{x}_\ell$，并定义
 \begin{equation}
@@ -663,19 +735,19 @@ $\mathcal Z(\bm{p})$按式\eqref{eq:q2-duality}自动包含或排除无信号：
 \end{equation}
 无负观测时取$U_j=1500$。三个节点具有相同的面积积分系数$1/3$，半径区间先验还带有公共因子$1/500$；归一化后两者均消去。该权重对应位置按面积均匀、同一固定半径在$[1000,1500]$内均匀的辅助模型：同样面积下，能够搭配较宽半径区间的位置贡献较大。题设未给出这些概率先验，因此权重仅用于路线评分，不用于判无源、保证接收或清除证明。
 
-为控制路线计算量，按节点加权协方差的主轴投影排序，将总权重依次分配给至多七个近等质量组。跨组边界的节点权重可拆分，组内用加权平均位置和组总权重构成代表节点。三角形数量由凸单元顶点数决定，七个组是积分节点的压缩结果。若积分退化、权重为零或未及时完成，使用原保证圆心作为单节点代理。
+为控制路线计算量，按节点加权协方差的主轴投影排序，将总权重依次分配给至多七个近等质量组。跨组边界的节点权重可拆分，组内用加权平均位置和组总权重构成代表节点。三角形数量由凸单元顶点数决定，七个组是积分节点的压缩结果。若积分退化、权重为零或未及时完成，使用原保证圆心作为单个代表节点。
 
-设源$i,j$的归一化节点分别为$(\bm{x}_{ia},w_{ia})$与$(\bm{x}_{jb},w_{jb})$，定义路线边长
+权重归一化后使用第\ref{sec:cost-metric}节的任务度量。对不同任务$i\ne j$及实际位置$\bm p$，边长为
 \begin{equation}
  d(i,j)=\sum_a\sum_b w_{ia}w_{jb}\|\bm{x}_{ia}-\bm{x}_{jb}\|,
  \qquad d(\bm{p},j)=\sum_b w_{jb}\|\bm{p}-\bm{x}_{jb}\|.
  \label{eq:q3-route-distance}
 \end{equation}
-搜索点视为权重为1的确定节点。加权距离保留了位置分散对移动估价的影响，但不代表官方分布下的期望费用，也不是实际路线费用上界。
+搜索点视为权重为1的确定节点，自环取零。式\eqref{eq:metric-triangle}保证当前信息固定时的任务图的三角不等式；完整费用仍须由实际执行计算。
 
 求解时，按当前位置到各任务的入口距离排序，选择最近的至多六个任务分别作为首任务；各自用确定性最近邻补齐完整开放路线，再按索引顺序检查2-opt片段反转，最多12轮，只有边长减少时接受。整个排序过程不依赖随机反转，不要求返回起点。每次只执行当前最优路线的首个搜索批次或首个源任务，任务完成后按实际位置和新观测重排。选中源后连续服务至清除，其内部每次检测后重新比较局部行动，而非每次测向后都重新排列全局任务。
 
-\subsubsection{圆心收缩后备及其费用上界}
+\subsection{圆心收缩后备及其费用上界}
 为使启发式选点随时具有可执行的完成方案，保存覆盖真源的圆$C=(\bm{c},r)$。设在点$\bm{p}$得到方向单位向量$\bm{u}_\gamma$，源距该点的已证上界为$d$，令
 \begin{equation}
  \alpha=\frac1{2\cos\delta_e},\qquad
@@ -706,7 +778,7 @@ $\mathcal Z(\bm{p})$按式\eqref{eq:q2-duality}自动包含或排除无信号：
 \end{equation}
 首段为到当前圆心的距离，求和项界定后续圆心间移动及末次清除移动；其余项为检测、成功清除和必要的频道切换。该费用从实际当前位置计算，源排队期间机器狗位置改变后必须重新计价。圆已足够小时不再测向，也无需为光学操作切换测向机频道。
 
-\subsubsection{主动测向：接收证明、有限情景及额度约束}
+\subsection{主动测向：接收证明、有限情景及额度约束}
 圆心之外的主动候选包括横向偏移点、当前位置、向圆心前进的中间点和保证接收区域的入口点。对于每个候选$\bm{q}$，先验证接收条件，再评价可能带来的后续费用。最直接的条件为整个可行域到$\bm{q}$的距离均不超过1000米；利用同一源的旧正观测，还可采用更宽的充分条件
 \begin{equation}
  \|\bm{x}-\bm{q}\|\le
@@ -731,7 +803,7 @@ $\mathcal Z(\bm{p})$按式\eqref{eq:q2-duality}自动包含或排除无信号：
 \end{equation}
 即本次测量后仍有足够次数执行旧圆后备。圆心动作只需$n(r)\le b_j$。新观测始终进入可行域；新构造圆或最小包围圆只有通过包含性、半径不增、剩余额度及当前位置续行费用检查才替换旧圆。因此主动动作的安全依据是旧圆和剩余额度，不能将有限情景的预测收益当成必然节省。
 
-\subsubsection{完整光学覆盖与结束条件}
+\subsection{完整光学覆盖与结束条件}
 在每次局部决策中，先尝试用至多六个光学圆覆盖当前全部保守顶点的凸包$H$。沿候选方向将$H$划分为条带或小网格中的非空凸分区$H_i$，选择清除点$\bm{z}_i$满足
 \begin{equation}
  H=\bigcup_{i=1}^{\ell}H_i,\qquad
@@ -743,246 +815,494 @@ $\mathcal Z(\bm{p})$按式\eqref{eq:q2-duality}自动包含或排除无信号：
 \begin{equation}
  Z_i=\bigcap_{\bm{v}\in\operatorname{vert}(H_i)}B(\bm{v},r_c).
 \end{equation}
-在$Z_i$内选择靠近当前位置、相邻清除点或下一任务的位置，随后重新验证覆盖。该中心不必固定为格心。完整分区及各自圆盘共同提供覆盖证书；仅验证原凸包的顶点分别落入多个圆不能证明式\eqref{eq:q3-cover-proof}。
+在$Z_i$内选择靠近当前位置、相邻清除点或下一任务的位置，随后重新验证覆盖。该中心不必固定为格心。完整分区及各自圆盘共同提供覆盖条件；仅验证原凸包的顶点分别落入多个圆不能证明式\eqref{eq:q3-cover-proof}。
 
 设从实际当前位置依次到达$\bm{z}_1,\ldots,\bm{z}_\ell$的路长为$L_{\rm clr}$。前$\ell-1$次失败、最后一次成功时，剩余费用上界为
 \begin{equation}
  C_{\rm clr}=\frac{L_{\rm clr}}5+3(\ell-1)+5.
  \label{eq:q3-cover-cost}
 \end{equation}
-提前成功则立即停止，费用不会超过该值。选中覆盖方案后锁定整条路线，失败反馈虽继续收紧可行域，但不插入其他源任务或新测向。单圆与二圆覆盖分别对应$\ell=1,2$，因此二清已经是v6结束条件的一部分，无需等到单个包围圆足够小才开始清除。
+提前成功则立即停止，费用不会超过该值。选中覆盖方案后锁定整条路线，失败反馈虽继续收紧可行域，但不插入其他源任务或新测向。单圆与二圆覆盖分别对应$\ell=1,2$，因此二清已经是全向源策略结束条件的一部分，无需等到单个包围圆足够小才开始清除。
 
 例如，局部可行域为$[-20,20]\times[-2,2]$、当前位置为原点时，分成左右两个凸矩形。取$\eta=20-\sqrt{r_c^2-2^2}\approx0.1002613$米，清除点为$(-\eta,0)$与$(\eta,0)$，可分别覆盖两个分区。依次访问两点的路长约0.300784米，完整清除费用上界约8.0602秒。这个例子说明允许中心在可行集合内移动可以缩短行动距离；它是局部构造，不代表整局平均成绩。
 
-若联合路线给出下一任务代理位置$\bm{h}$，还比较各个可能成功端点到$\bm{h}$的衔接费用：
+若联合路线给出下一任务代表位置$\bm{h}$，还比较各个可能成功端点到$\bm{h}$的衔接费用：
 \begin{equation}
- C_{\rm exit}(\bm{h})=max_{1\le i\le\ell}
+ C_{\rm exit}(\bm{h})=\max_{1\le i\le\ell}
  \left\{\frac{L_i}{5}+3(i-1)+5+
               \frac{\|\bm{z}_i-\bm{h}\|}{5}\right\},
  \label{eq:q3-exit}
 \end{equation}
-其中$L_i$为清除路线前缀长度。取所有成功分支的最大值避免只按最后一点成功估价。但$\bm{h}$可能是另一个源的代理位置，会随未来观测改变，故该项用于跨任务衔接的启发式排序。
+其中$L_i$为清除路线前缀长度。取所有成功分支的最大值避免只按最后一点成功估价。但$\bm{h}$可能是另一个源的代表位置，会随未来观测改变，故该项用于跨任务衔接的启发式排序。
 
-\subsubsection{实际决策顺序、共享检测与全局终止}
-v6每次进入某个ACTIVE源的服务程序后，按以下顺序执行：
+\subsection{实际决策顺序、共享检测与全局终止}
+全向源策略每次进入某个ACTIVE源的服务程序后，按以下顺序执行：
 \begin{enumerate}[label=\arabic*),leftmargin=*]
- \item 用完整可行域尝试收紧包围圆，保存通过检查的圆证书。
+ \item 用完整可行域尝试收紧包围圆，保存通过检查的包围圆。
  \item 构造少量光学点的完整覆盖路线，与当前圆心后备评分比较；若选中覆盖，锁定路线并执行至首次成功。
  \item 若未采用覆盖且圆半径已不超过19.5米，执行保证成功的单点清除。
  \item 否则搜索有接收证明且满足额度约束的主动测点，用式\eqref{eq:q3-active-score}评分；无合格候选或规划超时时检测旧圆圆心。
  \item 根据实际方向或近距离反馈更新状态；源仍未清除时返回步骤1。
 \end{enumerate}
-上述顺序先比较完整光学覆盖与后备，再搜索主动测点。局部候选评价中的“测后覆盖”只是预测分支，真正执行光学清除前仍需用实际观测重新取得覆盖证书。
+步骤2先比较完整光学覆盖与圆心补测；只有未采用覆盖时才执行主动测点搜索。局部评分中的测后覆盖是估计分支，真正清除前仍要按真实反馈验证覆盖条件。
 
 搜索停靠点以及一个源清除后的服务终点，可以为其他合格ACTIVE源安排共享检测，以利用已经发生的移动。每源共享至多两次，且与主动及圆心补测共同计入12次额度；共享筛选保留六次圆心后备，跳过已测同频道同点并检查几何间距等门槛。共享仍支付5秒检测和可能的1秒换频道，其无信号反馈进入几何状态并保留旧圆。默认连续处理当前源期间，不在每个中间测点主动切换去检测其他频道；这与服务完成后的共享机会不同。
 
-\begin{figure}[htbp]
- \centering
- 
-% BEGIN merged: ai_version/figures/q3_flow.tex
-\begin{tikzpicture}[x=1cm,y=1cm,>=stealth,
- box/.style={draw=black!65,rounded corners=2pt,align=center,
-             text width=5.3cm,minimum height=0.85cm,font=\footnotesize,fill=black!2},
- arr/.style={->,semithick,draw=black!75}]
- \node[box,text width=8cm] (init) at (0,0) {初始化20频道、七责任区与剩余额度};
- \node[box,text width=8cm] (route) at (0,-1.3) {联合排序，执行首任务};
- \node[box] (search) at (-3.45,-2.8) {责任区搜索\\认证停靠点，扫描未知频道};
- \node[box] (source) at (3.45,-2.8) {连续处理已发现源\\更新可行域与有效包围圆};
- \node[box] (feedback) at (-3.45,-4.4) {真实反馈更新责任区账本\\发现源则登记，近距离则清除};
- \node[box] (cover) at (3.45,-4.4) {比较光学覆盖与圆心后备\\选中覆盖则锁定路线并清除};
- \node[box] (measure) at (3.45,-6.1) {小圆直接清除；否则测向\\优先主动点，无改进则用圆心};
- \node[box,text width=8cm] (done) at (0,-7.8) {首任务完成：考虑终点共享，更新状态};
- \node[box,text width=8cm] (stop) at (0,-9.1) {全部频道已清除或有充分排除证据：退出};
- \draw[arr] (init)--(route);
- \draw[arr] (route.south)--++(0,-.35)-|(search.north);
- \draw[arr] (route.south)--++(0,-.35)-|(source.north);
- \draw[arr] (search)--(feedback);
- \draw[arr] (source)--(cover);
- \draw[arr] (cover)--node[right,font=\footnotesize]{未清除}(measure);
- \draw[arr] (feedback.south)--++(0,-2.55)-|(done.north);
- \draw[arr] (measure.south)--++(0,-.55)-|(done.north);
- \draw[arr] (measure.east)--++(.45,0)|-node[pos=.65,right,font=\footnotesize,align=left]{源仍\\未清除}(source.east);
- \draw[arr] (cover.west)--++(-.3,0)--node[left,font=\scriptsize,align=center]{覆盖\\已清除}++(0,-2.5)-|(done.north);
- \draw[arr] (done)--(stop);
- \draw[arr] (done.west)--(-6.6,-7.8)--(-6.6,-1.3)--node[above,font=\footnotesize]{仍有任务}(route.west);
-\end{tikzpicture}
-% END merged: ai_version/figures/q3_flow.tex
 
- \caption{v6控制流程。实线为实际决策顺序；右侧回路表示同一源内部重复服务。外层仅在首任务完成后更新联合路线，所有行动均受现实截止检查约束。}
- \label{fig:q3-flow}
-\end{figure}
-
-正常结束要求20个频道全部处于CLEARED或ABSENT。未知频道在七个责任区全部排除、完整可行域被证明为空，或已确认16个不同源后可判ABSENT；所有已确认源仍必须完成清除。每个源首次发现后至多使用$M=12$次额外检测和$K=6$次光学尝试，因此正常混合路径满足有效动作数界
+正常结束要求20个频道全部处于CLEARED或ABSENT。未知频道在七个责任区全部排除、完整可行域被证明为空，或已确认16个不同源后可判ABSENT；所有已确认源仍必须完成清除。每个源首次发现后至多使用$M=12$次额外检测和$K=6$次光学尝试，因此上述策略满足有效动作数界
 \begin{equation}
  \boxed{N_m+N_f+N_c\le140+16(M+K)=428.}
  \label{eq:q3-action-bound}
 \end{equation}
-首次发现计入140次，共享、主动和圆心补测不重复另建额度。七责任区账本保证未知频道有限步内完成发现或排除；圆心后备与式\eqref{eq:q3-quota}保证已发现源始终可在剩余额度内完成；完整覆盖路线保证选中光学路径后有限次成功。这三点共同建立正常数学模型下的有限完成性。
+首次发现计入140次，共享、主动和圆心补测不重复另建额度。七责任区记录保证未知频道有限步内完成发现或排除；圆心后备与式\eqref{eq:q3-quota}保证已发现源始终可在剩余额度内完成；完整覆盖路线保证选中光学路径后有限次成功。这三点共同建立题设条件下的有限次完成。
 
 该动作数界不包含进入、退出和同请求重试，也不意味着网络环境下必在20分钟现实窗口内结束。实现依据接口返回的实际剩余时间，预留通信与退出余量，串行发送动作；交换状态不确定时不继续发出新的物理动作。若现实截止或协议异常导致未完成，应如实记录未完成状态，不能将中止解释为全部清除。
-% END merged: ai_version/sections/question3.tex
 
 
-% ============================================================
-% 七、模型检验与敏感性分析
-% ============================================================
-\section{模型检验与敏感性分析}
+\section{问题四：混合源的搜索、定位与清除}
+\label{sec:question4}
+
+\subsection{定向接收的几何约束}
+问题四中，无信号既可能表示超出接收距离，也可能来自定向源的背面。
+设源位置为$\bm q$、接收半径为$R\in[1000,1500]$，发射正面的单位法向为$\bm n$。
+对定向源，在$\bm p$收到信号的必要充分条件为
+\begin{equation}
+ \|\bm p-\bm q\|\le R,\qquad
+ \bm n^\mathsf T(\bm p-\bm q)\ge0 .
+ \label{eq:q4-visible}
+\end{equation}
+全向源只保留距离条件。因此不能沿用全向问题中“无信号即位于接收圆外”的裁剪。
+本文策略用保守凸多边形$F_j$保存每个频道的位置外包，
+正测交入1500米距离界及半宽$\delta_e=1.005^\circ$的角域；
+普通负反馈只记入历史，只有下述成对证明才产生新的距离界。
+朝向、半径和位置的有限相容情景只参与费用排序，不代替连续区域证明。
+
+\subsection{21站的连续全朝向发现}
+固定站点为$\bm s_0,\ldots,\bm s_{20}$，完整坐标随计算结果保存。
+从$[-1800,1800]^2$开始递归四等分；整个矩形位于目标圆外时排除，否则寻找见证站集合$W(C)$，
+要求
+\begin{equation}
+ \max_{\bm v\in\operatorname{vert}(C)}
+ \|\bm s_i-\bm v\|<1000-10^{-4}\quad(i\in W(C)),
+ \qquad C\subset\operatorname{int}\operatorname{conv}
+       \{\bm s_i:i\in W(C)\}.
+ \label{eq:q4-cell-cover}
+\end{equation}
+第二项通过矩形四角到凸包各边的内侧距离均大于$10^{-4}$米检验。
+距离的凸性保证每个见证站接收到整个单元的距离均小于1000米。
+又因任意$\bm q\in C$位于见证站凸包内部，对任意$\bm n$必有
+$\max_{i\in W(C)}\bm n^\mathsf T(\bm s_i-\bm q)>0$，
+故至少一个见证站同时满足式\eqref{eq:q4-visible}。
+未通过覆盖检验的单元继续细分，不能以采样点通过替代整个单元通过。
+
+对上述21站点位独立重建分区并逐角、逐边复算，得到28193个树节点，
+其中10455个覆盖叶、10690个圆外叶，最深17层；
+最小接收余量为0.00230896米，最小凸包内侧余量为0.00010465米。
+两类叶完整拼回初始正方形，故结论覆盖目标圆内所有位置与全部朝向。
+每个未知频道在全部21站取得有效负反馈后才可排除，发现检测至多$21\times20=420$次。
+
+\subsection{一对测点的距离收缩性质}
+以当前已取得正反馈的测点$A$为原点、示向方向为横轴，源被包含在
+$0\le r\le d,\ |\theta|\le\delta_e$中。
+取$P_\pm=(ad,\pm bd)$，其中$0<a<1$、$b>a\tan\delta_e$。
+固定角度后，点到探点的距离平方关于$r$为凸函数；端点$r=d$上的最大值在反侧角边界取得，
+故全扇形到任一探点的最远距离为$\beta d$，其中
+\begin{equation}
+ \beta=\max\!\left\{\sqrt{a^2+b^2},
+ \sqrt{(\cos\delta_e-a)^2+(\sin\delta_e+b)^2}\right\},
+ \qquad \alpha=\frac{a}{\cos\delta_e}.
+ \label{eq:q4-factors}
+\end{equation}
+若$\beta d<1000$，无信号只能由背面解释。
+任一探点为正反馈时，将它作为新的正测点并取$d'=\beta d$。
+若两个指定探点均为负反馈，反设源的横坐标$x>ad$，
+则线段$A\bm q$与$x=ad$的交点落在$P_-P_+$上：
+前者属于发射闭正面，后者却完全位于严格背面，矛盾。
+因此$x\le ad$，进而$d'=\alpha d$。
+这个结论不适用于单个负反馈或任意拼接的两次负反馈。
+
+混合源策略从11组$(a,b)$中选择，当前剩余$k$轮时还须满足
+\begin{equation}
+ \beta d\le1000-10^{-5},\qquad
+ \frac{d\max(\alpha,\beta)\,0.510^{\,k-1}}
+      {2\cos\delta_e}<20-10^{-4}.
+ \label{eq:q4-recovery}
+\end{equation}
+标准对$(0.5,0.08)$给出$\alpha=0.5000769277$、
+$\beta=0.5092741670<0.510$。
+由扇形覆盖圆半径$d/(2\cos\delta_e)$，
+初始$d=1500$时连续六轮标准收缩后的半径约为13.08694米。
+式\eqref{eq:q4-recovery}允许本轮采用不同收缩率，但保证后续恢复标准对仍能完成；
+例如$(0.65,0.15)$在初始状态因全扇形接收界超过1000米而被拒绝。
+实现先测较近端，正反馈即结束本轮，首测负反馈才测另一端；near则原地清除。
+故每源最多六轮、12次核心检测，而不是每轮固定两次。
+
+\begin{table}[!htbp]
+ \centering\small
+ \caption{标准测点对的两个可实现反馈算例}
+ \label{tab:q4-pair-examples}
+ \begin{tabular}{lrrrr}
+ \toprule
+ 源位置$\bm q$/米 & 探测次数 & 新距离界/米 & 新覆盖半径/米 & 本轮费用/秒\\
+ \midrule
+ $(1200,0)$：首测正反馈 &1&763.911251&382.014391&156.907867\\
+ $(300,0)$：完整双负 &2&750.115392&375.115400&209.907867\\
+ \bottomrule
+ \end{tabular}
+\end{table}
+表\ref{tab:q4-pair-examples}取$A=(0,0)$、首次示向$0^\circ$，
+两源均向西发射，接收半径分别为1500米、1000米；
+$P_\pm=(750,\pm120)$，两例源到首探点均为465.725241米，却因朝向关系得到不同反馈。
+第一例新示向为$14.93^\circ$；第二例两探点均在背面。
+费用从已取得原点正测后计算，测向频道保持不变：
+首段759.539334米，第二段仅在双负例中增加240米。
+表中只使用测点对的距离界收缩，未叠加多边形收紧，也未计最终清除。
+
+\subsection{额外测点与光学清除的选择}
+测点对之外，每源另有至多3次单测，单次移动不超过600米。
+候选由当前位置、沿示向推进$0,0.15d,0.30d$后的横向$\pm75,\pm150$米偏移，
+以及外包圆心的四个横向偏移构成，初始至多17点，再排除已测点和3000米规划域外点。
+记$\mathcal H$为至多24个公共历史相容情景，单测评分为
+\begin{equation}
+ \widehat Q_1(\bm p)=\frac{\|\bm x-\bm p\|}{5}+5+
+ \frac1{|\mathcal H|}\sum_{h\in\mathcal H}
+ \begin{cases}
+ \widehat V_+(\bm p,h),&\text{预测可见},\\
+ \widehat Q_{\rm pair}(\bm p,h),&\text{预测无信号}.
+ \end{cases}
+ \label{eq:q4-single-voi}
+\end{equation}
+正反馈分支以$-0.8^\circ,0,0.8^\circ$三个误差样本预测新外包及完成费用；
+负反馈分支保留旧几何，预测从$\bm p$执行测点对。
+只有$\widehat Q_1+5<\widehat Q_{\rm pair}(\bm x)$才补测。
+这5秒是费用差门槛，另一次检测本身的5秒已计入式\eqref{eq:q4-single-voi}。
+同源首测的换台费为公共常数，排名时省略，真实执行照常计费；
+情景均值与误差样本均不是题设给定的概率分布。
+
+实际顺序为：先检查单点清除，选测点对并比较一次额外单测；
+测后若不能直接清除，再选测点对，继而比较最多三点的完整光学覆盖。
+将整个$F_j$划分为凸单元$C_\ell$，清除点$c_\ell$须满足
+\begin{equation}
+ F_j=\bigcup_{\ell=1}^{m}C_\ell,\quad m\le3,\qquad
+ \max_{\bm v\in\operatorname{vert}(C_\ell)}
+ \|c_\ell-\bm v\|\le19.99999 .
+ \label{eq:q4-optical-cells}
+\end{equation}
+每个单元由同一个圆覆盖，才能由顶点推出内部全覆盖。
+在加入同一下一任务入口的离开费后，光学预测费用加1秒仍小于射频方案时，
+连续执行整条清除路线；中间未命中每次支付3秒，首次成功支付5秒并停止。
+若未选择覆盖，则执行本轮成对探测；两次负反馈之间不换任务。
+一次服务不连续追加第二、第三次额外单测，重排也不重置任一额度。
+
+\subsection{任务排序的数值计算}
+对源任务，入口集合$E_j$取当前满足接收与收缩条件的探点，预计出口$\bm e_j$取外包质心，
+固定服务费用估计$s_j=5h_j+5$，其中$h_j$按当前覆盖半径估算并受剩余轮数截断。
+可直接清除的源以圆心为入口、出口且$s_j=5$；
+搜索站以站点坐标为入口、出口且$s_j=0$。
+按式\eqref{eq:metric-directed}先选择最近入口，再计算完整服务边。
+入口选择没有最小化整条服务边，边权也未计搜索站的实际扫描费与换台费，
+故仅用于排序。源码按完整有向路线费用评估反转，不能套用对称四边差。
+
+取当前位置$(500,300)$，频道2在原点取得$0^\circ$示向，
+频道3在$(300,500)$、$(500,300)$分别取得$0^\circ,90^\circ$示向。
+由真实节点构造程序得到：频道2出口约$(1000,0)$、$s_2=35$；
+频道3已可清除，圆心约$(500.061566,500.061566)$、$s_3=5$。
+再加入规范站6 $(992.551775,0.851598)$，
+计算得$c_{23}=146.421357$秒、$c_{32}=181.437742$秒。
+六种开放顺序的评分依次为
+\begin{equation*}
+ \begin{array}{c|rrr}
+ \text{顺序}&3\to2\to6&2\to6\to3&3\to6\to2\\
+ \text{评分/秒}&227.949408&298.823539&329.772095\\ \hline
+ \text{顺序}&6\to2\to3&2\to3\to6&6\to3\to2\\
+ \text{评分/秒}&406.186052&438.745547&441.944265
+ \end{array}
+\end{equation*}
+联合调度在此小例选择第一种，与六序枚举一致；这些数值是服务费用估计，
+不能当作实际完成时间或一般规模下的全局最优证明。
+
+\subsection{全频道停止与有限费用上界}
+只有20个频道均为CLEARED或ABSENT才正常结束；已确认16个不同源时，
+可排除其余未知频道，但已发现源仍须清除。
+几何约束和计数跨任务保留，默认每源核心检测不超过12次、额外单测不超过3次。
+每次源服务完成一次收缩或完成清除，因此高层任务至多
+$21+16\times7=133$个。射频检测至多$420+192+48=660$次；
+每源最多一条三点完整清除路线，故成功清除至多16次、失败至多32次。
+搜索、核心检测与清除共至多$21+192+48=261$段移动，
+各端点在3000米规划域内，每段用6000米保守计；
+另48段单测移动各不超过600米，从而
+\begin{equation}
+ T\le\frac{261\times6000+48\times600}{5}
+       +660\times6+32\times3+16\times5
+   =323096\ {\rm s}<360000\ {\rm s}.
+ \label{eq:q4-total-bound}
+\end{equation}
+此界依赖合法反馈、有效几何条件和默认参数，说明虚拟费用有限，
+不意味着现实20分钟内必然完成，也不是平均性能结果。
+上述覆盖复核、测点对分支与六序费用均由
+\path{ai_version/q4_geometry_calculations.py}复算，
+全部输入及结果保存于\path{ai_version/q4_geometry_results.json}。
 
 
-% BEGIN merged: ai_version/sections/q23_validation.tex
-\subsection{几何构造与实现一致性检验}
-问题一采用解析三角形及退化区域检验直径和覆盖判定。问题二的离线程序检查正方形裁剪直径、首次圆弧外包、正负侧移镜像及观测角域扩大后的包含关系，并保存保证接收域内251个粗网格点与237个局部加密点、两圆域内291个粗网格点与277个局部加密点的全部结果。四个候选域的包含关系逐点复核；对保证接收域内的代表点，直接枚举首次扇形上的位置与半径组合，确认第二次距离始终不超过最小相容半径；对域外的代表点，以$0.5$米步长扫描整条首次扇形，确认可产生无信号的位置恰好止于$\rho_{\max}$，与式\eqref{eq:q2-nosignal-sliver}一致。代表点角度上界与采样最大值的间隙均不超过0.01米；该间隙只衡量观测角区间细分的剩余松弛，不是连续空间最优性的误差界。
+\section{计算结果与检验}
+\subsection{几何条件的检验}
+问题一的程序除三个完整观测算例外，还处理单点、线段、空集和无界区域，检查重复约束、角度加$360^\circ$、平移及旋转下的结果一致性。问题二只搜索保证接收域内的点；观测角连续区间的外包与径向边界检查防止遗漏不利反馈。具体数值和搜索范围已在对应章节给出。
 
-问题三按当前生产配置核对七站半径、额外测量额度、覆盖点数、连续源服务、辅助路线权重及源内动作顺序。独立几何复算给出外围最远接收距离996.9497米，以及六次圆心补测后的半径11.7314米，与完整发现和圆心后备推导一致。图\ref{fig:q3-guarantees}给出两项构造。当前工作未重新运行完整闭环仿真，因此这些检验仅支持几何构造和实现描述的一致性。
+问题三的七站覆盖由式\eqref{eq:q3-station-proof}的区间端点检验得到，圆心补测直接复算式\eqref{eq:q3-radius-recursion}；图\ref{fig:q3-guarantees}给出两项几何关系。问题四对21站覆盖分区逐单元复核，并分别构造测点对返回正反馈和双负反馈的实际源，检验距离收缩值。以上是对连续区域的几何计算，不能由少量随机点的接收率替代。
 
-\begin{figure}[htbp]
- \centering
- \includegraphics[width=0.98\textwidth]{ai_version/figures/q3_guarantees.pdf}
- \caption{问题三的发现和完成后备。左图虚线为半径1800米的源目标圆域，七个实线圆为1000米接收圆；右图为$\delta_e=1.005^\circ$下的半径递推，纵轴采用以2为底的对数刻度。两图来自解析构造，均非模拟器测试结果。}
- \label{fig:q3-guarantees}
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=0.95\textwidth]{ai_version/figures/q3_guarantees.pdf}
+\caption{七站接收圆覆盖目标区域；圆心补测六次后，包围圆半径小于19.5米。}
+\label{fig:q3-guarantees}
 \end{figure}
 
-\subsection{参数变化与证据适用范围}
-问题二的固定选点误差灵敏度见第\ref{sec:question2}节；其中示向度分支随误差界近似线性变化，无信号分支几乎不受影响，因此两类反馈中哪一类决定目标值本身依赖误差界的取值。问题三的七站构型可由式\eqref{eq:q3-station-proof}重新验证：从原点依次访问六个外围站且不返回时，独立巡访路长为$6a_0$。将外围半径从1200米减为1130米，该分项减少420米，即84秒移动时间；联合路线的实际源服务会改变行程，故不能将84秒直接解释为整局收益。
+\subsection{本地案例与统计口径}
+程序在本地模拟环境中只读取与正式接口相同含义的公开反馈。第三问采用20个位置随机分布案例，随机种子为8293100至8293119；16例使用随位置平滑变化的固定误差，4例使用由位置确定的离散散列误差。所有误差均满足题设界限，同点重复检测不重新抽取误差。
 
-额外检测上限与光学点数会同时影响候选自由度和动作数界。增加额度允许更多主动观测，但也可能增加检测费用；增加覆盖点数可能提前结束测向，却增加失败光学操作和覆盖规划开销。当前取$M=12,K=6$，式\eqref{eq:q3-action-bound}说明其宽松动作界。若要比较参数性能，应在相同保留场景上配对运行，并分别报告清除比例、移动时间、检测和切换费用、失败清除费用及现实计算时间，而不只比较成功源的平均值。
+第四问正常组为20个混合随机案例，种子8292100至8292119，使用16例平滑误差及4例散列误差。扩展组为100例，种子8290100至8290199，包括60例混合随机分布，以及朝外环形分布、网格位置、全向源和跨角度零点各10例；误差构成为70例平滑、20例散列、正负极值各5例。扩展组用于检查更多几何和误差情形，其案例组成与正常组不同。
 
-提供的v6说明提及历史离线发布评估，但当前项目缺少对应逐例报告与冻结源码审计材料，本稿不将其汇总百分比作为当前版本的验证结果。优化有效性需由独立闭环演练和官方测试继续检验。
-
-\subsection{官方测试指标与待补结果}
-按题目要求，清除比例和平均定位清除时间分别定义为
+对第$b$局记总虚拟时间为$T_b$、实际源数为$n_b$、清除数为$c_b$，采用
 \begin{equation}
- \eta_{\rm clear}=\frac{N_c}{N_{\rm true}},\qquad
- \overline T=\frac{T}{N_c}\quad(N_c>0).
+\overline t=\frac{\sum_bT_b}{\sum_bn_b},\qquad
+\eta=\frac{\sum_bc_b}{\sum_bn_b}.
+\label{eq:result-statistics}
 \end{equation}
-总源数$N_{\rm true}$只能由测试结束后的模拟器信息取得，不能在行动过程中读取或用已清除数代替。正式测试表采用模拟器案例编码与显示结果，程序运行时间与式\eqref{eq:q3-time}的虚拟时间分别记录。表\ref{tab:q3-official}为待填记录，当前未提供可核验的正式成绩。
+前者是按源数加权的每源平均时间，而非各局$T_b/n_b$的简单平均。计费覆盖整局全部行动，包括最后一个源清除后的未知频道排除。下表由保存的逐例实际运行结果重算；另对两问各重新执行一个案例，时间、动作次数及动作摘要均与保存记录一致。单例复核不代表重新运行全部样本。
 
-\begin{table}[htbp]
- \centering\small
- \caption{问题三正式测试记录（尚未取得对应成绩与日志）}
- \label{tab:q3-official}
- \begin{tabularx}{\textwidth}{l*{4}{>{\raggedright\arraybackslash}X}}
- \toprule
- 测试 & 案例编码 & 清除源数 & 平均定位清除时间/秒 & 程序运行时间/秒\\
- \midrule
- 1 &待取得&待取得&待取得&待取得\\
- 2 &待取得&待取得&待取得&待取得\\
- 3 &待取得&待取得&待取得&待取得\\
- \bottomrule
- \end{tabularx}
+\begin{table}[!htbp]
+\centering\small
+\caption{本文策略的本地合成案例结果}
+\label{tab:performance}
+\begin{tabular}{lrrrr}
+\toprule 案例组 & 局数 & 清除数/源数 & 总虚拟时间/秒 & 每源时间/秒\\\midrule
+全向源 &\ClaimValue{q3.cases}&247/247&\ClaimValue{q3.time_s}&\ClaimValue{q3.time_per_source_s}\\
+混合源正常组 &\ClaimValue{q4_normal20.cases}&257/257&\ClaimValue{q4_normal20.time_s}&\ClaimValue{q4_normal20.time_per_source_s}\\
+混合源扩展组 &\ClaimValue{q4_extended100.cases}&1359/1359&\ClaimValue{q4_extended100.time_s}&\ClaimValue{q4_extended100.time_per_source_s}\\
+\bottomrule
+\end{tabular}
 \end{table}
-三次正式测试后须将原名导出的加密日志纳入支撑材料，并与案例编码逐一对应。离线计算、配置检查和理论动作界均不能替代该表的实测结果。
-% END merged: ai_version/sections/q23_validation.tex
+
+三组案例均全部完成。独立检查同时核对真实源是否始终包含在所保存区域内、搜索排除是否有相应依据、清除覆盖是否完整，以及动作数量是否满足规定的上限。该结果说明程序在所列案例上满足完成条件；连续完成性仍以相应章节的几何条件和次数约束为依据。
+
+\subsection{费用分解与算例核算}
+将式\eqref{eq:q3-time}中的五项分别求和，再除以各组总源数，得到表\ref{tab:cost-breakdown}。末位误差来自四舍五入。
+\begin{table}[!htbp]
+\centering\small
+\caption{平均每源虚拟费用分解（秒）}
+\label{tab:cost-breakdown}
+\begin{tabular}{lrrrrrr}
+\toprule 案例组&移动&检测&换台&清除失败&清除成功&合计\\\midrule
+全向源&\ClaimValue{q3.costs_per_source_s.movement}&\ClaimValue{q3.costs_per_source_s.measurement}&\ClaimValue{q3.costs_per_source_s.channel_switch}&\ClaimValue{q3.costs_per_source_s.clear_failed}&5.000&232.802\\
+混合正常&\ClaimValue{q4_normal20.costs_per_source_s.movement}&\ClaimValue{q4_normal20.costs_per_source_s.measurement}&\ClaimValue{q4_normal20.costs_per_source_s.channel_switch}&\ClaimValue{q4_normal20.costs_per_source_s.clear_failed}&5.000&449.081\\
+混合扩展&\ClaimValue{q4_extended100.costs_per_source_s.movement}&\ClaimValue{q4_extended100.costs_per_source_s.measurement}&\ClaimValue{q4_extended100.costs_per_source_s.channel_switch}&\ClaimValue{q4_extended100.costs_per_source_s.clear_failed}&5.000&429.809\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+三组移动费用占比分别为\ClaimValue{q3.costs_pct.movement}\%、\ClaimValue{q4_normal20.costs_pct.movement}\%和\ClaimValue{q4_extended100.costs_pct.movement}\%，是总费用的主要部分。检测次数分别为2094、4608、22836，实际换台次数为1950、4207、20825。清除失败次数为91、43、271；它们产生的费用已计入结果，不能只报告成功清除的5秒。
+
+以第四问种子8292100的实际执行为例：11个源全部清除，检测260次、换台242次、光学操作14次，其中失败3次。移动总长22051.314664米，因此
+\begin{equation}
+\begin{aligned}
+T&=\frac{22051.314664}{5}+5\times260+242+3\times3+5\times11\\
+ &=6016.262933\ \text{秒},\qquad T/11=546.932994\ \text{秒/源}.
+\end{aligned}
+\end{equation}
+接口逐段累积得到6016.262935秒，两者相差约$2\times10^{-6}$秒，来自输出精度。这一核算把任务距离、实际路长和操作费区分开来：只有后两者进入最终成绩。
+
+\subsection{案例差异与计算开销}
+全向源20例中，单局每源时间范围为194.76至300.61秒；混合正常组为212.77至658.49秒。每源最慢案例分别为种子8293116的10个源、总时3006.096703秒，以及种子8292112的10个源、总时6584.856143秒。混合扩展组最慢每源案例为种子8290104，603.62秒/源。这些绝对值表明均值不能代表每一种源分布，尤其定向源需要额外移动以获得可见反馈。
+
+控制器本地计算时间与机器狗的虚拟时间分开统计。全向源、混合正常组、混合扩展组的平均控制器用时分别为\ClaimValue{q3.controller_wall_mean_s}、\ClaimValue{q4_normal20.controller_wall_mean_s}和\ClaimValue{q4_extended100.controller_wall_mean_s}秒/局。它们是对应本地运行时的计算用时，不包括正式服务的网络等待，也不能据此证明所有机器和通信条件下均满足现实时间上限。
+
+\section{结论与适用范围}
+问题一通过顶点计算区分区域直径与圆覆盖条件。问题二利用首次接收推导四圆保证接收域，在有限候选中得到最坏后验直径上界111.00米的第二测点。
+
+第三问的七责任区和圆心补测分别保证搜索完整性与已发现源的有限次清除，带权任务距离用于保留位置不确定性。第四问通过连续站点覆盖处理未知朝向，通过测点对的正反馈及双负反馈推导收缩界。所列本地案例全部清除，平均每源时间已在表\ref{tab:performance}给出。
+
+定位区域的包含关系、保证接收和清除覆盖依赖题设条件及数值余量。有限情景、辅助权重与局部路线反转不提供整局全局最优性；候选网格最优也不等于连续区域最优。四圆域的精确表示要求首次环扇形未受目标圆裁切，发生裁切时仍可作为保证接收的子域使用。
+
+\CumcmAIUsed{问题一至四的建模推导与核对、论文撰写、离线几何计算、本地演练与费用复算、图表整理及排版检查}
 
 
-% ============================================================
-% 八、模型评价与推广
-% ============================================================
-\section{模型评价与推广}
-
-\subsection{模型优点}
-\begin{enumerate}
-  \item 角域、距离和固定半径耦合共同保留全部相容位置，便于逐条追溯检测与排除证据；
-  \item 问题二以最坏直径衔接问题一，问题三以完整覆盖衔接实际清除，评价指标具有明确几何含义；
-  \item 费用优化与完成条件分别验证，有限情景评分或路线改进未完成时，仍有圆心收缩和固定站搜索后备。
-\end{enumerate}
-
-\subsection{模型不足}
-\begin{enumerate}
-  \item 空间网格、有限分区覆盖和2-opt只搜索部分候选，未取得第二点或整局路径的连续全局最优证明；
-  \item 凸包外包可能填回已排除孔洞，路线权重和有限情景也可能偏离实际源分布，因此预测费用不保证每次改善；
-  \item 几何有限完成性不控制网络延迟，正式时效性仍需官方测试检验；本稿尚未提供相应成绩与日志。
-\end{enumerate}
-
-\subsection{模型推广}
-可在保持完整几何与后备额度的条件下，将光学覆盖、主动测向和跨频道中途补测纳入更统一的局部费用比较，以减少当前先覆盖后测向的顺序限制。但中途切换需计入检测及往返换频道成本，并重新验证每个源的剩余额度。对于定向源，无信号还可能由辐射方向造成，问题三的1000米排除和七站发现证明不能直接沿用；问题四须另行建立方向与位置的联合可行域。
-
-% ============================================================
-% 九、结论
-% ============================================================
-\section{结论}
-本文已完成问题一至三的几何建模与算法描述，当前证据支持以下结论：
-\begin{enumerate}
-  \item 问题一将有界测向误差表示为半平面交集，并用顶点对枚举求取定位多边形的精确几何直径。直径圆域覆盖的充要条件为所有顶点到直径端点中点的距离均不超过$D/2$；该条件并非对所有凸多边形成立。构造的可实现等边三角形定位区域直径为36米，最小覆盖半径约为20.7846米，说明后续清除策略不能仅依据$D\leq40$米决策；
-  \item 问题二由首次接收的条件半径区间给出精确的保证接收域，其形式为四个等半径圆盘的交集；并证明该域恰是无信号反馈不可能出现的测点集合，域外的无信号后验限于首次点附近的窄扇形。以连续相容反馈的最坏后验直径优化第二点，标准化离线算例在保证接收域内的较优网格点为$(840,\pm550)$米，上界约111.00米；允许一次无信号反馈时，$(930,\pm560)$米将目标值降至约98.74米，降幅11.04\%。二圆覆盖作为后续清除导向的拓展指标，其既有上界尚未认证20米二清条件；
-  \item 问题三采用1130米外围站构型及责任区自由停靠完成发现，通过联合开放路线与主动测点比较减少后续费用，并保留完整光学覆盖和圆心收缩后备。在正常模型条件下，每源12次额外检测、至多六次光学尝试对应不超过428次有效动作；
-  \item 本稿的量化结果来自离线几何计算。有限完成性与官方现实时间内的成功率是不同检验对象，后者须由三次正式测试及日志补充验证。
-\end{enumerate}
-
-% ============================================================
-% AI 工具使用声明：2026 官方要求放在参考文献之前，二选一
-% ============================================================
-\CumcmAIUsed{问题一至三的建模讨论、数学推导与文献检索辅助、AI稿正文撰写、离线几何验证程序编写、科学图表制作及排版检查}
-% 如果竞赛过程中使用了 AI：注释上一行，启用下一行，并据实填写用途；
-% 同时编译 support/AI工具使用详情.tex，生成 support/AI工具使用详情.pdf。
-% \CumcmAIUsed{【请据实填写，如语言润色、代码调试等】}
-
-% ============================================================
-% 参考文献：默认保留。示例条目正式提交前全部换成真实引用。
-% ============================================================
 \begin{thebibliography}{99}
 \bibitem{boyd2004}
 Boyd S, Vandenberghe L. \href{https://web.stanford.edu/~boyd/cvxbook/}{Convex Optimization}[M]. Cambridge: Cambridge University Press, 2004: 21--38.
 
-\bibitem{toussaint1983}
-Toussaint G T. \href{https://www-cgrl.cs.mcgill.ca/~godfried/research/calipers.html}{Solving geometric problems with the rotating calipers}[C]//Proceedings of IEEE MELECON'83. Athens, 1983.
-\bibitem{tokekar2013}
-Tokekar P, Isler V. \href{https://doi.org/10.1109/ICRA.2013.6630920}{Sensor Placement and Selection for Bearing Sensors with Bounded Uncertainty}[C]//2013 IEEE International Conference on Robotics and Automation. 2013: 2515--2520.
 \bibitem{welzl1991}
 Welzl E. \href{https://doi.org/10.1007/BFb0038202}{Smallest enclosing disks (balls and ellipsoids)}[C]//New Results and New Trends in Computer Science. Lecture Notes in Computer Science, Vol. 555. Berlin: Springer, 1991: 359--370.
 \end{thebibliography}
 
-% ============================================================
-% 附录：页数不限；必须包含“支撑材料文件列表”和全部完整源程序
-% ============================================================
-\CumcmAppendix
 
-\section{支撑材料文件列表}
-以下列出当前AI稿使用的几何程序、结果和写作记录。正式提交时还须补齐第三问全部生产模块和官方加密日志，并核对源码与论文描述一致。
-\begin{itemize}
-  \SupportFile{ai_version/question1.py}{问题一半平面求交、直径与覆盖判定及自建算例验证程序；}
-  \SupportFile{ai_version/question1.json}{问题一自建算例观测、完整顶点坐标和计算结果；}
-  \SupportFile{ai_version/question2.py}{问题二候选域判别、无信号分支界定、角区间外包和网格加密程序；}
-  \SupportFile{ai_version/question2_results.json}{问题二候选域范围、候选比较、误差灵敏度和圆心后备数值；}
-  \SupportFile{ai_version/question2_grid.json}{问题二两个候选域的粗网格与局部网格全部已计算点；}
-  \SupportFile{ai_version/make_q23_figures.py}{问题二三科学图表生成程序；}
-  \SupportFile{ai_version/AI使用补充说明.md}{本轮AI稿写作、技能使用、来源及待核验事项；}
-  % 若实际使用 AI，启用下面一行；未使用 AI 时不要提交该 PDF。
-  \SupportFile{AI工具使用详情.pdf}{AI 工具使用详情与待人工核验事项。}
+\CumcmAppendix
+\section{支撑材料与复算方法}
+主文件为\path{main_ai.tex}。以下材料包含正文所用的几何计算、完整控制程序和本地模拟结果。保存结果是本地案例摘要，不是正式测试日志。
+\begin{itemize}\raggedright
+\SupportFile{ai_version/question1.py、question1.json}{角域交会、直径、圆覆盖及边界算例。}
+\SupportFile{ai_version/question2.py、question2_results.json、question2_grid.json}{保证接收域、有限候选搜索和连续观测角上界。}
+\SupportFile{ai_version/q3_evaluate.py、q3_results.json}{全向源本地案例、带权距离六路线计算及检查结果。}
+\SupportFile{ai_version/q4_geometry_calculations.py、q4_geometry_results.json}{21站坐标、连续覆盖分区、测点对收缩及有向任务排序算例。}
+\SupportFile{ai_version/q4_evaluate.py、q4_results.json}{混合源本地执行入口及逐例结果。}
+\SupportFile{ai_version/recalculate_paper.py、paper_computations.json}{各组绝对时间、费用分解、动作次数及正文数值宏。}
+\SupportFile{第三问程序/、B题/第四问程序/}{两问的入口、配置和全部正式控制模块。}
+\SupportFile{ai_version/validation/q3_support/、q4_support/}{复算所需的最小模拟环境及独立检查模块。}
+\SupportFile{ai_version/make_q23_figures.py、figures/q3_guarantees.pdf}{七站覆盖与圆心收缩图的生成程序及正文插图。}
+\SupportFile{ai_version/AI工具使用详情.pdf}{实际AI使用范围的独立说明。}
 \end{itemize}
 
-\section{完整源程序代码}
-本节列出问题一、二的完整几何求解程序，并说明问题三生产模块的对应关系。问题三全部代码与正式日志须在最终支撑材料中完整收录。
+在项目根目录运行下列命令可重算几何结果与统计表；几何和费用复算使用Python标准库。
+\begin{lstlisting}[language={},caption={数值复算命令}]
+python -B ai_version/question1.py
+python -B ai_version/question2.py
+python -B ai_version/q4_geometry_calculations.py
+python -B ai_version/recalculate_paper.py --update-tex
+\end{lstlisting}
+本地演练可选择单例或一组案例，以下命令按所需范围择一执行：
+\begin{lstlisting}[language={},caption={本地演练命令}]
+python -B ai_version/q3_evaluate.py --seed 8293100
+python -B ai_version/q3_evaluate.py --batch normal20
+python -B ai_version/q4_evaluate.py --seed 8292100
+python -B ai_version/q4_evaluate.py --batch normal20
+python -B ai_version/q4_evaluate.py --batch extended100
+\end{lstlisting}
+演练入口不连接正式服务。正文表格读取保存的逐例记录；重新演练的控制器耗时随机器负载变化。几何图生成另需NumPy和Matplotlib，论文使用XeLaTeX编译。正式入口的队伍编号由命令行参数提供。
 
-\subsection{问题一几何求解与验证程序}
-\lstinputlisting[language=Python,caption={问题一完整源程序}]{ai_version/question1.py}
+\section{完整源程序}
+以下列出所用完整源码。完全相同的文件内容仅列一次，并标明各调用路径的对应关系；正式入口参数以其目录中的\path{config.json}为准。
 
-\subsection{问题二选点与离线几何验证程序}
-\lstinputlisting[language=Python,caption={问题二完整几何求解程序}]{ai_version/question2.py}
+\subsection{几何计算与结果复算}
 
-\noindent\begin{minipage}{\textwidth}
-\subsection{问题三实现与测试材料对应}
-第三问当前入口为第三问程序目录中的\path{run_q3.py}。下表中的模块均位于该目录，正式材料还需收录其他依赖模块及三次原名加密日志。
-\begin{center}\small
-\begin{tabularx}{\textwidth}{l>{\raggedright\arraybackslash}X}
-\toprule
-功能 & 模块文件\\
-\midrule
-状态与几何 & \path{q3_state.py}、\path{q3_geometry.py}\\
-联合路线与源内服务 & \path{q3_performance.py}\\
-责任区搜索 & \path{q3_discovery_regions.py}、\path{q3_region_policy.py}\\
-路线积分节点 & \path{q3_route_scenarios.py}、\path{q3_range_posterior.py}\\
-主动测向与完整覆盖 & \path{q3_active_measure.py}、\path{q3_clear_cover.py}\\
-圆心后备与控制 & \path{q3_shrink.py}、\path{q3_controller.py}\\
-\bottomrule
-\end{tabularx}
-\end{center}
-\end{minipage}
+\noindent\texttt{\detokenize{ai_version/question1.py}}\par
+\lstinputlisting[language=Python,label={code:complete-1},caption={几何计算与结果复算：模块1}]{ai_version/question1.py}
 
-% 正式比赛如果还有更多文件，继续逐个加入，例如：
-% \subsection{优化程序 \texttt{optimizer.py}}
-% \lstinputlisting[language=Python,caption={优化程序完整源程序}]{support/code/optimizer.py}
-% \subsection{MATLAB程序 \texttt{solve.m}}
-% \lstinputlisting[language=Matlab,caption={MATLAB完整源程序}]{support/code/solve.m}
+\noindent\texttt{\detokenize{ai_version/question2.py}}\par
+\lstinputlisting[language=Python,label={code:complete-2},caption={几何计算与结果复算：模块2}]{ai_version/question2.py}
+
+\noindent\texttt{\detokenize{ai_version/q3_evaluate.py}}\par
+\lstinputlisting[language=Python,label={code:complete-3},caption={几何计算与结果复算：模块3}]{ai_version/q3_evaluate.py}
+
+\noindent\texttt{\detokenize{ai_version/q4_geometry_calculations.py}}\par
+\lstinputlisting[language=Python,label={code:complete-4},caption={几何计算与结果复算：模块4}]{ai_version/q4_geometry_calculations.py}
+
+\noindent\texttt{\detokenize{ai_version/q4_evaluate.py}}\par
+\lstinputlisting[language=Python,label={code:complete-5},caption={几何计算与结果复算：模块5}]{ai_version/q4_evaluate.py}
+
+\noindent\texttt{\detokenize{ai_version/recalculate_paper.py}}\par
+\lstinputlisting[language=Python,label={code:complete-6},caption={几何计算与结果复算：模块6}]{ai_version/recalculate_paper.py}
+
+\noindent\texttt{\detokenize{ai_version/make_q23_figures.py}}\par
+\lstinputlisting[language=Python,label={code:complete-7},caption={几何计算与结果复算：模块7}]{ai_version/make_q23_figures.py}
+
+\subsection{全向源控制程序}
+
+\noindent\texttt{\detokenize{第三问程序/q3_active_measure.py}}\par
+\lstinputlisting[language=Python,label={code:complete-8},caption={全向源控制程序：模块8}]{第三问程序/q3_active_measure.py}
+
+\noindent\texttt{\detokenize{第三问程序/q3_clear_cover.py}}\par
+\lstinputlisting[language=Python,label={code:complete-9},caption={全向源控制程序：模块9}]{第三问程序/q3_clear_cover.py}
+
+\noindent\texttt{\detokenize{第三问程序/q3_client.py}}\par
+\lstinputlisting[language=Python,label={code:complete-10},caption={全向源控制程序：模块10}]{第三问程序/q3_client.py}
+
+\noindent\texttt{\detokenize{第三问程序/q3_controller.py}}\par
+\lstinputlisting[language=Python,label={code:complete-11},caption={全向源控制程序：模块11}]{第三问程序/q3_controller.py}
+
+\noindent\texttt{\detokenize{第三问程序/q3_cost_to_clear.py}}\par
+\lstinputlisting[language=Python,label={code:complete-12},caption={全向源控制程序：模块12}]{第三问程序/q3_cost_to_clear.py}
+
+\noindent\texttt{\detokenize{第三问程序/q3_discovery_regions.py}}\par
+\lstinputlisting[language=Python,label={code:complete-13},caption={全向源控制程序：模块13}]{第三问程序/q3_discovery_regions.py}
+
+\noindent\texttt{\detokenize{第三问程序/q3_geometry.py}}\par
+\lstinputlisting[language=Python,label={code:complete-14},caption={全向源控制程序：模块14}]{第三问程序/q3_geometry.py}
+
+\noindent\texttt{\detokenize{第三问程序/q3_performance.py}}\par
+\lstinputlisting[language=Python,label={code:complete-15},caption={全向源控制程序：模块15}]{第三问程序/q3_performance.py}
+
+\noindent\texttt{\detokenize{第三问程序/q3_range_posterior.py}}\par
+\lstinputlisting[language=Python,label={code:complete-16},caption={全向源控制程序：模块16}]{第三问程序/q3_range_posterior.py}
+
+\noindent\texttt{\detokenize{第三问程序/q3_region_policy.py}}\par
+\lstinputlisting[language=Python,label={code:complete-17},caption={全向源控制程序：模块17}]{第三问程序/q3_region_policy.py}
+
+\noindent\texttt{\detokenize{第三问程序/q3_route_scenarios.py}}\par
+\lstinputlisting[language=Python,label={code:complete-18},caption={全向源控制程序：模块18}]{第三问程序/q3_route_scenarios.py}
+
+\noindent\texttt{\detokenize{第三问程序/q3_shrink.py}}\par
+\lstinputlisting[language=Python,label={code:complete-19},caption={全向源控制程序：模块19}]{第三问程序/q3_shrink.py}
+
+\noindent\texttt{\detokenize{第三问程序/q3_state.py}}\par
+\lstinputlisting[language=Python,label={code:complete-20},caption={全向源控制程序：模块20}]{第三问程序/q3_state.py}
+
+\noindent\texttt{\detokenize{第三问程序/run_q3.py}}\par
+\lstinputlisting[language=Python,label={code:complete-21},caption={全向源控制程序：模块21}]{第三问程序/run_q3.py}
+
+\subsection{混合源控制程序}
+
+\noindent\texttt{\detokenize{B题/第四问程序/q4_clear_cover.py}}\par
+\lstinputlisting[language=Python,label={code:complete-22},caption={混合源控制程序：模块22}]{B题/第四问程序/q4_clear_cover.py}
+
+\noindent\texttt{\detokenize{B题/第四问程序/q4_client.py}}\par
+与代码\ref{code:complete-10}相同，共用该完整源码。
+
+\noindent\texttt{\detokenize{B题/第四问程序/q4_controller.py}}\par
+\lstinputlisting[language=Python,label={code:complete-23},caption={混合源控制程序：模块23}]{B题/第四问程序/q4_controller.py}
+
+\noindent\texttt{\detokenize{B题/第四问程序/q4_discovery_cover.py}}\par
+\lstinputlisting[language=Python,label={code:complete-24},caption={混合源控制程序：模块24}]{B题/第四问程序/q4_discovery_cover.py}
+
+\noindent\texttt{\detokenize{B题/第四问程序/q4_geometry.py}}\par
+\lstinputlisting[language=Python,label={code:complete-25},caption={混合源控制程序：模块25}]{B题/第四问程序/q4_geometry.py}
+
+\noindent\texttt{\detokenize{B题/第四问程序/q4_joint_schedule.py}}\par
+\lstinputlisting[language=Python,label={code:complete-26},caption={混合源控制程序：模块26}]{B题/第四问程序/q4_joint_schedule.py}
+
+\noindent\texttt{\detokenize{B题/第四问程序/q4_probe_planner.py}}\par
+\lstinputlisting[language=Python,label={code:complete-27},caption={混合源控制程序：模块27}]{B题/第四问程序/q4_probe_planner.py}
+
+\noindent\texttt{\detokenize{B题/第四问程序/q4_research.py}}\par
+\lstinputlisting[language=Python,label={code:complete-28},caption={混合源控制程序：模块28}]{B题/第四问程序/q4_research.py}
+
+\noindent\texttt{\detokenize{B题/第四问程序/q4_route.py}}\par
+\lstinputlisting[language=Python,label={code:complete-29},caption={混合源控制程序：模块29}]{B题/第四问程序/q4_route.py}
+
+\noindent\texttt{\detokenize{B题/第四问程序/q4_shrink.py}}\par
+\lstinputlisting[language=Python,label={code:complete-30},caption={混合源控制程序：模块30}]{B题/第四问程序/q4_shrink.py}
+
+\noindent\texttt{\detokenize{B题/第四问程序/q4_single_voi.py}}\par
+\lstinputlisting[language=Python,label={code:complete-31},caption={混合源控制程序：模块31}]{B题/第四问程序/q4_single_voi.py}
+
+\noindent\texttt{\detokenize{B题/第四问程序/q4_state.py}}\par
+\lstinputlisting[language=Python,label={code:complete-32},caption={混合源控制程序：模块32}]{B题/第四问程序/q4_state.py}
+
+\noindent\texttt{\detokenize{B题/第四问程序/q4_v5_base.py}}\par
+\lstinputlisting[language=Python,label={code:complete-33},caption={混合源控制程序：模块33}]{B题/第四问程序/q4_v5_base.py}
+
+\noindent\texttt{\detokenize{B题/第四问程序/run_q4.py}}\par
+\lstinputlisting[language=Python,label={code:complete-34},caption={混合源控制程序：模块34}]{B题/第四问程序/run_q4.py}
+
+\subsection{本地模拟与独立检查}
+
+\noindent\texttt{\detokenize{ai_version/validation/q3_support/audit_policy_certificates.py}}\par
+\lstinputlisting[language=Python,label={code:complete-35},caption={本地模拟与独立检查：模块35}]{ai_version/validation/q3_support/audit_policy_certificates.py}
+
+\noindent\texttt{\detokenize{ai_version/validation/q3_support/evaluate_q3.py}}\par
+\lstinputlisting[language=Python,label={code:complete-36},caption={本地模拟与独立检查：模块36}]{ai_version/validation/q3_support/evaluate_q3.py}
+
+\noindent\texttt{\detokenize{ai_version/validation/q3_support/fixture_snapshot/local_environment.py}}\par
+\lstinputlisting[language=Python,label={code:complete-37},caption={本地模拟与独立检查：模块37}]{ai_version/validation/q3_support/fixture_snapshot/local_environment.py}
+
+\noindent\texttt{\detokenize{ai_version/validation/q3_support/fixture_snapshot/local_http_mock.py}}\par
+\lstinputlisting[language=Python,label={code:complete-38},caption={本地模拟与独立检查：模块38}]{ai_version/validation/q3_support/fixture_snapshot/local_http_mock.py}
+
+\noindent\texttt{\detokenize{ai_version/validation/q4_support/evaluate_q4.py}}\par
+\lstinputlisting[language=Python,label={code:complete-39},caption={本地模拟与独立检查：模块39}]{ai_version/validation/q4_support/evaluate_q4.py}
+
+\noindent\texttt{\detokenize{ai_version/validation/q4_support/fixture_snapshot/local_environment.py}}\par
+\lstinputlisting[language=Python,label={code:complete-40},caption={本地模拟与独立检查：模块40}]{ai_version/validation/q4_support/fixture_snapshot/local_environment.py}
+
+\noindent\texttt{\detokenize{ai_version/validation/q4_support/fixture_snapshot/local_http_mock.py}}\par
+\lstinputlisting[language=Python,label={code:complete-41},caption={本地模拟与独立检查：模块41}]{ai_version/validation/q4_support/fixture_snapshot/local_http_mock.py}
 
 \end{document}
