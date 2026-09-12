@@ -3,7 +3,8 @@
 
 在 TEXPage 顶部 **设置** 中选择：
 
-- 主文件：`main.tex`
+- 人工稿主文件：`main.tex`
+- AI 稿主文件：`main_ai.tex`
 - 编译器：**XeLaTeX**
 - TeX Live：优先选择平台提供的较新稳定版本
 
@@ -12,7 +13,7 @@
 如果从旧版本项目覆盖升级，修改编译器后请在 TEXPage 点击一次“清空编译缓存”再重新编译。
 
 
-这是一个**以 2026 年全国大学生数学建模竞赛全国格式规范为基线**的电子版论文模板。设计思路类似期刊 LaTeX 模板：正文主要改 `main.tex`，版式集中在 `cumcm2026.cls`，图片统一放 `figs/`，支撑材料统一在 `support/` 工作目录管理。
+这是一个**以 2026 年全国大学生数学建模竞赛全国格式规范为基线**的电子版论文模板。设计思路类似期刊 LaTeX 模板：人工稿正文改 `main.tex`，AI 稿改 `main_ai.tex`，版式集中在 `cumcm2026.cls`，图片统一放 `figs/`，支撑材料统一在 `support/` 工作目录管理。
 
 > 注意：全国规范允许各赛区增加要求。正式提交前仍需核对本赛区/学校当年的补充通知。
 
@@ -24,7 +25,9 @@
 ## 目录
 
 ```text
-main.tex                 # 主要写作文件：完整示例论文直接在这里
+main.tex                 # 人工手写版本：正式提交前使用此版本
+main_ai.tex              # AI 生成版本：与人工稿独立维护，不作提交入口
+ai_version/              # 仅供 AI 稿使用的代码与自建算例
 cumcm2026.cls            # 全国赛电子版基础版式，通常不要改
 commons/preamble.tex     # 自定义宏/额外宏包
 figs/                    # 所有论文图片
@@ -44,7 +47,7 @@ docs/                    # 官方规范备查，不提交
 
 ## 最推荐的比赛工作流
 
-1. **只把 `main.tex` 当正文写作入口。** 把里面的【示例/占位内容】逐步替换掉。
+1. **人工稿只编辑 `main.tex`。** 把里面的【示例/占位内容】逐步替换掉；`main_ai.tex` 用于保留 AI 稿，两者不会自动同步。
 2. 图片全部放 `figs/`，正文直接 `\includegraphics{文件名}`。
 3. 全部实际使用的代码放 `support/code/`，并在论文附录用 `\lstinputlisting` **逐个完整排入 PDF**。
 4. 自行查阅并实际使用的数据放 `support/data/`；题面附件原始数据不需要重复提交。
@@ -61,7 +64,8 @@ docs/                    # 官方规范备查，不提交
 7. 用 XeLaTeX/latexmk 编译：
 
    ```bash
-   latexmk main.tex
+   latexmk main.tex          # 人工稿，生成 main.pdf
+   latexmk main_ai.tex       # AI 稿，生成 main_ai.pdf
    ```
 
 8. 正式提交前运行严格检查：

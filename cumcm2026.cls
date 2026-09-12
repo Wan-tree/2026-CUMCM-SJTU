@@ -85,7 +85,8 @@
 \titleformat{\subsubsection}{\rmfamily\fontsize{12pt}{14.4pt}\selectfont\bfseries}{\thesubsubsection}{0.65em}{}
 \titlespacing{\section}{0pt}{1.48em}{0.86em}
 \titlespacing{\subsection}{0pt}{0.90em}{0.40em}
-\titlespacing{\subsubsection}{0pt}{0.68em}{0.32em}
+% Give the smallest heading a little more breathing room before the body text.
+\titlespacing{\subsubsection}{0pt}{0.82em}{0.56em}
 
 % ---------- Title + abstract page ----------
 \makeatletter

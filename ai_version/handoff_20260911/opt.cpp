@@ -1,0 +1,28 @@
+#include <algorithm>
+#include <cmath>
+#include <cstdio>
+#include <cstdlib>
+#include <vector>
+#include <chrono>
+using namespace std;
+const double PI=acos(-1.0),d=1.005*PI/180;
+struct P { double x,y; P operator+(P b)const{return{x+b.x,y+b.y};} P operator-(P b)const{return{x-b.x,y-b.y};} P operator*(double b)const{return{x*b,y*b};} };
+double dot(P a,P b){return a.x*b.x+a.y*b.y;}
+double norm(P a){return hypot(a.x,a.y);}
+using Poly=vector<P>;
+Poly clip(const Poly&p,P n,double t){Poly o;if(p.empty())return o;P a=p.back();double va=dot(n,a)-t;for(P b:p){double vb=dot(n,b)-t;if((va<0&&vb>0)||(va>0&&vb<0))o.push_back(a+(b-a)*(va/(va-vb)));if(vb<=1e-10)o.push_back(b);a=b;va=vb;}return o;}
+Poly wedge(Poly p,P q,double th,double delta=d){P n={sin(th-delta),-cos(th-delta)};p=clip(p,n,dot(n,q));n={-sin(th+delta),cos(th+delta)};return clip(p,n,dot(n,q));}
+Poly initial(double arcstep){Poly p={{0,0},{1500,1500*tan(d)},{1500,-1500*tan(d)}};if(arcstep>0){int N=ceil(2*d/(arcstep*PI/180));for(int i=0;i<=N;i++){double t=-d+2*d*i/N;p=clip(p,{cos(t),sin(t)},1500);}}return p;}
+struct Circle{P c;double r;};
+Circle pairc(P a,P b){return {(a+b)*.5,norm(a-b)*.5};}
+Circle trip(P a,P b,P c){P u=b-a,v=c-a;double det=2*(u.x*v.y-u.y*v.x);if(abs(det)<1e-14){Circle best=pairc(a,b);for(auto cc:{pairc(a,c),pairc(b,c)})if(cc.r>best.r)best=cc;return best;}double U=dot(u,u),V=dot(v,v);P cen=a+P{(U*v.y-V*u.y)/det,(u.x*V-v.x*U)/det};return {cen,norm(cen-a)};}
+Circle mec(const Poly&p){Circle c={{0,0},-1};for(int i=0;i<(int)p.size();i++)if(norm(p[i]-c.c)>c.r+1e-9){c={p[i],0};for(int j=0;j<i;j++)if(norm(p[j]-c.c)>c.r+1e-9){c=pairc(p[i],p[j]);for(int k=0;k<j;k++)if(norm(p[k]-c.c)>c.r+1e-9)c=trip(p[i],p[j],p[k]);}}return c;}
+double rectangle(const Poly&p){if(p.empty())return 0;double best=1e99;for(int i=0;i<(int)p.size();i++)for(int j=0;j<i;j++){P u=p[i]-p[j];double le=norm(u);if(le<1e-9)continue;u=u*(1/le);P v={-u.y,u.x};double xl=1e99,xh=-1e99,yl=1e99,yh=-1e99;for(P z:p){double x=dot(u,z),y=dot(v,z);xl=min(xl,x);xh=max(xh,x);yl=min(yl,y);yh=max(yh,y);}best=min(best,min(hypot((xh-xl)/4,(yh-yl)/2),hypot((xh-xl)/2,(yh-yl)/4)));}return best==1e99?0:best;}
+double orient(const Poly&p,double ang){P n={cos(ang),sin(ang)};double lo=1e99,hi=-1e99;for(P z:p){lo=min(lo,dot(n,z));hi=max(hi,dot(n,z));}double L=0,R=0;for(int it=0;it<30;it++){double t=(lo+hi)/2;L=mec(clip(p,n,t)).r;R=mec(clip(p,n*(-1),-t)).r;if(L<R)lo=t;else hi=t;}return max(L,R);}
+template<class F> double golden(F f,double a,double b,bool maximize=false,int its=28){double g=(sqrt(5.)-1)/2,c=b-g*(b-a),e=a+g*(b-a),fc=f(c),fe=f(e);for(int it=0;it<its;it++){if((fc<fe)!=maximize){b=e;e=c;fe=fc;c=b-g*(b-a);fc=f(c);}else{a=c;c=e;fc=fe;e=a+g*(b-a);fe=f(e);}}return (a+b)/2;}
+double twocenter(const Poly&p,int n=16){if(p.size()<2)return 0;vector<double> ys(n);double best=1e99;for(int i=0;i<n;i++)best=min(best,ys[i]=orient(p,i*PI/n));for(int i=0;i<n;i++)if(ys[i]<=ys[(i+n-1)%n]&&ys[i]<=ys[(i+1)%n]){double x=golden([&](double a){return orient(p,a);},(i-1.)*PI/n,(i+1.)*PI/n);best=min(best,orient(p,x));}return best;}
+struct Cert{double M,A,g,r,U;bool ok;};
+Cert cert(P q){double h=1500*sin(d),b=abs(q.y),m=max(q.x,1500-q.x),M=hypot(m,b+h),A=M*sin(d),g=atan((b-h)/m)-d;if(g<=0)return{M,A,g,1e99,1e99,false};double r=hypot(h,(A+h*cos(g))/sin(g)),al=PI/6+d,U=hypot(A,(3*r*sin(d)+A*sin(al))/(2*cos(al)));return{M,A,g,r,U,M<=1000+1e-8&&3*r<=1000+1e-8&&U<=20+1e-8};}
+struct Result{double val,theta,lower,rect;};
+Result objective(P q,const Poly&p,int mode,double step=1,int nang=16){double lo=1e99,hi=-1e99;for(P z:p){double t=atan2(z.y-q.y,z.x-q.x);if(t>0)t-=2*PI;lo=min(lo,t-d);hi=max(hi,t+d);}vector<double> xs;int N=ceil((hi-lo)/(step*PI/180));for(int i=0;i<=N;i++)xs.push_back(lo+(hi-lo)*i/N);for(P z:p){double t=atan2(z.y-q.y,z.x-q.x);if(t>0)t-=2*PI;xs.push_back(t-d);xs.push_back(t+d);}sort(xs.begin(),xs.end());vector<double> ys;auto fun=[&](double t){Poly pp=wedge(p,q,t);if(pp.empty())return 0.;if(mode==0)return rectangle(pp);if(mode==2){double D=0;for(P a:pp)for(P b:pp)D=max(D,norm(a-b));return D/4;}return twocenter(pp,nang);};Result res={-1,0,0,0};for(double t:xs){double y=fun(t);ys.push_back(y);if(y>res.val)res={y,t,0,0};}vector<pair<double,int>> cand;for(int i=1;i+1<(int)xs.size();i++)if(ys[i]>=ys[i-1]&&ys[i]>=ys[i+1])cand.push_back({ys[i],i});sort(cand.rbegin(),cand.rend());int k=0;for(auto [v,i]:cand){if(++k>6)break;double t=golden(fun,xs[i-1],xs[i+1],true,24),y=fun(t);if(y>res.val)res={y,t,0,0};}Poly pp=wedge(p,q,res.theta);double D=0;for(P a:pp)for(P b:pp)D=max(D,norm(a-b));res.lower=D/4;res.rect=rectangle(pp);return res;}
+int main(int argc,char**argv){if(argc<2)return 1;int mode=atoi(argv[1]);double arc=argc>5?atof(argv[5]):0,step=argc>6?atof(argv[6]):1;Poly p=initial(arc);if(argc>3){P q={atof(argv[2]),atof(argv[3])};int nang=argc>4?atoi(argv[4]):16;auto r=objective(q,p,mode,step,nang);auto c=cert(q);printf("a=%.9f b=%.9f objective=%.9f theta=%.9f diameter_lower=%.9f rectangle=%.9f M=%.9f U3=%.9f cert=%d nP=%zu\n",q.x,q.y,r.val,r.theta*180/PI,r.lower,r.rect,c.M,c.U,c.ok,p.size());return 0;}double best=1e99;P bp{};for(double a=580;a<=920;a+=20)for(double b=140;b<=640;b+=20){P q={a,b};if(!cert(q).ok)continue;auto r=objective(q,p,mode,2);if(r.val<best){best=r.val;bp=q;printf("best %.6f %.6f %.9f theta %.9f\n",a,b,best,r.theta*180/PI);fflush(stdout);}}for(double ds=10;ds>.002;ds*=.5){bool change=true;while(change){change=false;P bestp=bp;for(int i=-1;i<=1;i++)for(int j=-1;j<=1;j++){if(i==0&&j==0)continue;P q=bp+P{ds*i,ds*j};if(!cert(q).ok)continue;auto r=objective(q,p,mode,.5);if(r.val<best-1e-9){best=r.val;bestp=q;change=true;}}bp=bestp;}printf("refine %.9f %.9f %.9f step %.9f\n",bp.x,bp.y,best,ds);fflush(stdout);} }

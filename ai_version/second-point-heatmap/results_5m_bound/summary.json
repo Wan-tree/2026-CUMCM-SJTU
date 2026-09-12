@@ -1,0 +1,42 @@
+{
+  "configuration": {
+    "grid_step": 5.0,
+    "bearing": 90,
+    "error_deg": 1.005,
+    "observation_step": 1,
+    "arc_step": 0.1,
+    "circle_directions": 16,
+    "radius_tolerance": 0.05,
+    "mode": "bound",
+    "source_max_range_m": 1500,
+    "guaranteed_reception_range_m": 1000,
+    "code_sha256": "525200e432e68eb71d3ae051c4f211be9909e71026e25d6337287a65a85dad61"
+  },
+  "unique_computed_points": 8849,
+  "full_safe_grid_points": 17598,
+  "grid_area_estimate_m2": 439950.0,
+  "best_grid_local": {
+    "id": 24354,
+    "a_m": 860.0,
+    "b_m": 510.0,
+    "radius_estimate_m": 29.879092796,
+    "radius_upper_m": 29.9173971715,
+    "worst_angle_local_deg": 319.022373534,
+    "angle_splits": 40.0
+  },
+  "best_grid_global_pair": [
+    {
+      "x_m": 510.00000000000006,
+      "y_m": 860.0
+    },
+    {
+      "x_m": -509.99999999999994,
+      "y_m": 860.0
+    }
+  ],
+  "min_plotted_radius_m": 29.9173971715,
+  "max_plotted_radius_m": 250.076935033,
+  "elapsed_this_run_s": 286.8625903329812,
+  "meaning": "Grid minimum, not a proved continuous global optimum. Bound mode encloses continuous observations with numerically constructed whole-region disk covers.",
+  "scope": "Omnidirectional source; first full sector only; no third-measurement constraint, target-circle clipping, prior distribution, or simulator run."
+}

@@ -1,0 +1,25 @@
+{
+  "meaning": "Local refined grid minimum, not a continuous global optimum.",
+  "step_m": 1.0,
+  "window_half_width_m": 20.0,
+  "points": 842,
+  "best": {
+    "id": 839,
+    "a_m": 870.0,
+    "b_m": 493.0,
+    "radius_estimate_m": 29.8616965139,
+    "radius_upper_m": 29.8663122697,
+    "worst_angle_local_deg": 319.485912673,
+    "angle_splits": 52.0
+  },
+  "global_symmetric_pair": [
+    [
+      493.00000000000006,
+      870.0
+    ],
+    [
+      -492.99999999999994,
+      870.0
+    ]
+  ]
+}
