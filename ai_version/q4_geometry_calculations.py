@@ -21,7 +21,7 @@ PROGRAM = ROOT / "B题" / "第四问程序"
 sys.path.insert(0, str(PROGRAM))
 
 from q4_discovery_cover import certified_stations, prove_discovery_coverage
-from q4_geometry import ANGLE_ERROR
+from q4_geometry import ANGLE_ERROR, TOL
 from q4_shrink import ShrinkCertificate
 from q4_probe_planner import PAIRS
 from q4_controller import Q4Controller
@@ -120,6 +120,43 @@ def feedback(point, source, radius, heading):
     return "direction", bearing, distance, front
 
 
+def contraction_roundoff_bounds():
+    """Bound outward scalar rounding, separately from geometric correctness.
+
+    Compare against exact scalar recurrences using the same stored factors.
+    A product, addition of TOL, and nextafter add less than TOL+2*ulp(1500)
+    while 0 <= d <= 1500. Use eta=2e-8 for that whole step. Tightening takes
+    min(old_distance, new_bound), so cannot increase an existing distance.
+    All adaptive pairs have factors below .6671, not merely below .510.
+    The final covering radius adds another outward-rounding allowance.
+    This does not claim interval certification of all polygon operations.
+    """
+    delta = math.radians(ANGLE_ERROR)
+    factors = [max(a/math.cos(delta), math.hypot(a, b),
+                   math.hypot(math.cos(delta)-a, math.sin(delta)+b))
+               for a, b in PAIRS]
+    factor_upper, eta, rounds = .6671, 2e-8, 6
+    assert max(factors) < factor_upper < 1
+    assert TOL+2*math.ulp(1500.) < eta
+    distance_error = eta*math.fsum(factor_upper**j for j in range(rounds))
+    radius_error = distance_error/(2*math.cos(delta))+eta
+    coarse_radius_error, admission_margin = 1e-6, 1e-4
+    assert radius_error < coarse_radius_error < admission_margin
+    return dict(
+        scope="outward scalar arithmetic only, using stored contraction factors; not an interval proof of all geometry",
+        distance_upper_m=1500., outward_tol_m=TOL,
+        largest_stored_branch_factor=max(factors), all_pairs_factor_upper=factor_upper,
+        scalar_roundoff_per_step_upper_m=eta, contraction_rounds=rounds,
+        distance_error_recurrence="E_0=0; E_(t+1) <= 0.6671*E_t + 2e-8 m",
+        distance_error_sum="2e-8 * sum(0.6671**j for j in range(6)) m",
+        distance_error_upper_m=distance_error,
+        radius_error_formula="E_6/(2*cos(delta)) + 2e-8 m; includes final circle outward rounding",
+        radius_error_upper_m=radius_error,
+        stated_conservative_radius_error_m=coarse_radius_error,
+        pair_admission_radius_margin_m=admission_margin,
+        tightening_does_not_increase_distance=True)
+
+
 def pair_examples():
     delta = math.radians(ANGLE_ERROR)
     beta = max(math.hypot(.5, .08),
@@ -176,6 +213,7 @@ def pair_examples():
                 maximum_first_probe_source_distance_m=1500*beta,
                 standard_six_round_radius_m=1500*beta**6/(2*math.cos(delta)),
                 loose_0510_six_round_radius_m=1500*.510**6/(2*math.cos(delta)),
+                scalar_roundoff=contraction_roundoff_bounds(),
                 adaptive_pairs=list(PAIRS), initial_admission=admission, examples=rows)
 
 
