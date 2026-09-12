@@ -209,11 +209,9 @@
 \end{split}
 \label{eq:q1-halfplanes2}
 \end{equation}
-
-
 由于$2\delta=2^\circ<180^\circ$，上述两个半平面的公共部分恰为测向方向前方的闭角域。当$P$非空且有界时，其顶点必由两条半平面边界直线相交产生。
 
-为求取这些顶点，记$A$的第$j$、$k$行分别为\(
+\textbf{求解多边形顶点：}记$A$的第$j$、$k$行分别为\(
 A_{j,:}=(a_{j1},a_{j2}),
 A_{k,:}=(a_{k1},a_{k2}),
 \)，
@@ -250,10 +248,10 @@ a_{j1}b_k-b_j a_{k1}
 \label{eq:q1-line-intersection}
 \end{equation}
 另外还需将$\bm{p}_{jk}$代入所有半平面约束进行检验以使得两条边界得到的交点未必位于全部角域内，即须满足
-\begin{equation}
+\(
 A\bm{p}_{jk}\leq\bm{b}
 \label{eq:q1-intersection-check}
-\end{equation}
+\)
 于是，可行交点集合为
 \begin{equation}
 \mathcal V_0=
@@ -325,21 +323,10 @@ D(P)=\max_{1\le j,k\le m}
 \end{equation}
 又由于所有顶点均属于 \(P\)，因此顶点对的最大距离不可能超过 \(D(P)\)，两侧结合即得结论。
 
-由此，求解定位区域直径时无须对多边形内部进行离散采样，只需比较所有顶点对的欧氏距离。直接枚举的时间复杂度为 \(O(m^2)\)；若顶点已按边界顺序排列，则可采用旋转卡壳算法将复杂度降至 \(O(m)\)。
-
-先根据半平面约束条件求交点，令$k=2n$，以边界交点枚举。
-\begin{enumerate}[label=\arabic*)]
- \item 构造约束并求交点。按\cref{eq:q1-halfplanes}生成$k$个半平面，枚举不平行的边界直线对，解对应的二元线性方程组，保留满足全部约束的交点。
- \item 判定可行性。除上述交点外，还检查原点及其在各条边界直线上的正交投影：非空闭凸集到原点的最近点必为原点、某条边界上的垂足或边界交点，三类候选点均不可行时交集为空。仅凭“没有边界交点”不能判空，平行带状区域即为反例。
- \item 判定有界性。检查衰退锥$C=\{\bm{d}:A\bm{d}\leq0\}$：存在非零$\bm{d}\in C$时，任一可行点沿$\bm{d}$均可无限延伸，区域无界。二维实现检查各边界的正、反切向并补充坐标轴方向，因为非全平面的二维多面锥必有边界射线。
- \item 提取顶点并求直径。对保留的交点用单调链凸包算法去除重复点与共线中间点，得到逆时针排列的极点，再按\cref{eq:q1-diameter}枚举顶点对求$D$及一对端点$\bm{a},\bm{b}$。
- \item 判定覆盖。取$\bm{c}=(\bm{a}+\bm{b})/2$，按\cref{eq:q1-coverage}比较$R_c$与$D/2$。
-\end{enumerate}
-
-边界交点至多$O(n^2)$个，每个交点检查$2n$条约束，故求交耗时$O(n^3)$，其后的凸包排序不改变该阶数；极点数$m\leq2n$，直径枚举耗时$O(m^2)$、覆盖检查$O(m)$，因此总时间复杂度为$O(n^3)$，保存候选交点的空间复杂度为$O(n^2)$。本文验证程序采用顶点对枚举。实现使用双精度浮点，约束距离容差取$10^{-7}$米、平行判定的行列式阈值取$10^{-12}$，覆盖判断用$R_c\leq D/2+10^{-7}$米；这些容差只吸收舍入误差，不改变物理误差界$\delta$。边界近乎平行、可行域极细或覆盖余量接近容差时应以更高精度复核，浮点实现不构成对病态输入的严格数值认证。
+\textbf{求解多边形区域直径：}在求得多边形顶点后，只需比较所有顶点对的欧氏距离。直接枚举的时间复杂度为 \(O(m^2)\)；若顶点已按边界顺序排列，则可采用旋转卡壳算法将复杂度降至 \(O(m)\)。
 
 \subsubsection{直径圆域覆盖的判据}
-半平面是闭凸集，凸集的交集仍为凸集\cite{boyd2004}，故$P$为闭凸多面集。
+半平面是闭凸集，凸集的交集仍为凸集\cite{boyd2004}，$P$为$2n$个半平面的交集，因此$P$为闭凸多面集。
 题目中的“圆覆盖”理解为包含圆周及内部的闭圆域。设$\bm{a},\bm{b}$为任意一对直径端点，$\bm{c}=(\bm{a}+\bm{b})/2$。若半径为$D/2$、中心为$\bm{o}$的圆域覆盖$P$，由中线公式
 \begin{equation}
  \|\bm{a}-\bm{o}\|_2^2+\|\bm{b}-\bm{o}\|_2^2
@@ -348,85 +335,40 @@ D(P)=\max_{1\le j,k\le m}
 \end{equation}
 可得$\bm{o}=\bm{c}$：该半径下的圆心已由直径端点唯一确定，覆盖失败不能通过平移圆心补救。又闭圆域为凸集，覆盖全部顶点即覆盖其凸包，于是得到充要条件
 \begin{equation}
- \boxed{\quad P\subseteq B(\bm{c},D/2)
+ \quad P\subseteq B(\bm{c},D/2)
  \quad\Longleftrightarrow\quad
- R_c:=\max_{1\leq j\leq m}\|\bm{v}_j-\bm{c}\|_2\leq D/2,\quad}
+ R_c:=\max_{1\leq j\leq m}\|\bm{v}_j-\bm{c}\|_2\leq D/2,\quad
  \label{eq:q1-coverage}
 \end{equation}
-等价于各顶点满足$(\bm{v}_j-\bm{a})^{\mathsf T}(\bm{v}_j-\bm{b})\leq0$。该判据回答的是“是否存在直径为$D$的覆盖圆域”，而不只是检验某个随意选定的圆心。
+等价于各顶点满足$(\bm{v}_j-\bm{a})^{\mathsf T}(\bm{v}_j-\bm{b})\leq0$。
 
-覆盖条件并非总能成立。边长为$\ell$的等边三角形直径为$\ell$，以任一边为直径的圆域半径为$\ell/2$，而第三个顶点到该边中点的距离为$\sqrt{3}\ell/2>\ell/2$；其最小覆盖圆半径为$\ell/\sqrt{3}$，因为重心可达到该半径，而任意中心到三个顶点的平方距离的均值等于$\ell^2/3$加上该中心到重心的平方距离，最大距离不可能更小。
-
-\subsubsection{半平面求交与算法实现}
-令$k=2n$，以边界交点枚举作为可复现的基础算法。
-\begin{enumerate}[label=\arabic*)]
- \item 构造约束并求交点。按\cref{eq:q1-halfplanes}生成$k$个半平面，枚举不平行的边界直线对，解对应的二元线性方程组，保留满足全部约束的交点。
- \item 判定可行性。除上述交点外，还检查原点及其在各条边界直线上的正交投影：非空闭凸集到原点的最近点必为原点、某条边界上的垂足或边界交点，三类候选点均不可行时交集为空。仅凭“没有边界交点”不能判空，平行带状区域即为反例。
- \item 判定有界性。检查衰退锥$C=\{\bm{d}:A\bm{d}\leq0\}$：存在非零$\bm{d}\in C$时，任一可行点沿$\bm{d}$均可无限延伸，区域无界。二维实现检查各边界的正、反切向并补充坐标轴方向，因为非全平面的二维多面锥必有边界射线。
- \item 提取顶点并求直径。对保留的交点用单调链凸包算法去除重复点与共线中间点，得到逆时针排列的极点，再按\cref{eq:q1-diameter}枚举顶点对求$D$及一对端点$\bm{a},\bm{b}$。
- \item 判定覆盖。取$\bm{c}=(\bm{a}+\bm{b})/2$，按\cref{eq:q1-coverage}比较$R_c$与$D/2$。
-\end{enumerate}
-
-边界交点至多$O(n^2)$个，每个交点检查$2n$条约束，故求交耗时$O(n^3)$，其后的凸包排序不改变该阶数；极点数$m\leq2n$，直径枚举耗时$O(m^2)$、覆盖检查$O(m)$，因此总时间复杂度为$O(n^3)$，保存候选交点的空间复杂度为$O(n^2)$。检测点较多时可将直径枚举替换为旋转卡壳，对有序凸多边形耗时$O(m)$\cite{toussaint1983}；本文验证程序采用顶点对枚举。实现使用双精度浮点，约束距离容差取$10^{-7}$米、平行判定的行列式阈值取$10^{-12}$，覆盖判断用$R_c\leq D/2+10^{-7}$米；这些容差只吸收舍入误差，不改变物理误差界$\delta$。边界近乎平行、可行域极细或覆盖余量接近容差时应以更高精度复核，浮点实现不构成对病态输入的严格数值认证。
-
-\subsubsection{可复现算例与对后续清除的启示}
-题目第一问未附检测点数据，故构造以下算例检验算法；所有数值均为自建几何算例结果，不是模拟器演练或正式测试结果。算例A取两次观测$(-500,0,0^\circ)$、$(0,-500,90^\circ)$，三元组依次为检测点横坐标、纵坐标与示向度。算例B用于确认上述三角形反例可以由本题的测向约束产生：
-\begin{equation}
-\begin{array}{ll}
- \bm{s}_1=(-1018,0), &\theta_1=1^\circ,\\
- \bm{s}_2=(518,-500\sqrt{3}), &\theta_2=121^\circ,\\
- \bm{s}_3=(500,518\sqrt{3}), &\theta_3=241^\circ .
-\end{array}
-\label{eq:q1-example-input}
-\end{equation}
-三条下边界分别沿等边三角形的三条有向边并保留内侧，三条上边界均不切入三角形，故角域交集恰为$\operatorname{conv}\{(-18,0),(18,0),(0,18\sqrt{3})\}$。取真实源为重心$(0,6\sqrt{3})$，三次观测的角误差均约$0.4151^\circ$、检测距离均约1018.0530米，配以有效接收半径1500米的全向源即满足题设：源位于目标圆域内，且距各检测点均超过5米，能够返回有效示向度。算例C在B的基础上增加观测$(0,-500,90^\circ)$。
-
-\begin{table}[htbp]
- \centering
- \caption{自建算例的直径及直径圆域覆盖判定（长度单位：米）}
- \label{tab:q1-result}
- \begin{tabular}{ccccccc}
-  \toprule
-  算例 & 观测数 & 顶点数 & $D$ & $D/2$ & $R_c$ & 是否覆盖\\
-  \midrule
-  A & 2 & 4 & 24.6927 & 12.3464 & 12.3464 & 是\\
-  B & 3 & 3 & 36.0000 & 18.0000 & 31.1769 & 否\\
-  C & 4 & 5 & 32.3755 & 16.1877 & 20.3564 & 否\\
-  \bottomrule
- \end{tabular}
-\end{table}
+覆盖条件并非总能成立。例如边长为$\ell$的等边三角形直径为$\ell$，以任一边为直径的圆域半径为$\ell/2$，而第三个顶点到该边中点的距离为$\sqrt{3}\ell/2>\ell/2$。为了脱离纯理论分析，我们在结合题设约束的前提下，模拟生成多组若干测试点和固定干扰源测试：
 
 \begin{figure}[htbp]
- \centering
- \begin{tikzpicture}[x=0.083cm,y=0.083cm,font=\small]
-  \fill[black!6] (-18,0)--(18,0)--(0,31.1769)--cycle;
-  \draw[dashed,thick] (0,0) circle[radius=18];
-  \draw[thick] (-18,0)--(18,0)--(0,31.1769)--cycle;
-  \draw[densely dotted] (0,0)--(0,31.1769);
-  \fill (-18,0) circle[radius=0.5] node[left] {$A$};
-  \fill (18,0) circle[radius=0.5] node[right] {$B$};
-  \fill (0,31.1769) circle[radius=0.5] node[above] {$C$};
-  \fill (0,0) circle[radius=0.5] node[below right] {$O$};
-  \node at (0,-23) {$AB=D=36$};
-  \node[anchor=west] at (24,23) {$OC=18\sqrt{3}>18$};
-  \node[anchor=west] at (24,12) {虚线：半径18的圆周};
- \end{tikzpicture}
- \caption{算例B：定位区域不能被其直径圆域覆盖}
- \label{fig:q1-counterexample}
+  \centering
+
+  \begin{subfigure}[t]{0.48\textwidth}
+    \centering
+    \includegraphics[width=\linewidth]
+      {figs/01_测点数量与直径圆覆盖率.pdf}
+    \caption{测点数量与直径圆覆盖率}
+    \label{fig:q1-cover-rate}
+  \end{subfigure}
+  \hfill
+  \begin{subfigure}[t]{0.50\textwidth}
+    \centering
+    \includegraphics[width=\linewidth]
+      {figs/04_代表性检测布局与定位多边形.pdf}
+    \caption{代表性检测布局与定位多边形}
+    \label{fig:q1-layout}
+  \end{subfigure}
+
+  \caption{问题一的定位区域覆盖检验结果}
+  \label{fig:q1-validation}
 \end{figure}
+如图\ref{fig:q1-cover-rate}所示，随着测点数量增加，
+直径圆域覆盖的比例总体呈下降趋势；图\ref{fig:q1-layout}也可以直观地说明以定位区域直径为直径的圆不一定能覆盖此定位区域。
 
-\cref{tab:q1-result}由附录程序直接计算，算例B的覆盖关系见\cref{fig:q1-counterexample}。程序另外检查单点、线段、正方形、空交集、无界角域及无顶点的平行带状区域，并核对重复约束、示向度加$360^\circ$以及平移旋转变换下的结果一致性，上述解析与边界检查均通过；完整观测与未舍入的顶点坐标保存在支撑材料中。该验证只说明程序与本节理论在所测几何情形下一致，不涉及问题三、四的实际定位清除性能。
-
-增加一次相容观测有$P_{n+1}=P_n\cap W_{n+1}\subseteq P_n$，故非空有界区域的直径单调不增：算例C相对B由36米减至32.3755米，但直径圆域仍无法覆盖，可见信息增加与覆盖条件成立是两个不同的判断。若要在单个位置保证清除，真正应控制的是最小覆盖半径
-\begin{equation}
- R_* =\min_{\bm{o}\in\R^2}\max_{1\leq j\leq m}
-           \|\bm{v}_j-\bm{o}\|_2 ,
- \label{eq:q1-min-radius}
-\end{equation}
-只有$R_*\leq20$米，才存在一个位置使所有候选源位置都进入光学清除范围。条件$D\leq40$米必要而不充分：算例B的$D=36<40$米，却有$R_*=36/\sqrt{3}\approx20.7846>20$米。若以直径端点中点作为实际行动位置，应直接检查$R_c\leq20$米；$R_c>20$米只说明该中心不能保证覆盖，不能据此断言其他中心也不可行。
-
-\input{ai_version/sections/question2.tex}
-\input{ai_version/sections/question3.tex}
 \subsection{问题二模型的建立与求解}
 【示例】在问题一基础上加入资源总量约束。若目标是最小化总成本，可写为
 \begin{equation}
