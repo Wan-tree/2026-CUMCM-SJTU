@@ -4,17 +4,13 @@
 \usepackage{fontspec}
 \usepackage[left=2.5cm,right=2.5cm,top=2.5cm,bottom=2.5cm]{geometry}
 \usepackage{booktabs,tabularx,longtable,array,enumitem,hyperref}
-\IfFontExistsTF{Noto Serif CJK SC}{%
-  \setCJKmainfont{Noto Serif CJK SC}[BoldFont=Noto Serif CJK SC Bold]
-  \setCJKsansfont{Noto Sans CJK SC}[BoldFont=Noto Sans CJK SC Bold]
-}{%
-  \setCJKmainfont{FandolSong-Regular.otf}[BoldFont=FandolSong-Bold.otf]
-  \setCJKsansfont{FandolHei-Regular.otf}[BoldFont=FandolHei-Bold.otf]
-}
+\setCJKmainfont{gbsn00lp.ttf}[FakeBold=0.55,BoldFont=gbsn00lp.ttf,BoldFeatures={FakeBold=4}]
+\setCJKsansfont{gbsn00lp.ttf}[AutoFakeBold=4]
 \hypersetup{hidelinks,pdfauthor={},pdftitle={AI工具使用详情}}
 \setlength{\parindent}{2em}
 \setlength{\parskip}{0pt}
 \linespread{1.25}
+\pagestyle{plain}
 \renewcommand{\arraystretch}{1.25}
 \newcolumntype{Y}{>{\raggedright\arraybackslash}X}
 
@@ -30,28 +26,32 @@
 \toprule
 项目 & 填写内容 \\
 \midrule
-工具名称 & 【填写实际工具名称】 \\
-版本或型号 & 【填写实际版本、模型名称或可识别型号】 \\
-使用日期 & 【YYYY-MM-DD 至 YYYY-MM-DD】 \\
+工具名称 & Codex；此前通过 ChatGPT 进行论文模板讨论 \\
+版本或型号 & 本轮 Codex 系统标识为 GPT-6；此前轮次的具体型号尚待依据原始会话记录补全，未作推定 \\
+使用日期 & 本轮问题一写作：2026-09-10；模板讨论记录始于2026-09-05 \\
 \bottomrule
 \end{longtable}
 
 \section{具体使用目的和环节}
-【逐项写明在哪些环节使用，例如语言润色、代码调试、信息整理等。不要只写“辅助论文”。】
+截至本记录生成时，已使用AI辅助讨论问题一的交会定位模型、检索凸集与计算几何文献、整理数学推导、撰写问题一初稿、编写几何求解和自建算例验证程序，并检查论文编译与图表排版。此前还使用AI辅助调整模板字体和版式、整理参赛及协作文档。本记录是持续更新的工作记录，尚不表示参赛队已完成最终人工核验。
 
 \section{主要提示方式与使用过程}
-【概括主要提示方式、迭代过程；需要时附典型交互示例。不得出现参赛者姓名、学校、赛区等身份信息。】
+与问题一直接相关的提示依次包括：“我已经把选择的B题放进项目下，给我一个问题一的解题思路”；“这里用到了哪些数学性质，关于平面凸集的一些性质我觉得需要引用相关文献或者参考来源”；“帮我写完论文中关于问题一的部分”。
+
+AI根据题面将示向度误差写成半平面约束，给出凸多边形直径的顶点对表达式和直径圆域的覆盖判据；访问Boyd与Vandenberghe教材作者网站及Toussaint论文来源核对基础文献。随后构造能够由三次测向实现的等边三角形反例，生成计算程序与自建算例结果，并将相关内容写入论文及附录。本轮未调用模拟器，未执行演练测试或正式测试。
 
 \section{采纳、人工修改与核验}
-【除单纯语言润色外，逐项说明 AI 输出是否采纳、进行了哪些人工修改，以及如何用数据、程序、推导或实验进行核验。】
+本轮输出已作为问题一工作初稿写入论文。AI执行的程序检查包括解析三角形直径、覆盖判定、单点与线段退化、空集及无界区域、重复约束与旋转平移不变性；各检查均通过。程序结果属于自建几何算例，不能作为真实测试性能证据。文中附有顶点直径公式、覆盖判据及等边三角形最小覆盖半径的推导，供参赛队独立核查。
 
-\section{最终核验清单}
+截至本记录生成时，没有足够信息确认队员已完成上述推导、程序、引用及数值结果的人工复核，也未记录队员具体修改。本文件不将AI自行检查表述为人工核验。正式提交前，参赛队须据实补充各项采纳情况、人工修改内容和独立复现结果，并补全后续问题及其他实际使用的AI记录。
+
+\section{提交前待完成的人工核验}
 \begin{enumerate}[label=\arabic*)]
-  \item 公式推导、单位、边界条件和符号已人工核对；
-  \item 所有实际使用的程序已在独立环境中运行并复现论文结果；
-  \item 引用、数据来源和事实陈述已人工核验；
-  \item 核心建模与分析由参赛队主导；
-  \item 论文中的 AI 工具使用声明与本文件一致。
+  \item 独立核对公式推导、单位、半平面方向、边界情形与浮点容差；
+  \item 在队员环境中运行问题一程序，复现全部算例，并记录人工检查结果；
+  \item 阅读实际引用的原始文献，核实来源、书目信息和引用位置；
+  \item 据实记录队员主导建模的过程、对AI建议的取舍及修改；
+  \item 补全工具型号、其余使用环节及后续记录，确保与最终论文声明一致。
 \end{enumerate}
 
 \end{document}

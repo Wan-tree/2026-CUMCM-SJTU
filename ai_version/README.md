@@ -4,9 +4,8 @@
 
 2026-09-12补充问题二、三：
 
-- `sections/question2.tex`：条件半径下的精确保证接收域（四圆交集）、无信号分支解析界与两圆扩展域、最坏后验直径选点及二圆覆盖拓展；
-- `sections/question3.tex`：用户指定v6的模型、控制流程和有限完成性；
-- `sections/q23_validation.tex`：离线验证、参数讨论和待取得的官方测试表；
+- `../main_ai.tex`：集中保存完整导言、问题一至三正文、检验、流程图、参考文献和附录；
+- `tex_fragments_before_merge.zip`：四个原AI专用TeX分文件的可恢复备份，已退出编译依赖；
 - `question2.py`、`question2_results.json`、`question2_grid.json`：新增最坏直径离线研究；
 - `make_q23_figures.py`、`figures/`：解析几何和保存结果生成的科学图表；
 - `manuscript_state.json`、`AI使用补充说明.md`：写作来源、锁定决策和提交前缺项。
@@ -19,3 +18,7 @@
 - `question1.json`：程序生成的自建算例结果，不是模拟器测试日志。
 
 运行：`python3 ai_version/question1.py`。它会更新同目录的 `question1.json`。
+
+2026-09-12文件整理：问题二、问题三、检验与TikZ流程图已合并进`main_ai.tex`，对应四个分文件移入上述压缩备份。共享`commons/preamble.tex`在AI稿中内联，同时保留原文件供人工稿使用；`support/AI工具使用详情.tex`仍是独立披露文档。图片PDF和程序源码保留为资源文件。人工稿`main.tex`内容未改动。
+
+2026-09-12 TeXPage分支冲突处理：保留TeXPage分支中人工稿的修改；AI稿继续以`main_ai.tex`单文件为准，并保留该分支新增的接收半径条件相容区间。`ai_version/sections/*.tex`与`ai_version/figures/q3_flow.tex`因该分支人工稿仍引用而保留，它们不再属于AI稿编译依赖。根目录的旧分节与图表副本暂保留以避免删除分支文件。三份CSV差异仅为CRLF/LF换行格式，计算数据相同。

@@ -14,6 +14,7 @@
 *.lof
 *.lot
 main.pdf
+main_ai.pdf
 
 # Python/cache
 __pycache__/
@@ -21,6 +22,9 @@ __pycache__/
 .venv/
 venv/
 .env
+
+# Executables
+*.exe
 
 # OS/editor
 .DS_Store
@@ -33,3 +37,7 @@ submission/
 
 # AI detail is generated only if AI was actually used
 support/AI工具使用详情.pdf
+
+# Local test platforms
+/B题/第三问自动测试/
+/B题/第四问自动测试/

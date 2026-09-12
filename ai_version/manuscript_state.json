@@ -23,21 +23,21 @@
     },
     {
       "id": "q2",
-      "path": "sections/question2.tex",
+      "path": "../main_ai.tex",
       "role": "section",
       "status": "ACTIVE",
       "required_for_release": true
     },
     {
       "id": "q3",
-      "path": "sections/question3.tex",
+      "path": "../main_ai.tex",
       "role": "section",
       "status": "ACTIVE",
       "required_for_release": true
     },
     {
       "id": "validation",
-      "path": "sections/q23_validation.tex",
+      "path": "../main_ai.tex",
       "role": "section",
       "status": "ACTIVE",
       "required_for_release": true
@@ -207,7 +207,7 @@
   "alignment": [
     {
       "question_id": "Q2",
-      "method": "条件半径区间、四圆精确稳健域、无信号分支解析界、连续观测角外包与网格加密",
+      "method": "问题一半径相容区间、四圆精确稳健域、无信号分支解析界、连续观测角外包与网格加密",
       "evidence": "题设及新增离线几何计算",
       "result": "保证接收域251个粗网格与237个局部点，两圆域291个粗网格与277个局部点；(840,±550)上界110.9958米，(930,±560)目标值98.7432米，降幅11.04%。",
       "interpretation": "接收保证与最坏后验直径之间的可量化取舍",
@@ -245,6 +245,9 @@
     },
     {
       "text": "候选文本审计中的varphi、delta、eqref与式标签连字符均为LaTeX语法，登记为允许重复；中文破折号按功能保留。"
+    },
+    {
+      "text": "2026-09-12按用户要求压缩问题一：七个小节并为五个，合并直径与覆盖两处判据、算例与后续启示两节，去掉与矩阵形式重复的叉积角域表示、弧度换算等实现琐节，并将凸组合三角不等式改为行内叙述。全部数值、复杂度、容差、引用、表格与图保持不变。同时修正上一轮引入的符号冲突：等边三角形边长改记$\\ell$，$L$专用于接收半径上界1500米；\\cref{sec:}在本文档渲染为英文，改用第\\ref{}节。"
     }
   ],
   "issues": [
@@ -297,13 +300,10 @@
     ],
     "completed_checks": [],
     "checked_hashes": {
-      "main_ai.tex": "c2e3b582e916410a75a8438c697639d36002c0a176c2eb0214d0ab3460e5d95b",
-      "main_ai.pdf": "aaf8d30d7b57538d5f763e18305a4de3177836db85f376e8db6c6ceac090041d",
-      "sections/question2.tex": "848b925e0a6c543d14c097612de2c006ecd465b81aaaf37f5c8ed44b90ae9324",
-      "sections/question3.tex": "d931b03bc2f683fdc211f6a8c9a9c23a6d3062febc77d024000f6d08dbfe8c3e",
-      "sections/q23_validation.tex": "d31101869622495c9ceac1e95c32e715f934a73477b75704986756757e72d3bf",
+      "main_ai.tex": "9bedefa435783fb291e25df5af21ffff15d2085109a66df10cd778f358d3f89a",
+      "main_ai.pdf": "554cae964734ec7796647354de749ad4197a3031ba8aaf546073771c104c800b",
       "figures/q2_design.pdf": "2b9df516ded893dba63256c6e226c53c4bbd676a0d3b4d5f4719f120915a06d3"
     },
-    "visual_check": "已检查摘要、问题一至三正文、图2与图3、检验节及附录页。正文含参考文献与AI声明共26页，附录自第27页起，全篇37页；编译无错误、无未定义引用、无溢出行。图2四条域边界以线型区分，三圆域与精确域相差不足5米故未单独绘出并在图注说明。"
+    "visual_check": "2026-09-12单文件合并后重新编译，36页，无错误、未定义引用、缺字或溢出行警告；复核摘要及第二问第12页。四个分文件按字节保存在压缩备份中，正文仅机械展开引用。当前精确候选审计提示的连字符均为LaTeX标签，中文破折号用于解释无信号定位信息，保留原文。人工稿main.tex整理前后哈希一致。此前全文科学审阅记录仍指合并前对应正文，本轮不重复宣称完成新的科学验证。"
   }
 }
