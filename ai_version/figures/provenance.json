@@ -1,18 +1,47 @@
 {
-  "source": "ai_version/question2_results.json and analytic station coordinates",
+  "source": "Analytic seven-station coordinates and sector-circle recurrence",
+  "program_validation": "third-question q3_shrink.circle_from_direction, next_radius, shrink_steps",
+  "outputs": [
+    "q3_guarantees.pdf",
+    "q3_guarantees.png"
+  ],
   "output_width_mm": 165,
+  "output_height_mm": 76,
   "formats": [
     "vector PDF",
     "300 dpi PNG"
   ],
-  "matplotlib": "3.10.0",
+  "matplotlib": "3.10.6",
+  "font": {
+    "family": "AR PL SungtiL GB",
+    "file_name": "gbsn00lp.ttf",
+    "lookup": "TeX font lookup"
+  },
+  "geometry": {
+    "delta_deg": 1.005,
+    "floating_margin_m": 1e-07,
+    "alpha": 0.5000769276641694,
+    "radii_m": [
+      750.1153915962541,
+      375.1154005730678,
+      187.58655718810166,
+      93.80770933973258,
+      46.911071227834576,
+      23.459144523058225,
+      11.731377068728378
+    ],
+    "station_radius_m": 1130,
+    "receiver_radius_m": 1000,
+    "target_radius_m": 1800,
+    "clear_threshold_m": 19.5,
+    "outer_annulus_max_distance_m": 996.9496764656195
+  },
   "transformations": [
-    "analytic contours of the four domain definitions",
-    "analytic no_signal reach contours inside the two-disk domain",
-    "saved candidate values without smoothing",
-    "base-10 logarithmic diameter axis",
+    "analytic station circles",
+    "six recursive radius updates",
     "base-2 logarithmic radius axis"
   ],
-  "interpretation": "Offline geometry and proof illustrations; no official simulator outcomes",
-  "style": "scientific-visualization skill; blue/orange plus markers and dash styles"
+  "interpretation": "Deterministic geometry only; no simulated or official scores",
+  "style": "Preserved existing blue/orange, labels, line styles and canvas",
+  "randomness": "none"
 }

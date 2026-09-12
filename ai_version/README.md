@@ -1,24 +1,62 @@
-# AI 稿专用材料
+# 论文与复算材料
 
-本目录只供 `main_ai.tex` 编译与回溯使用，不属于人工稿 `main.tex` 的支撑材料目录，也不会被人工稿的提交检查或暂存脚本读取。
+`main_ai.tex` 是本文四问正文、共同费用度量、检验、参考文献和附录的集中来源。本目录保存本文采用的计算程序、紧凑结果、图表和 AI 使用披露；`main.tex` 及其材料单独维护。
 
-2026-09-12补充问题二、三：
+## 主要文件
 
-- `../main_ai.tex`：集中保存完整导言、问题一至三正文、检验、流程图、参考文献和附录；
-- `tex_fragments_before_merge.zip`：四个原AI专用TeX分文件的可恢复备份，已退出编译依赖；
-- `question2.py`、`question2_results.json`、`question2_grid.json`：新增最坏直径离线研究；
-- `make_q23_figures.py`、`figures/`：解析几何和保存结果生成的科学图表；
-- `manuscript_state.json`、`AI使用补充说明.md`：写作来源、锁定决策和提交前缺项。
+| 内容 | 文件 |
+| --- | --- |
+| 问题一：半平面交、直径和覆盖反例 | `question1.py`、`question1.json` |
+| 问题二：保证接收域与后验直径上界 | `question2.py`、`question2_results.json`、`question2_grid.json` |
+| 全向源策略的本地运行与结果 | `q3_evaluate.py`、`q3_results.json` |
+| 加权任务度量算例 | `q3_results.json` 中的 `geometry_example` |
+| 定向源连续覆盖、探测与收缩几何 | `q4_geometry_calculations.py`、`q4_geometry_results.json` |
+| 混合源策略的本地运行与结果 | `q4_evaluate.py`、`q4_results.json` |
+| 论文数值和费用分解复算 | `recalculate_paper.py`、`paper_computations.json` |
+| 图表 | `make_q23_figures.py`、`figures/` |
+| AI 使用披露与材料状态 | `AI工具使用详情.tex`、`AI使用补充说明.md`、`manuscript_state.json` |
 
-编译AI稿：`latexmk -xelatex main_ai.tex`。复算第二问：`python3 ai_version/question2.py`。绘图需要Matplotlib与NumPy，本机用`/opt/anaconda3/bin/python3 ai_version/make_q23_figures.py`运行；脚本记录图表来源，输出矢量PDF与300 dpi PNG。第二问的所有上界为外包几何的双精度数值结果，不是连续选点的全局最优证明；两圆域内的候选点不保证第二次收到信号，其无信号后验由解析界控制。
+`validation/` 保存复演所需的最小本地模拟环境与审计模块。全向源程序从项目根目录的 `第三问程序/` 读取，混合源程序从 `B题/第四问程序/` 读取，因此复演时应保留项目相对目录。上述逐例结果仅包含本文采用的策略。
 
-当前官方三次测试数据与加密日志尚未提供，正文已明确标注；不得将离线结果填入正式成绩表。原`second-point-heatmap/`评价二圆半径，其目标与新增最坏直径程序不同。
+## 复算命令
 
-- `question1.py`：问题一的半平面求交、区域直径和圆域覆盖验证程序；
-- `question1.json`：程序生成的自建算例结果，不是模拟器测试日志。
+以下命令在项目根目录执行，`python` 指向可用的 Python 3 环境。几何、统计与运行脚本使用标准库；绘图另需 NumPy 和 Matplotlib。脚本不连接官方服务。
 
-运行：`python3 ai_version/question1.py`。它会更新同目录的 `question1.json`。
+```text
+python -B ai_version/question1.py
+python -B ai_version/question2.py
+python -B ai_version/q4_geometry_calculations.py
+python -B ai_version/recalculate_paper.py --update-tex
+```
 
-2026-09-12文件整理：问题二、问题三、检验与TikZ流程图已合并进`main_ai.tex`，对应四个分文件移入上述压缩备份。共享`commons/preamble.tex`在AI稿中内联，同时保留原文件供人工稿使用；`support/AI工具使用详情.tex`仍是独立披露文档。图片PDF和程序源码保留为资源文件。人工稿`main.tex`内容未改动。
+前三条重新计算几何结果。最后一条读取已保存逐例数据，更新 `paper_computations.json` 和正文的计算数值宏，不重新运行案例。
 
-2026-09-12 TeXPage分支冲突处理：保留TeXPage分支中人工稿的修改；AI稿继续以`main_ai.tex`单文件为准，并保留该分支新增的接收半径条件相容区间。`ai_version/sections/*.tex`与`ai_version/figures/q3_flow.tex`因该分支人工稿仍引用而保留，它们不再属于AI稿编译依赖。根目录的旧分节与图表副本暂保留以避免删除分支文件。三份CSV差异仅为CRLF/LF换行格式，计算数据相同。
+实际执行全向源或混合源策略，可使用下列入口。两个入口默认分别运行案例 8293100、8292100；批量运行需显式指定 `--batch`。默认只向标准输出报告紧凑结果，不生成动作日志，也不覆盖已保存的论文结果；可用 `--output` 指定另存路径。
+
+```text
+python -B ai_version/q3_evaluate.py --seed 8293100
+python -B ai_version/q3_evaluate.py --batch normal20
+python -B ai_version/q4_evaluate.py --seed 8292100
+python -B ai_version/q4_evaluate.py --batch normal20
+python -B ai_version/q4_evaluate.py --batch extended100
+```
+
+图表与文档编译：
+
+```text
+python -B ai_version/make_q23_figures.py
+latexmk -xelatex main_ai.tex
+latexmk -xelatex -cd ai_version/AI工具使用详情.tex
+```
+
+## 证据范围
+
+问题一、二的结果来自相容区域的几何计算。问题二在保证第二次接收信号的区域内选择检测点，标准算例的检测点为 (840, ±550) 米，最坏后验直径上界为 111.00 米。该数值是有限网格候选的保守上界，不作连续全域最优性声明。四圆保证域的精确性以首次环扇形未受目标圆裁切为前提；一般情形保留其充分性。
+
+全向源策略的 20 组本地案例共含 247 个源，全部清除，平均每源虚拟时间为 232.80 秒。这些数值来自实际运行记录。
+
+混合源策略的 20 组正常案例共含 257 个源，平均每源虚拟时间为 449.08 秒；另 100 组扩展案例共含 1359 个源，平均每源虚拟时间为 429.81 秒，两批均全部清除。这两批数值由既有逐例记录重新汇总。本轮另实际运行正常案例 8292100，清除 11/11 个源，用时 6016.262935 秒，总时间和完整物理动作摘要与保存记录一致；该单例核验不代表重新运行全部 120 组案例。
+
+虚拟时间按完整行动计费，包含最后一次清除之后的未知频道排除；平均每源时间为总虚拟时间除以总源数。墙钟时间单独报告。运行检查覆盖物理反馈、计费、状态及已有证书；不能把单例核验等同于全部历史案例的重新验证。全部性能属于本地合成环境证据。
+
+正式测试材料及队员独立人工核验尚未确认。本地结果不得代填官方成绩，AI 自动检查也不能写成人工核验。最终提交材料应与实际采用的源码、文献和 AI 使用披露一致。

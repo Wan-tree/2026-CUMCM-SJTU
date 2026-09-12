@@ -1,259 +1,186 @@
-\subsection{问题二：首次接收信息约束下的第二检测点选择}
+\subsection{问题二：在保证接收的区域内选择第二检测点}
 \label{sec:question2}
+第二问的输入为首次检测点$\bm{s}$及该处的有效示向度$\theta_1$。程序先根据这次成功接收构造第二点的合法候选区域，再预测各候选点可能得到的示向度，逐一计算剩余定位区域的直径，选取最坏结果较小的点。这样把“第二次是否能获得有效信息”和“信息能把区域缩到多小”分别落实为约束与目标。
 
-\subsubsection{源位置与接收半径的联合相容条件}
-设首次检测点为$\bm{s}$，所测示向度为$\theta_1$，全向源位置为$\bm{g}$，固定接收半径为$R$。记接收半径下、上界分别为$r=1000$米、$L=1500$米，目标圆域为$\mathcal D=B(\bm{0},1800)$。首次返回有效示向度同时提供方向、距离和接收状态三类约束，故源的位置相容集为
+\subsubsection{由首次观测确定源位置和固定接收半径}
+记目标圆为$\mathcal D=B(\bm0,1800)$，源位置为$\bm{g}$，其固定而未知的接收半径为$R\in[r,L]$，其中$r=1000$米、$L=1500$米。首次已返回示向度，故
 \begin{equation}
  F_1=\mathcal D\cap W(\bm{s},\theta_1,\delta)
-       \cap\{\bm{g}:5<\|\bm{g}-\bm{s}\|\le L\}.
+       \cap\{\bm{g}:5<\|\bm{g}-\bm{s}\|\le L\},\qquad\delta=1^\circ.
  \label{eq:q2-first-region}
 \end{equation}
-其中$W$为问题一的闭角域，$\delta=1^\circ$。位置与接收半径不能独立取值：由式\eqref{eq:q1-radius-interval}，对任意$\bm{g}\in F_1$，与首次接收成功相容的半径区间为
+对每个候选源位置，相容的接收半径必须满足
 \begin{equation}
- \max\{r,\|\bm{g}-\bm{s}\|\}\le R\le L.
+ \boxed{\max\{r,\|\bm{g}-\bm{s}\|\}\le R\le L.}
  \label{eq:q2-radius-conditional}
 \end{equation}
-例如，距首次检测点1400米的候选源只能与$R\ge1400$米的半径相容，而不能与1000米接收半径组合。该约束来自已发生的接收事件，不涉及源位置或接收半径的概率假设。因此首次检测点的位置本身携带半径信息：源离首次点越远，其接收半径的下界越大，第二点可以离它越远而仍然接收。
+例如，源若距首次点1400米，则已发生的成功接收必然意味着$R\ge1400$米。不能同时把该源放在1400米处，又任取1000米接收半径；两者与已有观测不相容。
 
-令$\bm{p}$为拟选的第二检测点。要求第二次对所有与首次观测相容的$(\bm{g},R)$均能接收，等价于
+要求第二点$\bm{p}$对每个相容的$(\bm{g},R)$均能够接收，准确地写成
 \begin{equation}
- \boxed{\mathcal C=
- \bigcap_{\bm{g}\in F_1}
- B\bigl(\bm{g},\max\{r,\|\bm{g}-\bm{s}\|\}\bigr).}
+ \mathcal C=\bigcap_{\bm{g}\in F_1}
+ B\bigl(\bm{g},\max\{r,\|\bm{g}-\bm{s}\|\}\bigr).
  \label{eq:q2-safe-general}
 \end{equation}
-充分性由$\|\bm{p}-\bm{g}\|\le\max\{r,\|\bm{g}-\bm{s}\|\}\le R$直接得到。反之，若$\bm{p}\notin\mathcal C$，则存在一个相容位置$\bm{g}$使距离约束不成立；取$R=\max\{r,\|\bm{g}-\bm{s}\|\}$，该源在首次点可接收，在第二点却不可接收，因而不能保证第二次获得信号。
+其充分性来自$\|\bm{p}-\bm{g}\|\le\max\{r,\|\bm{g}-\bm{s}\|\}\le R$。
+必要性则由取最小相容半径$R=\max\{r,\|\bm{g}-\bm{s}\|\}$得到：任何保证接收的点都必须属于对应圆盘。$F_1$非空时，$\mathcal C$是包含$\bm{s}$的紧凸集。实际搜索排除$\bm{p}=\bm{s}$，因为同一地点重复测向不会改变固定误差。
 
-当$F_1$非空时，$\mathcal C$是非空紧凸集，且必含首次点$\bm{s}$：各圆盘都包含$\bm{s}$，其交集闭、凸，并被其中任一有限半径圆盘所界定。首次点虽满足接收条件，但同一地点的测向误差固定，重复检测不产生独立的新角度约束，因此实际选点须满足$\bm{p}\ne\bm{s}$。式\eqref{eq:q2-safe-general}描述的是保证接收的测点集合，而非源的位置集合或光学清除区域。
-
-\subsubsection{精确保证接收域的四圆表示}
-为得到不依赖首次绝对坐标的显式构造，定义局部坐标
+\subsubsection{候选区域的四圆计算式及其证明}
+采用以首次示向度为横轴的局部坐标
 \begin{equation}
  \bm{u}=(\cos\theta_1,\sin\theta_1)^{\mathsf T},\quad
  \bm{v}=(-\sin\theta_1,\cos\theta_1)^{\mathsf T},\quad
- \bm{p}=\bm{s}+a\bm{u}+b\bm{v},
+ \bm{p}=\bm{s}+a\bm{u}+b\bm{v}.
  \label{eq:q2-coordinate}
 \end{equation}
-其中$a,b$分别为沿向与侧向位移，并记$\bm{u}(\xi)=(\cos\xi,\sin\xi)^{\mathsf T}$、
-$\bm{a}_\pm(\varepsilon)=\bm{s}+\varepsilon\bm{u}(\theta_1\pm\delta)$。
-
-\textbf{命题1（精确稳健域）}\quad 若$\mathcal D$不切割$F_1$，则
+令$\bm{a}_{\pm}(\rho)=\bm{s}+\rho\bm{u}(\theta_1\pm\delta)$，其中
+$\bm{u}(\xi)=(\cos\xi,\sin\xi)^{\mathsf T}$。
+程序采用下列四个圆盘的交集作为候选区域：
 \begin{equation}
- \boxed{\mathcal C=B\bigl(\bm{a}_-(5),r\bigr)\cap B\bigl(\bm{a}_+(5),r\bigr)
- \cap B\bigl(\bm{a}_-(r),r\bigr)\cap B\bigl(\bm{a}_+(r),r\bigr);}
+ \boxed{\mathcal C_4=
+ \bigcap_{\rho\in\{5,r\}}\left[
+ B(\bm{a}_{-}(\rho),r)\cap B(\bm{a}_{+}(\rho),r)\right].}
  \label{eq:q2-four-disks}
 \end{equation}
-一般情形下右端仍是$\mathcal C$的子集。等价的局部坐标形式为
+当目标圆不裁切首次环扇形时，有$\mathcal C_4=\mathcal C$；若发生裁切，仍有$\mathcal C_4\subseteq\mathcal C$，因此四圆内的点始终合法。其局部坐标判定只需两次距离计算：
 \begin{equation}
- \mathcal C=\left\{\bm{s}+a\bm{u}+b\bm{v}:
- \begin{aligned}
+ \boxed{\begin{aligned}
  (a-5\cos\delta)^2+(|b|+5\sin\delta)^2&\le r^2,\\
- (a-r\cos\delta)^2+(|b|+r\sin\delta)^2&\le r^2
- \end{aligned}\right\}.
+ (a-r\cos\delta)^2+(|b|+r\sin\delta)^2&\le r^2.
+ \end{aligned}}
  \label{eq:q2-safe-explicit}
 \end{equation}
+这正是\texttt{exact\_safe\_distance}函数的判断式；函数名中的精确性以未裁切条件为前提。
 
-\textbf{证明}\quad 平移、旋转后取$\bm{s}=\bm{0},\theta_1=0$，记$\bm{z}=\bm{p}-\bm{s}$。当$\mathcal D$不切割$F_1$时，
-$F_1=\{\rho\bm{u}(\varphi):5<\rho\le L,\ |\varphi|\le\delta\}$。
-
-必要性取$\rho\in\{5,r\}$、$\varphi=\pm\delta$四个位置，其所需半径均为$r$，直接给出四个圆约束；$\rho=5$处的约束由式\eqref{eq:q2-first-region}的开区间与连续性得到，若在$\rho=5$处违反，则近旁的$\rho>5$同样违反。
-
-充分性分三段。记$m(\varphi)=\bm{z}^{\mathsf T}\bm{u}(\varphi)$。由$\bm{a}_\pm(r)$两圆约束得
-\begin{equation}
- m(\pm\delta)\ge\frac{\|\bm{z}\|^2}{2r}\ge0.
-\end{equation}
-任意$|\varphi|\le\delta$的单位方向可写成
+\textbf{证明。}在局部坐标中写$\bm{z}=(a,b)$，任意候选源写为
+$\rho\bm{u}(\varphi)$，其中$5<\rho\le L$、$|\varphi|\le\delta$。
+记$m(\varphi)=\bm{z}^{\mathsf T}\bm{u}(\varphi)$。
+由半径$r$处的两个圆约束，有
+$m(\pm\delta)\ge\|\bm{z}\|^2/(2r)\ge0$。
+而对全部$|\varphi|\le\delta$，
 \begin{equation}
  \bm{u}(\varphi)=\lambda\bm{u}(-\delta)+\mu\bm{u}(\delta),\quad
  \lambda=\frac{\sin(\delta-\varphi)}{\sin2\delta},\quad
  \mu=\frac{\sin(\delta+\varphi)}{\sin2\delta},
  \label{eq:q2-cone}
 \end{equation}
-其中$\lambda,\mu\ge0$且$\lambda+\mu=\cos\varphi/\cos\delta\ge1$，故
-$m(\varphi)\ge\|\bm{z}\|^2/(2r)$，即$\|\bm{z}-r\bm{u}(\varphi)\|\le r$对全部$|\varphi|\le\delta$成立。同理，$\|\bm{z}-5\bm{u}(\varphi)\|^2=\|\bm{z}\|^2-10m(\varphi)+25$关于$\varphi$的最大值在$\varphi=\pm\delta$取得，因为$m(\varphi)=\|\bm{z}\|\cos(\varphi-\psi)$在$|\varphi|\le\delta$上的最小值必在端点。于是$5$米和$r$米两族约束都可由端点情形推出。对$5\le\rho\le r$，距离平方$\|\bm{z}-\rho\bm{u}(\varphi)\|^2$关于$\rho$为凸函数，其在$\rho=5$与$\rho=r$两端均不超过$r^2$，故整段可接收。对$r\le\rho\le L$，
+其中$\lambda,\mu\ge0$且$\lambda+\mu=\cos\varphi/\cos\delta\ge1$，所以
+$m(\varphi)\ge\min\{m(-\delta),m(\delta)\}$。
+因此对固定的$\rho=5$或$r$，
+$\|\bm{z}-\rho\bm{u}(\varphi)\|^2=\|\bm{z}\|^2+\rho^2-2\rho m(\varphi)$
+在角度端点取最大值，四个端点的约束足以覆盖两条圆弧。
+
+当$5\le\rho\le r$时，上式关于$\rho$为凸函数，其两端均不超过$r^2$，故整个近段都有
+$\|\bm{z}-\rho\bm{u}(\varphi)\|\le r$。
+当$r\le\rho\le L$时，
 \begin{equation}
  \|\bm{z}-\rho\bm{u}(\varphi)\|^2-\rho^2
  =\|\bm{z}\|^2-2\rho m(\varphi)
- \le\|\bm{z}\|^2-2r m(\varphi)\le0,
+ \le\|\bm{z}\|^2-2r m(\varphi)\le0.
  \label{eq:q2-far-branch}
 \end{equation}
-即第二点到该源的距离不超过$\rho$，而首次接收已保证$R\ge\rho$。三段合并即得充分性。若$\mathcal D$切割$F_1$，则$F_1$更小，交集只可能更大，故右端仍为子集。\hfill$\square$
+此时第二点到源的距离不超过$\rho$，首次接收又已保证$R\ge\rho$。两段合并证明四圆约束充分。
+未裁切时，取$\rho=r,\varphi=\pm\delta$直接得到两个必要圆约束，另两个由$\rho\downarrow5$的连续极限得到，故也必要。裁切只会减少相容源位置，因此保留充分性。\hfill$\square$
 
-$\rho=5$来自“返回示向度意味着距离超过5米”这一题设规则。若把$F_1$放宽为包含$\rho=0$的完整扇形
-$F_{\rm out}=\{\bm{s}+\rho\bm{u}(\theta_1+\varphi):0\le\rho\le L,\ |\varphi|\le\delta\}$，
-则同一推导给出三圆交集
-\begin{equation}
- \mathcal C_{\rm out}=B(\bm{s},r)\cap B\bigl(\bm{a}_-(r),r\bigr)
- \cap B\bigl(\bm{a}_+(r),r\bigr)\subseteq\mathcal C.
- \label{eq:q2-three-disks}
-\end{equation}
-其中$B(\bm{s},r)$对应$\rho=0$，即“源与首次检测点重合”。该位置不可能返回示向度，因此$\mathcal C_{\rm out}$把一个虚构位置的约束保留了下来。作为另一个对照，若不使用式\eqref{eq:q2-radius-conditional}而统一要求第二点到$F_{\rm out}$中所有位置的距离不超过$r$，则得到更保守的
-\begin{equation}
- \mathcal C_{1000}=\left\{\bm{s}+a\bm{u}+b\bm{v}:
- \begin{aligned}
- a^2+b^2&\le r^2,\\
- (a-L\cos\delta)^2+(|b|+L\sin\delta)^2&\le r^2
- \end{aligned}\right\}
- \subseteq\mathcal C_{\rm out}.
- \label{eq:q2-old-domain}
-\end{equation}
-包含关系均为严格包含，其几何差别见\cref{tab:q2-domains}与\cref{fig:q2-design}：条件半径把最大侧移由648.2478米放大到857.1673米，5米排除再把沿向最远距离由1000米放大到1004.9992米。前者是量级上的改变，后者只在紧贴边界处生效，但\cref{tab:q2-comparison}中的$(840,550)$正落在这条窄带内。
+在$\delta=1^\circ$时，对式\eqref{eq:q2-safe-explicit}作一维二分计算，沿向最远位置为1004.9992米；最大侧向位移为858.5620米，出现在$a=517.5628$米附近。这给出了有限搜索的几何范围，第二点无须位于狭长的源位置扇形内部。
 
-\begin{table}[htbp]
- \centering\small
- \caption{候选域的几何范围（首次点取原点、示向度$0^\circ$，长度单位：米）}
- \label{tab:q2-domains}
- \begin{tabular}{llrr}
- \toprule
- 候选域 & 定义 & 沿向最远 & 最大侧移\\
- \midrule
- $\mathcal C_{1000}$ 统一距离域 & 式\eqref{eq:q2-old-domain} & 1000.0000 & 648.2478\\
- $\mathcal C_{\rm out}$ 三圆域 & 式\eqref{eq:q2-three-disks} & 1000.0000 & 857.1673\\
- $\mathcal C$ 精确保证接收域 & 式\eqref{eq:q2-safe-explicit} & 1004.9992 & 858.5620\\
- $\mathcal C_{\rm ext}$ 两圆域 & 式\eqref{eq:q2-ext-domain} & 1999.6954 & 982.5476\\
- \bottomrule
- \end{tabular}
-\end{table}
-
-\begin{figure}[htbp]
- \centering
- \includegraphics[width=0.98\textwidth]{ai_version/figures/q2_design.pdf}
- \caption{候选域层次与候选点比较。左图采用等比例局部坐标：实线为精确保证接收域式\eqref{eq:q2-safe-explicit}，点划线为两圆域式\eqref{eq:q2-ext-domain}，灰虚线为统一距离域式\eqref{eq:q2-old-domain}；三圆域式\eqref{eq:q2-three-disks}与精确域相差不足5米，在此比例下无法分辨，未单独绘出。灰虚点线为无信号可达半径$\rho_{\max}$的等值线，其数值只在两圆域内有效。橙色窄扇形为首次位置外包。右图为同一外包模型下各候选点的分支上界，横轴为对数刻度；示向度分支的角度采样值与区间上界之差不超过0.01米，不是统计置信区间。缺少橙色标记表示该点的无信号分支为空集。}
- \label{fig:q2-design}
-\end{figure}
-
-\subsubsection{无信号分支与候选域的进一步扩大}
-保证接收是一种便于论证的策略约束，题面并未要求第二次必须收到信号。为判断放弃该约束的代价，定义与无信号反馈相容的位置集合
-\begin{equation}
- F_0(\bm{p})=\{\bm{g}\in F_1:
- \|\bm{g}-\bm{p}\|>\max\{r,\|\bm{g}-\bm{s}\|\}\}.
- \label{eq:q2-nosignal-set}
-\end{equation}
-由式\eqref{eq:q2-radius-conditional}，位置$\bm{g}$能够解释一次无信号反馈，当且仅当它与最小相容半径也收不到信号，即当且仅当$\bm{g}\in F_0(\bm{p})$。与式\eqref{eq:q2-safe-general}对照可得
-\begin{equation}
- \bm{p}\in\mathcal C\iff F_0(\bm{p})=\varnothing,
- \label{eq:q2-duality}
-\end{equation}
-即精确保证接收域恰好是“无信号在逻辑上不可能”的测点集合。域外的测点并不失去全部保证，只是多出一个后验分支，其大小可以解析地界定。
-
-\textbf{命题2（无信号分支的近端刻画）}\quad 设$\bm{p}$属于两圆域
-\begin{equation}
- \mathcal C_{\rm ext}=B\bigl(\bm{a}_-(r),r\bigr)\cap B\bigl(\bm{a}_+(r),r\bigr),
- \label{eq:q2-ext-domain}
-\end{equation}
-记$\bm{z}=\bm{p}-\bm{s}$，$\|\bm{z}\|^2=a^2+b^2$，$m_{\min}=a\cos\delta-|b|\sin\delta$，
-\begin{equation}
- \rho_{\max}=m_{\min}-\sqrt{m_{\min}^2-\|\bm{z}\|^2+r^2}.
- \label{eq:q2-reach}
-\end{equation}
-两圆条件保证根号内非负：由$\|\bm{z}\|^2\le2rm_{\min}$得
-$m_{\min}^2-\|\bm{z}\|^2+r^2\ge(\|\bm{z}\|^2/(2r)-r)^2\ge0$。
-则一切与首次点距离不小于$r$的源仍保证被接收，且
-\begin{equation}
- F_0(\bm{p})\subseteq
- \{\rho\bm{u}(\varphi):5<\rho<\rho_{\max},\ |\varphi|\le\delta\}.
- \label{eq:q2-nosignal-sliver}
-\end{equation}
-特别地，$F_0(\bm{p})=\varnothing$当且仅当$\rho_{\max}\le5$，此即式\eqref{eq:q2-safe-explicit}。
-
-\textbf{证明}\quad 远段结论即式\eqref{eq:q2-far-branch}，其中只用到$\bm{a}_\pm(r)$两个圆约束。对$5<\rho<r$，无信号相容等价于$\|\bm{z}-\rho\bm{u}(\varphi)\|^2>r^2$，即
-\begin{equation}
- q_\varphi(\rho)=\rho^2-2m(\varphi)\rho+\|\bm{z}\|^2-r^2>0 .
-\end{equation}
-两圆约束给出$\|\bm{z}\|^2\le2rm(\varphi)$，因此$q_\varphi(r)=\|\bm{z}\|^2-2rm(\varphi)\le0$，说明$q_\varphi$的两个实根满足$\rho_-(\varphi)\le r\le\rho_+(\varphi)$。于是在$(5,r)$上$q_\varphi>0$只可能出现在$\rho<\rho_-(\varphi)$。又$\rho_-=m-\sqrt{m^2-\|\bm{z}\|^2+r^2}$关于$m$严格递减，而$m(\varphi)$在$|\varphi|\le\delta$上的最小值$m_{\min}$在端点取得，故$\rho_-(\varphi)\le\rho_{\max}$，得式\eqref{eq:q2-nosignal-sliver}。空集条件由式\eqref{eq:q2-duality}与命题1给出。\hfill$\square$
-
-式\eqref{eq:q2-nosignal-sliver}的几何含义是：在两圆域内，只有紧邻首次检测点的源才可能给出无信号反馈。这类反馈本身就是强定位信息——它把源限制在首次点附近半径$\rho_{\max}$的窄扇形内。由$|\varphi|$差不超过$2\delta$及$\rho\in(5,\rho_{\max})$，并注意二次型$\rho_1^2+\rho_2^2-2\rho_1\rho_2\cos2\delta$关于$(\rho_1,\rho_2)$为凸，其在方格$[5,\rho_{\max}]^2$上的最大值必在顶点取得，故
-\begin{equation}
- \operatorname{diam}F_0(\bm{p})\le
- \max_{\rho_1,\rho_2\in\{5,\rho_{\max}\}}
- \sqrt{\rho_1^2+\rho_2^2-2\rho_1\rho_2\cos2\delta}.
- \label{eq:q2-nosignal-diam}
-\end{equation}
-两圆约束不可同时放弃：一旦某个远源可能收不到信号，无信号分支将同时包含近端薄片与该远源附近的位置，其直径与$L$同量级，任何以后验直径为目标的比较都会立即排除这类测点。因此本文以$\mathcal C_{\rm ext}$作为扩展搜索域，并在目标中显式计入式\eqref{eq:q2-nosignal-diam}。
-
-\subsubsection{第二次反馈后的最坏后验直径模型}
-第二次观测有近距离、示向度和无信号三类反馈。前两类的位置相容集为
+\subsubsection{选点目标：计算最不利反馈下的剩余直径}
+在$\mathcal C_4$内，第二次检测得到近距或示向度反馈。相应源位置集合为
 \begin{align}
  F_{\rm near}(\bm{p})&=F_1\cap B(\bm{p},5),\label{eq:q2-near}\\
  F_{\rm dir}(\bm{p},\gamma)&=F_1\cap W(\bm{p},\gamma,\delta)
-                  \cap\{\bm{g}:\|\bm{g}-\bm{p}\|>5\}.
+ \cap\{\bm{g}:5<\|\bm{g}-\bm{p}\|\le L\}.
  \label{eq:q2-update}
 \end{align}
-距离恰为5米时归入近距离分支。第二次接收的1500米距离上界在$\bm{p}\in\mathcal C_{\rm ext}$时已由条件接收约束蕴含，无需重复裁剪。由于存在严格距离不等式，$F_1$、方向分支与无信号分支未必闭合，统一采用
-$\operatorname{diam}(F)=\sup_{\bm{x},\bm{y}\in F}\|\bm{x}-\bm{y}\|$。
+距离恰为5米时归入近距反馈，可直接在第二点光学清除。其相容集直径不超过10米。示向度反馈则继续按照第一问的半平面求交方法缩小区域。
 
-令$\mathcal Z(\bm{p})$为所有能够产生非空相容集的第二次反馈，建立模型
+令$\mathcal Z(\bm{p})$表示相容集非空的全部第二次反馈，建立最坏直径目标
 \begin{equation}
  J_D(\bm{p})=\sup_{z\in\mathcal Z(\bm{p})}\operatorname{diam}F_z(\bm{p}),
- \qquad \inf_{\bm{p}\in\mathcal C_{\rm ext},\,\bm{p}\ne\bm{s}}J_D(\bm{p}).
+ \qquad \inf_{\bm{p}\in\mathcal C_4,\,\bm{p}\ne\bm{s}}J_D(\bm{p}).
  \label{eq:q2-minimax}
 \end{equation}
-$\mathcal Z(\bm{p})$按式\eqref{eq:q2-duality}自动包含或排除无信号：在$\mathcal C$内该分支为空集，模型退化为只比较示向度与近距离分支；在$\mathcal C_{\rm ext}\setminus\mathcal C$上，该分支以式\eqref{eq:q2-nosignal-diam}参与取最大值。该目标以最不利相容反馈下的剩余位置范围衡量交会定位质量，与有界测向不确定性下的最坏直径方法一致\cite{tokekar2013}；接收条件与候选域构造则由本题的固定半径规则推导。模型不增加移动时间目标，也不对未知位置和测向误差赋予概率。连续问题写为下确界，避免在尚未证明可达性时预设最优点存在；有限候选集上的最小值可直接比较。
+集合可能含严格距离边界，直径统一按点对距离的上确界解释。
+这里不假定源的位置概率和测向误差概率，也不把某个预设源位置处的$90^\circ$交会当成最优条件。侧向移动通常能改善交会，但它同时改变到源的距离；程序直接评价完整区域，最终由式\eqref{eq:q2-minimax}决定取舍。移动和后续清除的总费用由第三问另行处理。
 
-按式\eqref{eq:q2-minimax}选点时，$\mathcal C$内与$\mathcal C$外的测点在后续动作上并不等价：无信号反馈不提供新的示向度，需要再安排一次检测，只是此时源已被限制在首次点附近。本文以后验直径统一比较各类反馈，不对二者的后续费用差异建模；若把后续动作时间计入目标，应重新推导相应的费用模型。
-
-交会角是影响定位质量的因素，但不足以单独确定最优测点。设真实源到两点的距离为$d_1,d_2$，真实方位为$\beta_1,\beta_2$，方位函数对源位置的导数组成矩阵$H$，则
+\subsubsection{数值求解：对空间候选枚举，对连续读数作外包}
+\texttt{score}函数先核验四圆约束，域外点不进入评价。首次扇形的1500米圆弧用切线多边形外包，切线间隔不超过$0.1^\circ$，最大径向外扩量为
 \begin{equation}
- |\det H|=\frac{|\sin(\beta_2-\beta_1)|}{d_1d_2}.
+ L\bigl(\sec0.05^\circ-1\bigr)=0.00057116\ \mathrm{m}.
 \end{equation}
-近共线使局部交会退化，距离增大则减弱角度对位置变化的辨识能力。选点会同时改变距离和交会角，真实源又尚未确定，故本文直接评价完整相容区域，不以$90^\circ$交会作为全局最优条件。
+目标圆及第二接收圆也只用包含整个圆盘的切线半平面裁剪，所得多边形记为$P(\bm{p})$。
+程序在评分时放宽两个5米排除孔，从而$P(\bm{p})$包含实际可能返回示向度的位置。使用的保守评价为
+\begin{equation}
+ \overline J_D(\bm{p})=\max\left\{10,
+ \sup_{\gamma}\operatorname{diam}\bigl[P(\bm{p})\cap W(\bm{p},\gamma,\delta)\bigr]\right\}
+ \ge J_D(\bm{p}).
+ \label{eq:q2-upper-proxy}
+\end{equation}
+所有多边形直径均由第一问的顶点对公式计算。
 
-\subsubsection{连续观测角外包与有限候选搜索}
-采用圆弧切线构成的外接多边形$\widehat F_1\supseteq F_{\rm out}$计算保守评价。切线方向的相邻间隔不超过$0.1^\circ$，不以圆内采样点凸包替代外包。对第二示向度区间$I=[\gamma_-,\gamma_+]$，记中点为$\bar\gamma$、半宽为$\eta$，则
+连续角度不能只取若干离散读数。对一个读数区间$I=[\gamma_-,\gamma_+]$，设其中点为$\bar\gamma$、半宽为$\eta$，则
 \begin{equation}
  \bigcup_{\gamma\in I}W(\bm{p},\gamma,\delta)
  \subseteq W(\bm{p},\bar\gamma,\delta+\eta).
  \label{eq:q2-angle-enclosure}
 \end{equation}
-因此，$\operatorname{diam}[\widehat F_1\cap W(\bm{p},\bar\gamma,\delta+\eta)]$为该区间方向分支的直径上界。近距离分支的直径至多10米，无信号分支由式\eqref{eq:q2-nosignal-diam}界定，最终评价取三类分支上界的最大值。
+由此得到整个区间的直径上界。程序以不超过$2^\circ$的初始区间覆盖可出现的读数范围，在各区间端点和中点求直径，再优先二分上界最大的区间；当最大区间上界与已算读数最大值之差小于容差时停止。返回值$\widehat J_D$仍是上界，避免遗漏两个采样角之间的不利反馈。
 
-数值求解分为以下步骤。
+空间搜索按以下步骤执行：
 \begin{enumerate}[label=\arabic*)]
- \item 构造保证接收解。在式\eqref{eq:q2-safe-explicit}的包围盒内建立规则网格并筛选，排除首次点，保留$10^{-6}$米的圆约束余量，得到$\mathcal C$内的参照解及其目标值。
- \item 扩展并剪枝。在式\eqref{eq:q2-ext-domain}的两圆域上重复上述网格，并剔除$\rho_{\max}$对应的无信号上界已不低于参照目标值的候选点。被剔除者的目标值必不低于参照解，故该剪枝不会遗漏更优解。
- \item 覆盖可能读数。由$\widehat F_1$各顶点相对第二点的方位确定连续方向范围，再向两端扩展$\delta$。跨界角先展开；不能用单一角区间可靠表示时，采用完整$360^\circ$范围。
- \item 细分观测角。初始角区间宽度不超过$2^\circ$，在各区间端点和中点计算外包多边形的直径，并以式\eqref{eq:q2-angle-enclosure}计算区间上界。优先二分当前上界最大的区间，直至最大区间上界与已检查读数的最大值之差小于设定容差。
- \item 加密并选择。在粗网格最小上界点附近加密空间网格，选择评价上界最小者；取得实际第二次反馈后，再由式\eqref{eq:q2-near}、式\eqref{eq:q2-update}或式\eqref{eq:q2-nosignal-sliver}更新相容集。
+ \item 在局部坐标中生成规则网格，保留四圆约束余量不小于$10^{-6}$米的非首点候选。
+ \item 对每个候选调用\texttt{score}，利用切线裁剪和读数区间细分得到$\widehat J_D$。
+ \item 在粗网格最小值附近加密，枚举局部候选；评价相同时按坐标确定固定次序。
+ \item 对最终候选降低角度计算容差后复核，并由式\eqref{eq:q2-coordinate}还原实际坐标；到达后按照真实的近距或示向度更新相容集。
 \end{enumerate}
-观测角间隙仅控制同一外包模型内的角度细分误差。采样最大值不是精确物理后验最坏直径的可靠下界，因为外包仍包含被距离条件排除的位置。空间网格也未提供未搜索区域的下界，故上述过程产生可执行的有限候选解，而非连续全局最优性证书。全部数值使用双精度浮点计算，不等同于定向舍入的区间算术认证。
+首次点在目标圆中心时，两侧具有镜像对称性，只需计算$b\ge0$再反射。一般位置下，目标圆在局部坐标中的圆心为
+$(-\bm{s}^{\mathsf T}\bm{u},-\bm{s}^{\mathsf T}\bm{v})$，必须纳入裁剪并分别评价两侧，不能直接搬用中心算例的最优坐标。
 
-\subsubsection{数值结果与候选域扩大的影响}
-取首次点$(0,0)$、示向度$0^\circ$。首次1500米扇形完全位于目标圆域内，故式\eqref{eq:q2-four-disks}给出精确稳健域；正负侧移具有镜像对称性。以50米步长遍历$a,b\in[0,1000]$，在$\mathcal C$内得到251个满足余量条件的非首点候选，随后在较优点两个坐标方向各$\pm50$米范围内以5米步长得到237个局部候选。两圆域上以同样步长并按上述剪枝规则，分别得到291个粗网格候选与277个局部候选，剪枝阈值为第一阶段所得的111.0353米。粗网格、局部网格的角度评价容差分别为0.1米和0.05米，代表点再以0.01米容差复核。
-
-\begin{table}[htbp]
+\subsubsection{候选计算及一次实际反馈后的更新}
+取$\bm{s}=(0,0)$、$\theta_1=0^\circ$。首次扇形完全位于目标圆中，四圆表示精确成立。程序以50米步长枚举$a,b\in[0,1000]$，得到251个合法粗网格点；再在较优点的两个坐标方向各$\pm50$米内以5米步长得到237个局部点。粗网格和局部网格的角度容差分别为0.1米、0.05米，最终代表点以0.01米容差复核。部分候选的计算值见\cref{tab:q2-candidates}。
+\begin{table}[!htbp]
  \centering\small
- \caption{第二检测点的候选域归属与最坏后验直径上界（长度单位：米）}
- \label{tab:q2-comparison}
- \begin{tabular}{crrrrr}
+ \caption{保证接收域内的候选点计算（长度单位：米）}
+ \label{tab:q2-candidates}
+ \begin{tabular}{crrrr}
  \toprule
- 局部坐标$(a,b)$ & 精确域余量 & $\rho_{\max}$
- & 示向度分支 & 无信号分支 & 目标值$J_D$\\
+ $(a,b)$ & 四圆约束余量 & 示向度直径上界 & 近距直径上界 & $\widehat J_D$\\
  \midrule
- $(750,0)$   &254.9992&0.0000&750.2284&0&750.2284\\
- $(750,250)$ &214.1439&0.0000&199.7272&0&199.7272\\
- $(835,550)$ &4.2604&0.0000&111.6701&0&111.6701\\
- $(750,650)$ &11.2434&0.0000&114.7087&0&114.7087\\
- $(840,550)$ &0.0889&4.8923&110.9958&0&110.9958\\
- $(930,560)$ &$-81.3529$&102.7378&98.7432&97.7410&98.7432\\
+ $(750,0)$ &254.9992&750.2284&10&750.2284\\
+ $(750,250)$ &214.1439&199.7272&10&199.7272\\
+ $(750,650)$ &11.2434&114.7087&10&114.7087\\
+ $(835,550)$ &4.2604&111.6701&10&111.6701\\
+ $(840,550)$ &0.0889&110.9958&10&110.9958\\
  \bottomrule
  \end{tabular}
 \end{table}
-
-
-表中精确域余量定义为$r-\max_{\varepsilon\in\{5,r\}}\max_\pm\|\bm{p}-\bm{a}_\pm(\varepsilon)\|$，非负即表示第二次必有信号，它不表示实际未知源的接收余量。$\rho_{\max}\le5$米时无信号分支为空。$\mathcal C$内的较优网格点为$(840,\pm550)$，复核上界110.9958米；它的三圆域余量为$-4.0418$米，即被$\mathcal C_{\rm out}$错误排除，而其$\rho_{\max}=4.8923$米小于5米，第二次接收仍然得到保证。$(750,650)$落在$\mathcal C$内而不在$\mathcal C_{1000}$内，说明条件半径的作用；$(835,550)$则是三圆域内的较优点，上界111.6701米。
-
-放弃保证接收后，两圆域内的较优网格点为$(930,\pm560)$，目标值98.7432米，相对$\mathcal C$内的110.9958米减少11.04\%。该点的示向度分支上界98.7432米与无信号分支上界97.7410米接近，说明取值落在两类反馈的折中位置，而不是被域边界截断：其两圆余量为418.3386米，远未触及式\eqref{eq:q2-ext-domain}。相应代价是第二次可能返回无信号，此时源位于距首次点102.7378米以内。上述比较是同一外包模型下有限候选点的数值结果，不是连续全局最优；其他首次位置需重新加入目标圆域裁剪、分别评价两侧，本算例坐标不构成通用最优参数。
-
-固定$(930,560)$，将误差半宽依次设为$0.5^\circ$、$1^\circ$、$1.005^\circ$和$1.5^\circ$，在0.02米角度评价容差下，示向度分支上界为51.3054、98.7514、99.2085和142.8869米，无信号分支上界为97.1151、97.7410、97.7474和98.3856米。示向度分支随误差界近似线性变化，无信号分支几乎不变，故$0.5^\circ$时目标值由无信号分支决定，$1.5^\circ$时由示向度分支决定。该计算未重新优化位置，其中$1.005^\circ$与$1.5^\circ$均为题设外的灵敏度情景。
-
-\subsubsection{面向清除的二圆覆盖拓展}
-区域直径控制位置不确定性的尺度，后续清除还要求有限个光学圆完整覆盖相容集。对非空有界集合$F$，定义二圆覆盖半径及其选点指标
+这里四圆约束余量是$r$减去式\eqref{eq:q2-safe-explicit}左端两项开方后的较大值。对选中的$(840,550)$，两次距离计算分别为
 \begin{equation}
- r_2(F)=\inf_{\bm{c}_1,\bm{c}_2}\sup_{\bm{g}\in F}
-             \min_{i=1,2}\|\bm{g}-\bm{c}_i\|,\qquad
- J_2(\bm{p})=\sup_{z\in\mathcal Z(\bm{p})}r_2(F_z(\bm{p})).
- \label{eq:q2-two-cover}
+ \sqrt{(840-5\cos1^\circ)^2+(550+5\sin1^\circ)^2}=999.91112985,
 \end{equation}
-若对各可能反馈均构造并验证两个半径不超过20米的覆盖圆，则第二次观测后至多两次光学操作即可保证清除；采用19.5米半径可预留数值余量。该条件是清除保证，不能由$J_D\le40$米直接替代，也不能仅凭平均覆盖半径判定。使用扩展候选域时，无信号分支同样须纳入$J_2$。
+\begin{equation}
+ \sqrt{(840-1000\cos1^\circ)^2+(550+1000\sin1^\circ)^2}=589.53669879.
+\end{equation}
+两者均小于1000米，故第二次接收具有0.08887015米的四圆约束余量。
+其方向采样最大直径为110.98652928米，区间上界为110.99577582米，两者间隙0.00924655米小于规定容差。
+因此该中心算例采用$\bm{p}=(840,\pm550)$，报告最坏后验直径上界为111.00米。它是已搜索候选中的较优解，尚未证明未搜索位置的下界，不能称为连续区域上的全局最优点；角度间隙也不是空间最优误差或统计置信区间。
 
-一种保守实现是将完整凸外包分为两个凸分区，分别求覆盖各分区全部顶点的圆，并验证两分区覆盖原区域。圆盘的凸性保证分区内部同样被覆盖；仅检查原多边形顶点落入两圆并集则不足以排除内部空隙。二圆指标可替代最坏直径形成面向后续清除的独立选点模型，但需在相同候选域内重新计算。本文数值表仅验证直径目标，未据此认证两次清除；问题三再根据实际更新后的区域比较完整覆盖与继续测向。
+为展示“选点后如何计算”，另设合成真实源$\bm{g}=(1200,0)$、$R=1500$米，在第二点$(840,550)$的真实方位为$303.20657032^\circ$。取允许的$+1^\circ$误差，反馈示向度为$304.20657032^\circ$；源到第二点的距离为657.34313718米，接收条件满足。将该读数转成两个半平面，裁剪首次区域后得到外包顶点
+\begin{equation}
+ \begin{pmatrix}
+ 1213.135574& 21.175360\\
+ 1186.444711& 20.709469\\
+ 1213.868611&-21.188155\\
+ 1243.390621&-21.703464
+ \end{pmatrix}\ \mathrm{m}.
+\end{equation}
+顶点对枚举得到直径71.00488453米，程序同时验证真实源包含在该区域内。这是一个具体相容反馈的计算结果；111.00米则是第二点选择时为全部相容读数预留的最坏上界，两者含义不同。
+
+\subsubsection{接收保证和计算边界的复核}
+程序对5个合法候选、41个首次真实方向和8个距离端点或内部值组合进行独立检查，共1640组；每组直接验证
+$\|\bm{p}-\bm{g}\|\le\max\{1000,\|\bm{g}-\bm{s}\|\}$，全部通过。另检查左右镜像、坐标平移旋转、圆弧外包、读数区间包含关系，并在首次点$(2000,0)$、示向度$180^\circ$的场景检验目标圆裁切。有限检查用于发现实现错误，接收保证本身仍由前面的四圆证明给出。
+
+固定$(840,550)$进行误差参数检验，在统一0.02米角度容差下，$\delta=0.5^\circ,1^\circ,1.5^\circ$对应的直径上界依次为58.0049、111.0029、159.7507米，四圆约束余量依次为0.11335、0.08887、0.06408米。除$1^\circ$外均只是参数检验，未替换题设误差界，也未重新优化坐标。结果说明选点后仍须用真实误差界重新构造相容区域。
+
+由此，第二问的具体策略是：先通过首次成功接收构造四圆候选域，在该域内以最坏后验直径上界评价测点，再将实际反馈转为新的几何约束。第三问沿用这两步，但把有限候选的评价目标换成检测、移动和清除的后续费用。
+

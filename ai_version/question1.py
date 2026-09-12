@@ -1,5 +1,5 @@
 """Q1 geometry and synthetic validation. Python >= 3.10, standard library.
-Run: python support/code/question1.py. No simulator is contacted.
+Run: python -B ai_version/question1.py. No simulator is contacted.
 """
 import json
 import math

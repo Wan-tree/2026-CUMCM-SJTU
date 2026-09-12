@@ -1,0 +1,577 @@
+{
+  "scope": "offline reproducible geometry and arithmetic, not official simulator results",
+  "strategy": "21-station discovery with optional single probes and certified paired recovery",
+  "source_hashes": {
+    "q4_clear_cover.py": "5384a5f1d73f6c453f03859fda00f7110798cee5216ad442bcfa7a724319b8b8",
+    "q4_client.py": "6d15cc5e1a411bff82217aecf0b2f6d6613ffc535da283952a0adf14f64a12d5",
+    "q4_controller.py": "d01be047812e722e6ffa03e023faba45a17032e7ce215a1a0b607d19f5b67a43",
+    "q4_discovery_cover.py": "42cda0500baff7f9da295d4fcd6042768d7061a531c34311f79b4d47c9d94f32",
+    "q4_geometry.py": "be5fcb21a9343a61d70b7710f1906e81fba4e8c785850f570c15b00d5f1433e8",
+    "q4_joint_schedule.py": "32a73f5fbc073c10dca9fcd4689359c53259abe4d59f3fa8d8eef560ad017075",
+    "q4_probe_planner.py": "913e5778fba0b77758a81f391fc2e54e92d922d4b51b46f5a47ead0bfa0cd53d",
+    "q4_research.py": "c946005e2e25b9a787e3c01ebafbf0fc6e40c6476e6f7b230be78e3321414e90",
+    "q4_route.py": "2a7983853a76a19a2e4055dbb059f260f7de305564c9f3acc2c51a523d964450",
+    "q4_shrink.py": "0f37e7015e2a845813d1f27745654bfbcf2bd56031fee706a9aa6b534741ffea",
+    "q4_single_voi.py": "1b27f9f9278590b3b11350331f61e8b3ff8323228b8011d53b81baed7348dfd8",
+    "q4_state.py": "613adca409ad74cbbcf642297dd73efd7603c8109e0b92acc99a111c6e138e33",
+    "q4_v5_base.py": "59c932145b03f7e8eec4b802b47f445cdf4b2e3d47860d34d9f9cff3243b241c",
+    "run_q4.py": "77e200d73735f998bf273f8911633405d8bb2253fb2c4f596d63ad34c90de5c2"
+  },
+  "station_coordinates_m": [
+    [
+      0.0,
+      0.0
+    ],
+    [
+      -706.2880093259167,
+      -680.1229678034233
+    ],
+    [
+      -994.3824331108912,
+      -0.7908280596875084
+    ],
+    [
+      -697.7338892241759,
+      701.0976199580377
+    ],
+    [
+      -3.158815944431784,
+      992.2477168864554
+    ],
+    [
+      703.3694949293409,
+      703.2475490012968
+    ],
+    [
+      992.5517753581097,
+      0.8515978971309615
+    ],
+    [
+      729.4208604180177,
+      -607.9431169929516
+    ],
+    [
+      71.04211441156124,
+      -1072.7682600438327
+    ],
+    [
+      -31.83050132275876,
+      -1873.2873346520726
+    ],
+    [
+      -929.1593833020573,
+      -1615.0435544551938
+    ],
+    [
+      -1614.299334925786,
+      -933.0600506940887
+    ],
+    [
+      -1862.5064901384635,
+      -1.6919301789097303
+    ],
+    [
+      -1616.1140266776201,
+      930.2560631245876
+    ],
+    [
+      -932.8761077568311,
+      1612.182904381346
+    ],
+    [
+      -1.5587169855517629,
+      1864.5478731085116
+    ],
+    [
+      930.7455045993426,
+      1613.6500155754823
+    ],
+    [
+      1615.5440303707348,
+      931.6137946050769
+    ],
+    [
+      1863.7526636995442,
+      -6.727692640835442
+    ],
+    [
+      1614.49931370227,
+      -924.5407882019396
+    ],
+    [
+      957.9173036317703,
+      -1606.0394138608788
+    ]
+  ],
+  "continuous_coverage": {
+    "stations": 21,
+    "covered_leaves": 10455,
+    "outside_leaves": 10690,
+    "nodes": 28193,
+    "deepest_leaf": 17,
+    "min_reception_slack_m": 0.0023089576561687863,
+    "min_hull_interior_slack_m": 0.00010464521493232825,
+    "full_partition": true,
+    "all_source_positions_and_headings": true
+  },
+  "probe_pair": {
+    "delta_deg": 1.005,
+    "alpha": 0.5000769276641694,
+    "beta": 0.5092741670134785,
+    "maximum_first_probe_source_distance_m": 763.9112505202178,
+    "standard_six_round_radius_m": 13.086935422086993,
+    "loose_0510_six_round_radius_m": 13.199246312727878,
+    "adaptive_pairs": [
+      [
+        0.5,
+        0.08
+      ],
+      [
+        0.35,
+        0.04
+      ],
+      [
+        0.4,
+        0.06
+      ],
+      [
+        0.45,
+        0.04
+      ],
+      [
+        0.55,
+        0.04
+      ],
+      [
+        0.6,
+        0.06
+      ],
+      [
+        0.65,
+        0.06
+      ],
+      [
+        0.5,
+        0.04
+      ],
+      [
+        0.5,
+        0.12
+      ],
+      [
+        0.5,
+        0.18
+      ],
+      [
+        0.65,
+        0.15
+      ]
+    ],
+    "initial_admission": [
+      {
+        "a": 0.5,
+        "b": 0.08,
+        "max_probe_source_distance_m": 763.9112505202178,
+        "recovery_terminal_radius_m": 13.180461119843564,
+        "admitted": true
+      },
+      {
+        "a": 0.35,
+        "b": 0.04,
+        "max_probe_source_distance_m": 978.5828649546827,
+        "recovery_terminal_radius_m": 16.884387283597096,
+        "admitted": true
+      },
+      {
+        "a": 0.4,
+        "b": 0.06,
+        "max_probe_source_distance_m": 907.2555346016527,
+        "recovery_terminal_radius_m": 15.653711463781468,
+        "admitted": true
+      },
+      {
+        "a": 0.45,
+        "b": 0.04,
+        "max_probe_source_distance_m": 829.2729634023697,
+        "recovery_terminal_radius_m": 14.308206672462283,
+        "admitted": true
+      },
+      {
+        "a": 0.55,
+        "b": 0.04,
+        "max_probe_source_distance_m": 827.1789407377343,
+        "recovery_terminal_radius_m": 14.27207657973685,
+        "admitted": true
+      },
+      {
+        "a": 0.6,
+        "b": 0.06,
+        "max_probe_source_distance_m": 904.4888059008802,
+        "recovery_terminal_radius_m": 15.6059745571122,
+        "admitted": true
+      },
+      {
+        "a": 0.65,
+        "b": 0.06,
+        "max_probe_source_distance_m": 979.1450352220553,
+        "recovery_terminal_radius_m": 16.89408692258892,
+        "admitted": true
+      },
+      {
+        "a": 0.5,
+        "b": 0.04,
+        "max_probe_source_distance_m": 754.7206502764877,
+        "recovery_terminal_radius_m": 13.021887268367994,
+        "admitted": true
+      },
+      {
+        "a": 0.5,
+        "b": 0.12,
+        "max_probe_source_distance_m": 777.6358642635777,
+        "recovery_terminal_radius_m": 13.417264462779062,
+        "admitted": true
+      },
+      {
+        "a": 0.5,
+        "b": 0.18,
+        "max_probe_source_distance_m": 806.1967783769413,
+        "recovery_terminal_radius_m": 13.910052097156779,
+        "admitted": true
+      },
+      {
+        "a": 0.65,
+        "b": 0.15,
+        "max_probe_source_distance_m": 1000.6248048094751,
+        "recovery_terminal_radius_m": 17.26469707883074,
+        "admitted": false
+      }
+    ],
+    "examples": [
+      {
+        "name": "first_probe_positive",
+        "source": [
+          1200.0,
+          0.0
+        ],
+        "reception_radius_m": 1500.0,
+        "heading_deg": 180.0,
+        "old_anchor": [
+          0.0,
+          0.0
+        ],
+        "old_bearing_deg": 0.0,
+        "old_distance_m": 1500.0,
+        "actual_measurements": [
+          {
+            "point": [
+              750.0,
+              -120.0
+            ],
+            "result": "direction",
+            "bearing_deg": 14.93,
+            "source_distance_m": 465.72524088780074,
+            "front_halfplane": true,
+            "incremental_virtual_s": 156.907867
+          }
+        ],
+        "movement_m": 759.5393340703298,
+        "virtual_s": 156.907867,
+        "cost_scope": "after first positive observation; same receiver channel; no final clear",
+        "new_anchor": [
+          750.0,
+          -120.0
+        ],
+        "new_distance_m": 763.9112505302179,
+        "new_circle_center": [
+          1119.1180866993795,
+          -21.57828931148171
+        ],
+        "new_circle_radius_m": 382.0143911832451,
+        "true_source_inside_new_circle": true
+      },
+      {
+        "name": "two_negative_probes",
+        "source": [
+          300.0,
+          0.0
+        ],
+        "reception_radius_m": 1000.0,
+        "heading_deg": 180.0,
+        "old_anchor": [
+          0.0,
+          0.0
+        ],
+        "old_bearing_deg": 0.0,
+        "old_distance_m": 1500.0,
+        "actual_measurements": [
+          {
+            "point": [
+              750.0,
+              -120.0
+            ],
+            "result": "no_signal",
+            "bearing_deg": null,
+            "source_distance_m": 465.72524088780074,
+            "front_halfplane": false,
+            "incremental_virtual_s": 156.907867
+          },
+          {
+            "point": [
+              750.0,
+              120.0
+            ],
+            "result": "no_signal",
+            "bearing_deg": null,
+            "source_distance_m": 465.72524088780074,
+            "front_halfplane": false,
+            "incremental_virtual_s": 53.0
+          }
+        ],
+        "movement_m": 999.5393340703298,
+        "virtual_s": 209.907867,
+        "cost_scope": "after first positive observation; same receiver channel; no final clear",
+        "new_anchor": [
+          0.0,
+          0.0
+        ],
+        "new_distance_m": 750.1153915062542,
+        "new_circle_center": [
+          375.11540037805327,
+          0.0
+        ],
+        "new_circle_radius_m": 375.11540038805333,
+        "true_source_inside_new_circle": true
+      }
+    ]
+  },
+  "directed_service_route": {
+    "public_observations": [
+      {
+        "channel": 2,
+        "point": [
+          0.0,
+          0.0
+        ],
+        "bearing_deg": 0.0
+      },
+      {
+        "channel": 3,
+        "point": [
+          300.0,
+          500.0
+        ],
+        "bearing_deg": 0.0
+      },
+      {
+        "channel": 3,
+        "point": [
+          500.0,
+          300.0
+        ],
+        "bearing_deg": 90.0
+      }
+    ],
+    "current_position": [
+      500.0,
+      300.0
+    ],
+    "models": [
+      {
+        "key": [
+          "source",
+          2
+        ],
+        "entries": [
+          [
+            750.0,
+            -120.0
+          ],
+          [
+            750.0,
+            120.0
+          ]
+        ],
+        "exit": [
+          999.9999998232877,
+          1.96583490226865e-13
+        ],
+        "rf": true,
+        "fixed_s": 35.0
+      },
+      {
+        "key": [
+          "source",
+          3
+        ],
+        "entries": [
+          [
+            500.06156581171706,
+            500.06156581171706
+          ]
+        ],
+        "exit": [
+          500.06156581171706,
+          500.06156581171706
+        ],
+        "rf": false,
+        "fixed_s": 5.0
+      },
+      {
+        "key": [
+          "station",
+          6
+        ],
+        "entries": [
+          [
+            992.5517753581097,
+            0.8515978971309615
+          ]
+        ],
+        "exit": [
+          992.5517753581097,
+          0.8515978971309615
+        ],
+        "rf": false,
+        "fixed_s": 0.0
+      }
+    ],
+    "source2_to_source3_proxy_s": 146.4213572843943,
+    "source3_to_source2_proxy_s": 181.43774249535196,
+    "all_six_orders": [
+      {
+        "order": [
+          [
+            "source",
+            3
+          ],
+          [
+            "source",
+            2
+          ],
+          [
+            "station",
+            6
+          ]
+        ],
+        "score_s": 227.9494076336496
+      },
+      {
+        "order": [
+          [
+            "source",
+            2
+          ],
+          [
+            "station",
+            6
+          ],
+          [
+            "source",
+            3
+          ]
+        ],
+        "score_s": 298.82353946248236
+      },
+      {
+        "order": [
+          [
+            "source",
+            3
+          ],
+          [
+            "station",
+            6
+          ],
+          [
+            "source",
+            2
+          ]
+        ],
+        "score_s": 329.7720948549473
+      },
+      {
+        "order": [
+          [
+            "station",
+            6
+          ],
+          [
+            "source",
+            2
+          ],
+          [
+            "source",
+            3
+          ]
+        ],
+        "score_s": 406.1860521655298
+      },
+      {
+        "order": [
+          [
+            "source",
+            2
+          ],
+          [
+            "source",
+            3
+          ],
+          [
+            "station",
+            6
+          ]
+        ],
+        "score_s": 438.74554666551376
+      },
+      {
+        "order": [
+          [
+            "station",
+            6
+          ],
+          [
+            "source",
+            3
+          ],
+          [
+            "source",
+            2
+          ]
+        ],
+        "score_s": 441.94426500754673
+      }
+    ],
+    "production_order": [
+      [
+        "source",
+        3
+      ],
+      [
+        "source",
+        2
+      ],
+      [
+        "station",
+        6
+      ]
+    ],
+    "production_score_s": 227.9494076336496,
+    "exhaustive_minimum_s": 227.9494076336496,
+    "scope": "actual mixed-source task descriptors and directed ranking; excludes station RF and switching fees, not a realized mission time"
+  },
+  "finite_bounds": {
+    "max_tasks": 133,
+    "max_discovery_rf": 420,
+    "max_core_rf": 192,
+    "max_optional_rf": 48,
+    "max_all_rf": 660,
+    "max_successful_clear": 16,
+    "max_failed_clear": 32,
+    "max_regular_segments": 261,
+    "max_optional_segments": 48,
+    "max_movement_m": 1594800,
+    "virtual_upper_s": 323096.0,
+    "virtual_limit_s": 360000,
+    "scope": "default mixed-source finite geometric/action upper bound, not a real-time or average-time result"
+  }
+}
