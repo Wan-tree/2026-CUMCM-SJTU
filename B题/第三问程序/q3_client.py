@@ -11,7 +11,6 @@ import http.client
 import ipaddress
 import json
 import math
-from pathlib import Path
 import threading
 import time
 import unicodedata
@@ -145,35 +144,22 @@ class HTTPTransport:
         except (OSError, http.client.HTTPException, UncertainTransportError,
                 UnicodeError, ValueError) as error:
             # 例如 HTTP 400 即使返回了损坏的错误体，也是确定的拒绝；不能当作
-            # 新的网络歧义不断重试。状态码和错误会进入 SerialClient 的响应日志。
+            # 新的网络歧义不断重试。状态码和错误仍交给 SerialClient 判定。
             if 300 <= status <= 499:
                 return status, {"accepted": False, "http_body_error": str(error)}
             raise UncertainTransportError("未获得完整有效的 JSON 响应，原动作可能已执行。") from error
         return status, decoded
 
 
-def _loggable(value):
-    """即使无效响应含 NaN 或非 JSON 类型，也保留可读的错误证据。"""
-    if value is None or isinstance(value, (str, bool, int)):
-        return value
-    if isinstance(value, float):
-        return value if math.isfinite(value) else repr(value)
-    if isinstance(value, dict):
-        return {str(key): _loggable(item) for key, item in value.items()}
-    if isinstance(value, (tuple, list)):
-        return [_loggable(item) for item in value]
-    return repr(value)
-
-
 class SerialClient:
     """一次只允许一个动作；歧义重试保持相同路径、ID 和请求体字节。
 
-    ``history`` 保存已确认执行的逻辑动作；JSONL 则逐条记录所有发送尝试、
-    响应与错误。拒绝不会把客户端虚拟时刻重置成响应中的 0。
+    ``history`` 仅在内存中保存已确认执行的逻辑动作。
+    拒绝不会把客户端虚拟时刻重置成响应中的 0。
     """
 
     def __init__(self, robot_id, base_url="http://127.0.0.1:2026", *,
-                 request_timeout_s=5., retries=2, log_path=None,
+                 request_timeout_s=5., retries=2,
                  transport=None, clock=time.monotonic):
         self.robot_id = _identifier(robot_id, 64)
         if (not robot_id.strip() or "<" in robot_id or ">" in robot_id
@@ -188,7 +174,6 @@ class SerialClient:
         self.retries = retries
         self.transport = transport if transport is not None else HTTPTransport(self.base_url)
         self.clock = clock
-        self.log_path = Path(log_path) if log_path is not None else None
         self._lock = threading.Lock()
         self._prefix = uuid.uuid4().hex
         self._counter = 0
@@ -205,21 +190,6 @@ class SerialClient:
         return (not self.poisoned and not self.blocked and not self.exited
                 and self.clock() < self.real_deadline
                 and self.virtual_time_s < self.max_virtual_duration_s)
-
-    def _journal(self, kind, **fields):
-        if self.log_path is None:
-            return
-        entry = {"event": kind, "monotonic_s": self.clock(), **fields}
-        try:
-            self.log_path.parent.mkdir(parents=True, exist_ok=True)
-            with self.log_path.open("a", encoding="utf-8", newline="\n") as handle:
-                handle.write(json.dumps(_loggable(entry), ensure_ascii=False,
-                                        allow_nan=False, separators=(",", ":")) + "\n")
-                handle.flush()
-        except (OSError, ValueError) as error:
-            self.blocked = True
-            self.stop_reason = "日志写入失败，停止后续动作。"
-            raise SessionBlockedError(self.stop_reason) from error
 
     def _cannot_send(self, message, *, uncertain=False):
         self.stop_reason = message
@@ -270,16 +240,12 @@ class SerialClient:
             for attempt in range(1, self.retries + 2):
                 remaining = self.real_deadline - self.clock()
                 if remaining <= 0:
-                    self._journal("deadline", path=path, request_id=payload["request_id"],
-                                  pending_uncertain=pending_uncertain)
                     self._cannot_send("现实截止已到，停止请求。", uncertain=pending_uncertain)
                 timeout = min(self.request_timeout_s, remaining)
-                self._journal("request", path=path, payload=payload, attempt=attempt,
-                              timeout_s=timeout)
-                # 写日志也耗现实时间，因此写完后再次核对发送边界。
+                # 调用传输层前再次核对发送边界。
                 remaining = self.real_deadline - self.clock()
                 if remaining <= 0:
-                    self._cannot_send("写入日志后现实截止已到，本次请求未发送。",
+                    self._cannot_send("发送前现实截止已到，本次请求未发送。",
                                       uncertain=pending_uncertain)
                 timeout = min(timeout, remaining)
                 call_started = self.clock()
@@ -295,25 +261,16 @@ class SerialClient:
                 except (OSError, http.client.HTTPException, UncertainTransportError,
                         UnicodeError, json.JSONDecodeError) as error:
                     pending_uncertain = True
-                    self.poisoned = True  # 日志写入失败或用户中断时亦不会漏掉歧义状态。
-                    self._journal("transport_error", path=path, request_id=payload["request_id"],
-                                  attempt=attempt, error_type=type(error).__name__, error=str(error))
+                    self.poisoned = True  # 后续发生用户中断时亦不会漏掉歧义状态。
                     if attempt > self.retries:
                         self._cannot_send("网络/响应异常重试耗尽；原动作可能已执行，禁止后续请求。",
                                           uncertain=True)
                     continue
-                except BaseException as error:
+                except BaseException:
                     # Ctrl+C 等中断可能发生于服务已经执行但尚未读完响应之时。
                     self.poisoned = True
-                    try:
-                        self._journal("interrupted", path=path, request_id=payload["request_id"],
-                                      attempt=attempt, error_type=type(error).__name__, error=str(error))
-                    except Exception:
-                        pass  # 保留原中断；发送前的 request 日志已记下待确认请求。
                     raise
                 self.poisoned = True  # 在完整验证响应之前，绝不允许误发异常退出请求。
-                self._journal("response", path=path, request_id=payload["request_id"],
-                              attempt=attempt, http_status=status, response=response)
                 if isinstance(status, bool) or not isinstance(status, int):
                     self._cannot_send("响应缺少有效 HTTP 状态，执行状态不明。", uncertain=True)
                 if 500 <= status <= 599:
@@ -335,8 +292,6 @@ class SerialClient:
                     self._accept_response(path, response, position, channel, started)
                 except (ValueError, TypeError, OverflowError) as error:
                     self.stop_reason = "模拟器已接受动作，但返回字段不符合附件 2；停止后续请求。"
-                    self._journal("protocol_error", path=path, request_id=payload["request_id"],
-                                  attempt=attempt, error=str(error))
                     raise ProtocolError(self.stop_reason) from error
                 self.history.append({"path": path, "payload": copy.deepcopy(payload),
                                      "response": copy.deepcopy(response), "attempts": attempt,

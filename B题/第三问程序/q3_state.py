@@ -11,7 +11,7 @@ import math
 import sys
 
 sys.dont_write_bytecode = True
-from q3_geometry import clip_polygon, convex_hull, wedge_constraints
+from q3_geometry import clip_polygon, clip_convex_hull, convex_hull, wedge_constraints
 
 TARGET_RADIUS = 1800.0
 ANGLE_ERROR = 1.005
@@ -50,8 +50,10 @@ def polygon_halfplanes(poly):
 
 
 def intersect_polygon(poly, constraints):
-    for plane in constraints:
-        poly = clip_polygon(poly, plane)
+    for index, plane in enumerate(constraints):
+        if index == 0 and poly:
+            poly = convex_hull(poly)
+        poly = clip_convex_hull(poly, plane)
         if not poly:
             break
     return poly
@@ -76,12 +78,12 @@ def subtract_inner_disk(poly, center, radius):
     if max(math.dist(p, center) for p in poly) < radius - EPS:
         return []
     obstacle = circle_polygon(center, radius, outer=False)
-    inside, result = poly, []
+    inside, result = convex_hull(poly), []
     for a, b, c in polygon_halfplanes(obstacle):
-        outside = clip_polygon(inside, (-a, -b, -c))
+        outside = clip_convex_hull(inside, (-a, -b, -c))
         if outside and max(math.dist(p, center) for p in outside) >= radius - EPS:
             result.append(outside)
-        inside = clip_polygon(inside, (a, b, c))
+        inside = clip_convex_hull(inside, (a, b, c))
         if not inside:
             break
     return result

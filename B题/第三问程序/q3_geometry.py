@@ -52,14 +52,30 @@ def clip_polygon(poly, halfplane):
     """Clip a convex polygon/segment/point, keeping a 1e-8 m outer margin."""
     if not poly:
         return []
-    vertices = convex_hull(poly)
+    return clip_convex_hull(convex_hull(poly), halfplane)
+
+
+def clip_convex_hull(vertices, halfplane):
+    """Clip a canonical, finite hull already returned by ``convex_hull``.
+
+    Internal geometry chains may reuse the validated input hull. Mixed clips
+    still rebuild the output hull, preserving its exact canonical ordering,
+    degenerate-cell handling, and finite-coordinate validation.
+    """
+    if not vertices:
+        return []
     a, b, c = normalized_halfplane(halfplane)
     if a == b == 0:
         return vertices if c <= TOL else []
     c -= TOL
+    offsets = [a*p[0]+b*p[1]-c for p in vertices]
+    if all(value >= 0 for value in offsets):
+        return vertices
+    if all(value < 0 for value in offsets):
+        return []
     result = []
-    for p, q in zip(vertices, vertices[1:] + vertices[:1]):
-        fp, fq = a*p[0]+b*p[1]-c, a*q[0]+b*q[1]-c
+    for p, q, fp, fq in zip(vertices, vertices[1:] + vertices[:1],
+                            offsets, offsets[1:] + offsets[:1]):
         if fp >= 0:
             result.append(p)
         if (fp >= 0) != (fq >= 0):

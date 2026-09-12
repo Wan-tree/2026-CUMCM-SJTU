@@ -1,5 +1,5 @@
 {
-  "robot_id": "202609002315",
+  "robot_id": "<参赛队号>",
   "base_url": "http://127.0.0.1:2026",
   "request_timeout_s": 5.0,
   "retries": 2,
