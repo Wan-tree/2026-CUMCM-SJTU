@@ -1,0 +1,13 @@
+{
+  "language": "zh-CN",
+  "change": "中文图注，并叠加三次测向充分保证区域线框；原热力图数值、计算配置及其源码哈希保持不变。",
+  "overlay": {
+    "criterion": "M<=1000, gamma>0, 3*r_bar<=1000, U3<=20",
+    "boundary_grid_m": 1,
+    "sufficient_not_maximal": true,
+    "third_point": "c ± 2r*n2",
+    "count_includes_first_measurement": true
+  },
+  "plot_source_sha256": "bf19073f3fd2726db84b688cead84776e8288639f0892f0be07511e74bc2c836",
+  "original_calculation_code_sha256": "525200e432e68eb71d3ae051c4f211be9909e71026e25d6337287a65a85dad61"
+}

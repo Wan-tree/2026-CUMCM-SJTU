@@ -1,0 +1,21 @@
+{
+  "geometry": {
+    "grid_step": 5.0,
+    "bearing": 90,
+    "error_deg": 1.005,
+    "observation_step": 0.5,
+    "arc_step": 0.1,
+    "circle_directions": 32,
+    "radius_tolerance": 0.005,
+    "mode": "bound",
+    "source_max_range_m": 1500,
+    "guaranteed_reception_range_m": 1000,
+    "code_sha256": "525200e432e68eb71d3ae051c4f211be9909e71026e25d6337287a65a85dad61"
+  },
+  "center": [
+    860.0,
+    510.0
+  ],
+  "window": 20.0,
+  "step": 1.0
+}

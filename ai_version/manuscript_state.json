@@ -1,0 +1,309 @@
+{
+  "schema_version": "1.1",
+  "project": {
+    "id": "cumcm2026-b-ai",
+    "title": "B题 AI 稿问题一至三",
+    "archetype": "methods",
+    "study_designs": [
+      "theoretical",
+      "computational"
+    ],
+    "lifecycle_stage": "complete_internal_sections",
+    "review_maturity": "substantive",
+    "target_venue": "CUMCM 2026",
+    "active_release": "q12-conditional-reception-working"
+  },
+  "artifacts": [
+    {
+      "id": "main",
+      "path": "../main_ai.tex",
+      "role": "main_manuscript",
+      "status": "ACTIVE",
+      "required_for_release": true
+    },
+    {
+      "id": "q2",
+      "path": "sections/question2.tex",
+      "role": "section",
+      "status": "ACTIVE",
+      "required_for_release": true
+    },
+    {
+      "id": "q3",
+      "path": "sections/question3.tex",
+      "role": "section",
+      "status": "ACTIVE",
+      "required_for_release": true
+    },
+    {
+      "id": "validation",
+      "path": "sections/q23_validation.tex",
+      "role": "section",
+      "status": "ACTIVE",
+      "required_for_release": true
+    },
+    {
+      "id": "pdf",
+      "path": "../main_ai.pdf",
+      "role": "rendered_manuscript",
+      "status": "ACTIVE",
+      "required_for_release": true
+    }
+  ],
+  "authority_sources": [
+    {
+      "id": "problem",
+      "kind": "primary",
+      "path_or_reference": "../B题/B题.pdf",
+      "scope": [
+        "parameters",
+        "requirements"
+      ],
+      "status": "VERIFIED"
+    },
+    {
+      "id": "v6",
+      "kind": "user_supplied_strategy",
+      "path_or_reference": "用户附件 Q3_文献依据与详细策略(3).md",
+      "scope": [
+        "Q3 algorithm"
+      ],
+      "status": "VERIFIED"
+    },
+    {
+      "id": "code",
+      "kind": "implementation",
+      "path_or_reference": "../第三问程序/run_q3.py",
+      "scope": [
+        "production policy"
+      ],
+      "status": "VERIFIED"
+    },
+    {
+      "id": "q2-computation",
+      "kind": "offline_geometry",
+      "path_or_reference": "question2_results.json",
+      "scope": [
+        "Q2 comparison",
+        "sensitivity",
+        "Q3 analytic radii"
+      ],
+      "status": "VERIFIED"
+    },
+    {
+      "id": "tokekar",
+      "kind": "primary_paper",
+      "path_or_reference": "https://doi.org/10.1109/ICRA.2013.6630920",
+      "scope": [
+        "bounded wedge intersection and worst diameter rationale"
+      ],
+      "status": "VERIFIED"
+    },
+    {
+      "id": "welzl",
+      "kind": "primary_paper",
+      "path_or_reference": "https://doi.org/10.1007/BFb0038202",
+      "scope": [
+        "minimum enclosing circle algorithm"
+      ],
+      "status": "VERIFIED"
+    }
+  ],
+  "contract": {
+    "gap": "有界测向误差和未知接收半径下，兼顾观测定位质量与全频道清除完整性。",
+    "task": "根据用户提供的Q1_Q2科学论证修订问题一、二，利用首次接收约束扩大第二点候选域，重新计算并同步正文、图表和摘要；问题三v6保持不变。",
+    "outcomes": [
+      "安全选点策略",
+      "v6 模型与算法",
+      "可复核数值算例"
+    ],
+    "questions": [
+      {
+        "id": "Q2",
+        "text": "如何选择保证接收且最坏定位直径较小的第二点？",
+        "lock": "SEMANTIC"
+      },
+      {
+        "id": "Q3",
+        "text": "如何按给定 v6 完整搜索并清除所有全向源？",
+        "lock": "SEMANTIC"
+      }
+    ],
+    "contribution": "解析安全区域、最坏直径选点和带有限完成后备的在线清除算法。",
+    "nonclaims": [
+      "不宣称连续全局最优",
+      "不将历史离线结果视为当前官方成绩",
+      "不将辅助权重视为题设概率"
+    ]
+  },
+  "semantic_locks": [
+    {
+      "id": "q2_objective",
+      "kind": "SEMANTIC",
+      "canonical": "问题二以最坏直径为主模型，二圆覆盖仅作拓展。"
+    },
+    {
+      "id": "q3_version",
+      "kind": "SEMANTIC",
+      "canonical": "问题三使用附件 v6，连续服务当前源，先比较光学覆盖再搜索主动测点。"
+    }
+  ],
+  "terminology": [
+    {
+      "id": "feasible",
+      "preferred": "可行域"
+    },
+    {
+      "id": "certificate",
+      "preferred": "覆盖证书"
+    },
+    {
+      "id": "fallback",
+      "preferred": "圆心收缩后备"
+    },
+    {
+      "id": "guaranteed_domain",
+      "preferred": "保证接收域"
+    },
+    {
+      "id": "nosignal_branch",
+      "preferred": "无信号分支"
+    }
+  ],
+  "style_profile": {
+    "language_variant": "简体中文学术写作",
+    "protected_terms": [
+      "鲁棒",
+      "最坏情形",
+      "凸包",
+      "覆盖证书"
+    ],
+    "discouraged_phrases": [
+      "显著提升",
+      "全局最优解已求得",
+      "实验证明算法普遍优于"
+    ],
+    "allowed_repetitions": [
+      "可行域",
+      "覆盖证书",
+      "圆心收缩",
+      "equation",
+      "circ",
+      "begin",
+      "label",
+      "mathcal",
+      "item",
+      "varphi",
+      "delta",
+      "eqref",
+      "rho"
+    ],
+    "preferred_open_compounds": [],
+    "sentence_opening_words": 4,
+    "phrase_words": 5,
+    "phrase_min_occurrences": 5
+  },
+  "facts": [],
+  "alignment": [
+    {
+      "question_id": "Q2",
+      "method": "条件半径区间、四圆精确稳健域、无信号分支解析界、连续观测角外包与网格加密",
+      "evidence": "题设及新增离线几何计算",
+      "result": "保证接收域251个粗网格与237个局部点，两圆域291个粗网格与277个局部点；(840,±550)上界110.9958米，(930,±560)目标值98.7432米，降幅11.04%。",
+      "interpretation": "接收保证与最坏后验直径之间的可量化取舍",
+      "limitation": "空间网格非连续全局最优；无信号反馈的后续检测费用未建模",
+      "contribution": "可执行选点模型",
+      "status": "CURRENT"
+    },
+    {
+      "question_id": "Q3",
+      "method": "责任区搜索、联合路线、主动观测、完整光学覆盖、圆心后备",
+      "evidence": "附件和当前实现",
+      "result": "七站最远996.9497米；六次后备半径11.7314米；动作界428。",
+      "interpretation": "完成保障与费用启发式分层",
+      "limitation": "缺少当前正式成绩",
+      "contribution": "在线定位清除方案",
+      "status": "CURRENT"
+    }
+  ],
+  "dimensions": [],
+  "decisions": [
+    {
+      "text": "2026-09-12用户明确授权Class B科学修订：Q1区分角域多边形与物理相容集并完善覆盖命题；Q2用条件半径max(1000,首次源距)推导稳健域，以三圆交集作可计算子域，移除移动时间次级目标。旧Q2网格结果不再作为当前选点结论。"
+    },
+    {
+      "text": "人工稿 main.tex 和第三问控制器不修改；AI 披露另存 AI 稿材料，避免影响人工稿。"
+    },
+    {
+      "text": "本轮图表按scientific-visualization规范保留尺度、原始数值和线型冗余，来源文献记录在AI使用补充说明的软件方法部分。"
+    },
+    {
+      "text": "词频审计检出的equation、circ、begin、label、mathcal为LaTeX命令，属必要语法，登记为允许重复；中文正文另作人工式逐段审阅。"
+    },
+    {
+      "text": "2026-09-12用户授权继续利用首次接收信息扩大问题二候选域：问题一补充接收半径的条件相容区间与物理相容集；问题二证明精确保证接收域为四圆交集，指出三圆域多出的圆盘来自ρ=0这一不可能位置，并以无信号分支的解析界把搜索域扩展到两圆域。保证接收域内较优点(840,±550)上界110.9958米；扩展域较优点(930,±560)目标值98.7432米。原(835,±550)结果降为三圆域内的对照。"
+    },
+    {
+      "text": "候选文本审计中的varphi、delta、eqref与式标签连字符均为LaTeX语法，登记为允许重复；中文破折号按功能保留。"
+    }
+  ],
+  "issues": [
+    {
+      "id": "official_results",
+      "scope": "submission",
+      "severity": "S3",
+      "evidence_status": "CONFIRMED",
+      "status": "OPEN",
+      "description": "未提供官方三次测试成绩和加密日志，论文表格如实标注待取得。"
+    },
+    {
+      "id": "q4",
+      "scope": "manuscript",
+      "severity": "S3",
+      "evidence_status": "CONFIRMED",
+      "status": "OPEN",
+      "description": "本轮只完成问题二三，整篇尚缺问题四。"
+    },
+    {
+      "id": "production_appendix",
+      "scope": "submission",
+      "severity": "S3",
+      "evidence_status": "CONFIRMED",
+      "status": "OPEN",
+      "description": "正文已对应全部主要模块；正式提交仍需完整收录生产代码及实际依赖，并合并AI使用记录。"
+    },
+    {
+      "id": "nosignal_followup",
+      "scope": "manuscript",
+      "severity": "S2",
+      "evidence_status": "CONFIRMED",
+      "status": "OPEN",
+      "description": "扩展候选域以最坏后验直径统一比较三类反馈，未对无信号反馈所需的后续检测费用建模；若目标计入任务时间须重新推导。"
+    }
+  ],
+  "release": {
+    "status": "WORKING",
+    "candidate_artifact_ids": [
+      "main",
+      "q2",
+      "q3"
+    ],
+    "required_checks": [
+      "argument_structure",
+      "evidence_scope",
+      "scholarly_writing",
+      "delivery_integrity",
+      "functional_completeness"
+    ],
+    "completed_checks": [],
+    "checked_hashes": {
+      "main_ai.tex": "c2e3b582e916410a75a8438c697639d36002c0a176c2eb0214d0ab3460e5d95b",
+      "main_ai.pdf": "aaf8d30d7b57538d5f763e18305a4de3177836db85f376e8db6c6ceac090041d",
+      "sections/question2.tex": "848b925e0a6c543d14c097612de2c006ecd465b81aaaf37f5c8ed44b90ae9324",
+      "sections/question3.tex": "d931b03bc2f683fdc211f6a8c9a9c23a6d3062febc77d024000f6d08dbfe8c3e",
+      "sections/q23_validation.tex": "d31101869622495c9ceac1e95c32e715f934a73477b75704986756757e72d3bf",
+      "figures/q2_design.pdf": "2b9df516ded893dba63256c6e226c53c4bbd676a0d3b4d5f4719f120915a06d3"
+    },
+    "visual_check": "已检查摘要、问题一至三正文、图2与图3、检验节及附录页。正文含参考文献与AI声明共26页，附录自第27页起，全篇37页；编译无错误、无未定义引用、无溢出行。图2四条域边界以线型区分，三圆域与精确域相差不足5米故未单独绘出并在图注说明。"
+  }
+}

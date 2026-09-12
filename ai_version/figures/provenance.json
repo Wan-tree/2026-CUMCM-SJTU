@@ -1,0 +1,18 @@
+{
+  "source": "ai_version/question2_results.json and analytic station coordinates",
+  "output_width_mm": 165,
+  "formats": [
+    "vector PDF",
+    "300 dpi PNG"
+  ],
+  "matplotlib": "3.10.0",
+  "transformations": [
+    "analytic contours of the four domain definitions",
+    "analytic no_signal reach contours inside the two-disk domain",
+    "saved candidate values without smoothing",
+    "base-10 logarithmic diameter axis",
+    "base-2 logarithmic radius axis"
+  ],
+  "interpretation": "Offline geometry and proof illustrations; no official simulator outcomes",
+  "style": "scientific-visualization skill; blue/orange plus markers and dash styles"
+}

@@ -1,0 +1,5 @@
+#define main oldmain
+#include "opt.cpp"
+#undef main
+#include <queue>
+int main(int argc,char**argv){P q={atof(argv[1]),atof(argv[2])};double arc=argc>3?atof(argv[3]):.05;int nang=argc>4?atoi(argv[4]):24;Poly p=initial(arc);auto nominal=objective(q,p,1,.25,nang);double lo=1e99,hi=-1e99;for(P z:p){double t=atan2(z.y-q.y,z.x-q.x);if(t>0)t-=2*PI;lo=min(lo,t-d);hi=max(hi,t+d);}struct Bin{double u,l,h;bool operator<(const Bin&b)const{return u<b.u;}};priority_queue<Bin> bins;auto add=[&](double l,double h){Poly pp=wedge(p,q,(l+h)/2,d+(h-l)/2);double u=pp.empty()?0:twocenter(pp,nang);bins.push({u,l,h});};int n=ceil((hi-lo)/(PI/180));for(int i=0;i<n;i++)add(lo+(hi-lo)*i/n,lo+(hi-lo)*(i+1)/n);int its=0;while(its++<10000){auto b=bins.top();if(b.u<=nominal.val+.002||b.h-b.l<1e-10)break;bins.pop();double m=(b.l+b.h)/2;add(b.l,m);add(m,b.h);}auto b=bins.top();auto c=cert(q);printf("CONTINUOUS_CERT a=%.9f b=%.9f upper=%.9f sample=%.9f iterations=%d theta_interval=[%.9f,%.9f] nP=%zu U3=%.9f\n",q.x,q.y,b.u,nominal.val,its,b.l*180/PI,b.h*180/PI,p.size(),c.U);}

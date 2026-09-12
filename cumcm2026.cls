@@ -81,8 +81,8 @@
 % Chinese academic convention: clearly weighted headings over a Song-style body.
 % Size and spacing stay restrained so the hierarchy is visible but not blocky.
 \titleformat{\section}{\centering\rmfamily\fontsize{17pt}{20.4pt}\selectfont\bfseries}{\thesection}{0.65em}{}
-\titleformat{\subsection}{\rmfamily\fontsize{13.5pt}{16.2pt}\selectfont\bfseries}{\thesubsection}{0.65em}{}
-\titleformat{\subsubsection}{\rmfamily\fontsize{12pt}{14.4pt}\selectfont\bfseries}{\thesubsubsection}{0.65em}{}
+\titleformat{\subsection}{\rmfamily\fontsize{14pt}{16.2pt}\selectfont\bfseries}{\thesubsection}{0.65em}{}
+\titleformat{\subsubsection}{\rmfamily\fontsize{13pt}{15.6pt}\selectfont\bfseries}{\thesubsubsection}{0.65em}{}
 \titlespacing{\section}{0pt}{1.48em}{0.86em}
 \titlespacing{\subsection}{0pt}{0.90em}{0.40em}
 \titlespacing{\subsubsection}{0pt}{0.68em}{0.32em}

@@ -1,0 +1,203 @@
+{
+  "scope": "Offline geometric arithmetic and finite-sample regression checks only; no simulator calls or empirical policy-performance claims.",
+  "seed": 20260911,
+  "angle_bound_degrees_used": 1.005,
+  "q2": {
+    "safe_lens_radius_m": 973.6894988202006,
+    "safe_lens_max_abs_transverse_m": 620.943830078642,
+    "example_second_point_local_m": [
+      750,
+      250
+    ],
+    "analytic_reception_distance_upper_bound_m": 816.8799162218943,
+    "sample_max_reception_distance_m": 799.0624918570675,
+    "sample_count": 60701
+  },
+  "q3": {
+    "discovery_points": [
+      [
+        0.0,
+        0.0
+      ],
+      [
+        1500.0,
+        0.0
+      ],
+      [
+        750.0000000000001,
+        1299.038105676658
+      ],
+      [
+        -749.9999999999998,
+        1299.038105676658
+      ],
+      [
+        -1500.0,
+        1.8369701987210297e-13
+      ],
+      [
+        -750.0000000000007,
+        -1299.0381056766576
+      ],
+      [
+        750.0000000000001,
+        -1299.038105676658
+      ]
+    ],
+    "outer_annulus_analytic_distance_bound_m": 901.921736939537,
+    "whole_disk_sample_max_nearest_distance_m": 901.9217369395373,
+    "source_sample_count": 22160,
+    "max_discovery_measurements": 140
+  },
+  "q4": {
+    "triangular_lattice_spacing_m": 950.0,
+    "discovery_point_count": 31,
+    "discovery_points": [
+      [
+        -2375.0,
+        822.7241335952167
+      ],
+      [
+        -1900.0,
+        1645.4482671904334
+      ],
+      [
+        -2375.0,
+        -822.7241335952167
+      ],
+      [
+        -1900.0,
+        0.0
+      ],
+      [
+        -1425.0,
+        822.7241335952167
+      ],
+      [
+        -950.0,
+        1645.4482671904334
+      ],
+      [
+        -475.0,
+        2468.17240078565
+      ],
+      [
+        -1900.0,
+        -1645.4482671904334
+      ],
+      [
+        -1425.0,
+        -822.7241335952167
+      ],
+      [
+        -950.0,
+        0.0
+      ],
+      [
+        -475.0,
+        822.7241335952167
+      ],
+      [
+        0.0,
+        1645.4482671904334
+      ],
+      [
+        475.0,
+        2468.17240078565
+      ],
+      [
+        -950.0,
+        -1645.4482671904334
+      ],
+      [
+        -475.0,
+        -822.7241335952167
+      ],
+      [
+        0.0,
+        0.0
+      ],
+      [
+        475.0,
+        822.7241335952167
+      ],
+      [
+        950.0,
+        1645.4482671904334
+      ],
+      [
+        -475.0,
+        -2468.17240078565
+      ],
+      [
+        0.0,
+        -1645.4482671904334
+      ],
+      [
+        475.0,
+        -822.7241335952167
+      ],
+      [
+        950.0,
+        0.0
+      ],
+      [
+        1425.0,
+        822.7241335952167
+      ],
+      [
+        1900.0,
+        1645.4482671904334
+      ],
+      [
+        475.0,
+        -2468.17240078565
+      ],
+      [
+        950.0,
+        -1645.4482671904334
+      ],
+      [
+        1425.0,
+        -822.7241335952167
+      ],
+      [
+        1900.0,
+        0.0
+      ],
+      [
+        2375.0,
+        822.7241335952167
+      ],
+      [
+        1900.0,
+        -1645.4482671904334
+      ],
+      [
+        2375.0,
+        -822.7241335952167
+      ]
+    ],
+    "triangle_check_source_count": 22173,
+    "triangle_sample_max_vertex_distance_m": 950.0,
+    "orientation_samples_per_selected_source": 72,
+    "visibility_source_sample_count": 4435,
+    "max_discovery_measurements": 620
+  },
+  "optical_fallback": {
+    "local_rectangle_m": [
+      0,
+      1500,
+      -26.30948931332056,
+      26.30948931332056
+    ],
+    "clear_point_count": 110,
+    "analytic_cover_distance_bound_m": 19.241621553289107,
+    "sample_max_nearest_clear_distance_m": 19.241621553289107,
+    "sample_count": 101101,
+    "full_snake_route_length_m": 3063.6000000000004,
+    "worst_virtual_seconds_from_first_detection_position": 944.72,
+    "exclusions": "Does not include the initial measurement, travel back from a later position, discovery travel, or HTTP/computation wall time."
+  },
+  "all_assertions_passed": true
+}

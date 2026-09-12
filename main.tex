@@ -11,7 +11,7 @@
 \documentclass{cumcm2026}
 \input{commons/preamble.tex}
 
-\title{【请填写论文题目】}
+\title{无线电干扰源的快速自动定位与清除策略研究}
 
 \begin{document}
 
@@ -20,9 +20,16 @@
 % ============================================================
 \maketitle
 \begin{abstract}
-【摘要示例】本文针对【题目核心对象】的【预测/评价/优化/决策】问题展开研究。首先对题目提供的数据进行缺失值处理、异常值识别与标准化，并结合题意提取【关键变量1】、【关键变量2】和【关键变量3】等主要影响因素。在此基础上，分别针对各子问题建立相应的数学模型。
 
-针对问题一，本文采用【模型/方法名称】刻画【变量之间的关系】，得到【最重要的数值结果或规律】；针对问题二，在问题一基础上进一步考虑【新增约束或影响因素】，建立【模型名称】，求得最优方案为【核心方案】，对应目标值为【核心数值】；针对问题三，引入【算法或情景分析方法】对【复杂情形】进行求解，并通过【敏感性分析/误差分析/蒙特卡洛模拟】检验模型的稳定性。结果表明，当【关键参数】在【范围】内变化时，主要结论保持稳定，说明模型具有较好的鲁棒性。
+无线电干扰源会降低无线电频谱资源的利用效率和承载业务的可靠性，研究干扰源自动定位清除系统对于无线点频谱管理具有重要意义。本文采用
+
+\textbf{针对问题一:} 将示向度的\([-1^\circ,1^\circ]\)有界误差转化为\textbf{半平面约束}，通过交会定位法构造\textbf{凸多边形}可行域；证明区域直径可由\textbf{顶点对距离的最大值}求得，并通过顶点枚举法计算；给出\textbf{直径圆域覆盖定位区域}的\textbf{充要条件}，以\textbf{可由测向约束实现的等边三角形反例}说明，以定位区域直径为直径的圆\textbf{不一定}能覆盖此定位区域。
+
+\textbf{针对问题二:}
+
+\textbf{针对问题三:}
+
+\textbf{针对问题四:}
 
 综合来看，本文模型能够较好地描述【实际机制】，具有【结构清晰、可解释性强、求解效率高等】优点，可为【实际应用场景】提供定量决策依据。
 
@@ -40,18 +47,25 @@
 \section{问题重述}
 
 \subsection{问题背景}
-【示例】题目围绕【研究对象】展开，要求依据给定的数据、现实背景与约束条件，对【核心现象】进行定量分析，并给出具有实际意义的预测、评价或优化方案。本节只提炼建模所需信息，不建议大段照抄题面。
+无线电干扰源的定位通常包括初步监测、区域排查和精准定位三个阶段。固定监测站、移动监测车或无人机可以完成大范围信号采集并确定干扰源的大致分布区域，但受环境遮挡、发射功率和设备灵敏度等因素影响，干扰源的最终确认与清除仍需在目标区域内进行近距离排查。传统人工排查方式耗时较长，且在危险环境中存在人员安全风险，因此有必要研究能够自主完成搜索、定位和清除任务的机器狗系统。
 
 \subsection{问题提出}
-根据题目要求，将任务归纳为以下几个子问题：
+基于上述背景，建立数学模型解决以下问题：
 \begin{enumerate}[
-  label=\textbf{问题\arabic*：},
-  leftmargin=*,
-  labelsep=0.8em
+  label=\textbf{问题\chinese{enumi}：},
+  leftmargin=5.2em,
+  labelsep=0.8em,
+  itemsep=0.85em,
+  parsep=0pt,
+  topsep=0.4em
 ]
-  \item 根据已知数据，分析【对象A】与【指标B】之间的关系，并建立模型得到【目标结果】；
-  \item 在问题一的基础上考虑【新增因素/约束】，求得【预测结果、评价结果或最优方案】；
-  \item 针对【更复杂情形】，建立综合模型，并对结果的稳定性和实际意义进行分析。
+  \item 已知多个检测点的坐标及同一干扰源在各点的示向度，在考虑示向度有界误差的条件下，利用交会定位法构造干扰源的多边形定位区域，设计计算该区域直径的算法，并判断以该区域直径为直径的圆域能否完全覆盖定位区域。
+
+  \item 已知某全向干扰源在一个检测点处的示向度，根据第一次观测形成的位置不确定区域，确定第二个检测点应满足的几何与信号接收条件，给出第二个检测点的候选区域，并制定能够改善交会定位效果的选点策略。
+
+  \item 假设目标区域内仅存在全向干扰源，干扰源总数为10至16个，但具体数量及所占频道未知。机器狗从原点出发，测向机初始处于频道1。需要建立机器狗自主搜索、频道检测、位置更新、路径移动及光学清除的一体化策略，在保证全部干扰源均被清除的前提下尽可能缩短任务总时间；同时通过模拟器开展演练和三次正式测试，统计干扰源清除比例、平均定位清除时间及程序运行时间，并保存相应测试日志。
+
+  \item 在目标区域内同时存在全向和定向干扰源的条件下，干扰源总数仍为10至16个，但各源的类型、定向源数量及定向方向均未知。需要处理定向辐射造成的无信号歧义，在问题三模型的基础上重新设计搜索、辨识、定位和清除策略，并利用模拟器演练及正式测试评价策略的完整性与时效性。
 \end{enumerate}
 
 % ============================================================
@@ -59,15 +73,18 @@
 % ============================================================
 \section{问题分析}
 
-问题分析的重点不是重复题意，而是解释“为什么采用后面的模型”。建议从数据特征、变量关系、约束条件和求解目标四个方面展开。
+（问题分析的重点不是重复题意，而是解释“为什么采用后面的模型”。建议从数据特征、变量关系、约束条件和求解目标四个方面展开。）
 
 \subsection{问题一分析}
-【示例】问题一的核心是刻画【自变量】对【因变量】的影响。由于数据具有【连续性/离散性/时间性/非线性】等特征，因此首先进行【相关性分析、特征工程或数据变换】，随后采用【模型名称】完成【预测/评价/拟合】。该模型的输出与题目要求的【指标】直接对应。
+问题一的核心是将测向误差引起的位置不确定性转化为可计算的几何区域。单次有效示向度对应一个张角为$2^\circ$的闭角域，多次观测的角域交集由有限个半平面共同确定。交集非空、有界且具有内部时为凸多边形，其直径可归结为有限顶点之间的最远距离。圆域覆盖则需要额外判定：直径控制的是区域内点对的距离，而清除能力取决于所有可能位置到同一选定中心的距离，两者不能直接等同。（还需修改）
 
 \subsection{问题二分析}
 【示例】问题二在问题一基础上新增【成本、容量、时间、风险等】约束，因此不能只追求单一指标最优。可将其转化为带约束的【单目标/多目标】优化问题，以【目标函数】为优化目标，同时满足【主要约束】。
 
 \subsection{问题三分析}
+【示例】问题三需要进一步考察模型在不同情景下的适用性。为此，在前述模型基础上改变【关键参数】，利用【灵敏度分析/情景模拟/蒙特卡洛方法】比较输出变化，并据此评价模型稳定性与推广能力。
+
+\subsection{问题四分析}
 【示例】问题三需要进一步考察模型在不同情景下的适用性。为此，在前述模型基础上改变【关键参数】，利用【灵敏度分析/情景模拟/蒙特卡洛方法】比较输出变化，并据此评价模型稳定性与推广能力。
 
 % ============================================================
@@ -90,25 +107,63 @@
 % 四、符号说明
 % ============================================================
 \section{符号说明}
-为便于后文表述，定义主要符号如\cref{tab:symbols}所示。只建议列高频核心符号，临时变量可在首次出现时说明。
+为便于后文表述，定义主要符号如\cref{tab:symbols}所示，临时变量可在首次出现时说明。
 
-\begin{table}[htbp]
-  \centering
+\begin{longtable}{>{\centering\arraybackslash}p{0.18\textwidth}
+                  >{\raggedright\arraybackslash}p{0.57\textwidth}
+                  >{\centering\arraybackslash}p{0.12\textwidth}}
   \caption{主要符号及含义}
-  \label{tab:symbols}
-  \begin{tabularx}{0.90\textwidth}{cXc}
-    \toprule
-    符号 & 含义 & 单位 \\
-    \midrule
-    $x_i$ & 第 $i$ 个样本的【特征/决策变量】 & 【单位】 \\
-    $y_i$ & 第 $i$ 个样本的【观测值/目标变量】 & 【单位】 \\
-    $w_j$ & 第 $j$ 个指标的权重 & -- \\
-    $n$ & 样本总数 & -- \\
-    $F(\bm{x})$ & 优化模型目标函数 & -- \\
-    \bottomrule
-  \end{tabularx}
-\end{table}
+  \label{tab:symbols} \\
 
+  \toprule
+  符号 & 含义 & 单位 \\
+  \midrule
+  \endfirsthead
+  \multicolumn{3}{c}{续表\ \thetable：主要符号及含义} \\
+  \toprule
+  符号 & 含义 & 单位 \\
+  \midrule
+  \endhead
+  \midrule
+  \multicolumn{3}{r}{续下页} \\
+  \endfoot
+  \bottomrule
+  \endlastfoot
+  $n,m$ 
+    & 有效测向观测数、定位区域极点数 
+    & -- \\
+  $\bm{s}_i,\theta_i$
+    & 第 $i$ 个检测点坐标及其示向度
+    & 米、度 \\
+  $\delta$
+    & 示向度误差的绝对值上界，取 $1^\circ$
+    & 度 \\
+  $P,\bm{v}_j$
+    & 交会定位可行域及其第 $j$ 个顶点
+    & --、米 \\
+
+  $D,\bm{c},R_c$
+    & 区域直径、直径端点中点及该中心的覆盖半径
+    & 米 \\
+  $q$
+    & 第二次检测点的坐标
+    & 米 \\
+  $P_2$
+    & 第二次测量后的干扰源可行域
+    & -- \\
+  $r_*(P)$
+    & 区域 $P$ 的最小包围圆半径
+    & 米 \\
+  $r_2(P)$
+    & 区域 $P$ 的最小二圆覆盖半径
+    & 米 \\
+  $R$
+    & 干扰源的有效接收半径
+    & 米 \\
+  $T$
+    & 机器狗完成任务的总时间
+    & 秒 \\
+\end{longtable}
 % ============================================================
 % 五、数据与预处理
 % ============================================================
@@ -133,41 +188,245 @@
 % ============================================================
 \section{模型建立与求解}
 
-\subsection{问题一模型的建立}
-【示例】设目标变量为 $y$，影响因素为 $x_1,x_2,\ldots,x_p$。若采用多元线性回归，可建立
-\begin{equation}
-  y=\beta_0+\sum_{j=1}^{p}\beta_j x_j+\varepsilon,
-  \label{eq:q1-model}
-\end{equation}
-其中 $\beta_j$ 为待估参数，$\varepsilon$ 为随机误差项。若实际数据呈明显非线性，则应将本示例替换为更合适的模型。
+\subsection{问题一：交会定位区域的直径与圆域覆盖}
+\label{sec:question1}
 
-\subsection{问题一模型的求解与结果}
-利用【Python/MATLAB/R】对模型进行求解，得到关键指标如\cref{tab:q1-result}所示。
+\subsubsection{交会定位区域的半平面表示}
+设$n\geq1$个检测点坐标$\bm{s}_i=(x_i,y_i)^{\mathsf T}$，关于同一固定干扰源的有效示向度为$\theta_i$，示位角误差上界绝对值为$\delta=1^\circ$。记$\alpha_i=\theta_i-\delta$、$\beta_i=\theta_i+\delta$。干扰源真实位置必落在以$\bm{s}_i$为顶点、张角$2\delta$的闭角域$W_i$内，$W_i$可视为由两个半平面确定，故交会定位区域为
+\begin{equation}
+\begin{split}
+ P&=\bigcap_{i=1}^{n}W_i=\{\bm{p}\in\R^2:A\bm{p}\leq\bm{b}\},
+\end{split}
+\label{eq:q1-halfplanes}
+\end{equation}
+其中$A$为$2n\times2$矩阵，$A_{j,:}$表示第$j$行向量，另有
+\begin{equation}
+\begin{split}
+ A_{2i-1,:}&=(\sin\alpha_i,-\cos\alpha_i),\quad
+ b_{2i-1}=A_{2i-1,:}\bm{s}_i,\\
+ A_{2i,:}&=(-\sin\beta_i,\cos\beta_i),\quad
+ b_{2i}=A_{2i,:}\bm{s}_i,
+\end{split}
+\label{eq:q1-halfplanes2}
+\end{equation}
+
+
+由于$2\delta=2^\circ<180^\circ$，上述两个半平面的公共部分恰为测向方向前方的闭角域。当$P$非空且有界时，其顶点必由两条半平面边界直线相交产生。
+
+为求取这些顶点，记$A$的第$j$、$k$行分别为\(
+A_{j,:}=(a_{j1},a_{j2}),
+A_{k,:}=(a_{k1},a_{k2}),
+\)，
+对应的边界直线为
+\(A_{j,:}\bm{p}=b_j\)，\(A_{k,:}\bm{p}=b_k\)。
+将两式联立，可写为
+\begin{equation}
+\begin{pmatrix}
+a_{j1} & a_{j2}\\
+a_{k1} & a_{k2}
+\end{pmatrix}
+\bm{p}
+=
+\begin{pmatrix}
+b_j\\ b_k
+\end{pmatrix}.
+\label{eq:q1-line-system}
+\end{equation}
+若
+\(
+\Delta_{jk}
+=a_{j1}a_{k2}-a_{j2}a_{k1}\neq0,
+\label{eq:q1-line-det}
+\)
+则两条边界不平行，其交点为
+\begin{equation}
+\bm{p}_{jk}
+=
+\frac{1}{\Delta_{jk}}
+\begin{pmatrix}
+b_j a_{k2}-a_{j2}b_k\\
+a_{j1}b_k-b_j a_{k1}
+\end{pmatrix}.
+\label{eq:q1-line-intersection}
+\end{equation}
+另外还需将$\bm{p}_{jk}$代入所有半平面约束进行检验以使得两条边界得到的交点未必位于全部角域内，即须满足
+\begin{equation}
+A\bm{p}_{jk}\leq\bm{b}
+\label{eq:q1-intersection-check}
+\end{equation}
+于是，可行交点集合为
+\begin{equation}
+\mathcal V_0=
+\left\{
+\bm{p}_{jk}:
+1\leq j<k\leq2n,\ 
+\Delta_{jk}\neq0,\ 
+A\bm{p}_{jk}\leq\bm{b}
+\right\}.
+\label{eq:q1-feasible-points}
+\end{equation}
+再求其凸包并删除共线中间点，即可得到按边界顺序排列的定位多边形顶点集合
+\begin{equation}
+V=\{\bm{v}_1,\bm{v}_2,\ldots,\bm{v}_m\}
+=\operatorname{vertex}\!\left(
+\operatorname{conv}(\mathcal V_0)
+\right).
+\label{eq:q1-vertex-set}
+\end{equation}
+
+该方法枚举$2n$条边界直线中的任意两条，共需检查$O(n^2)$个直线对；每个交点还需代入$2n$个半平面约束，因此基础算法的时间复杂度为$O(n^3)$。
+
+\subsubsection{多边形定位区域直径}
+
+设交会定位得到的非空有界凸多边形为 \(P\)，其顶点集合为
+\(
+V=\{\boldsymbol v_1,\boldsymbol v_2,\ldots,\boldsymbol v_m\},
+P=\operatorname{conv}(V)
+\)。定义定位区域的直径为区域内任意两点之间距离的最大值，即
+\begin{equation}
+D(P)=\max_{\boldsymbol p,\boldsymbol q\in P}
+\|\boldsymbol p-\boldsymbol q\|_2
+\end{equation}
+由于 \(P\) 为非空有界闭集，\(P\times P\) 是紧集，而欧氏距离函数连续，因此上述最大值必然存在。进一步有
+\begin{equation}
+D(P)=\max_{1\le j,k\le m}
+\|\boldsymbol v_j-\boldsymbol v_k\|_2
+\end{equation}
+即凸多边形的直径必由某一对顶点取得，证明如下：
+
+任取 \(\boldsymbol p,\boldsymbol q\in P\)。由凸包的定义，存在非负系数 \(\lambda_j,\mu_k\)，满足
+
+\begin{equation}
+\boldsymbol p=\sum_{j=1}^{m}\lambda_j\boldsymbol v_j,
+\qquad
+\boldsymbol q=\sum_{k=1}^{m}\mu_k\boldsymbol v_k,
+\qquad
+\sum_{j=1}^{m}\lambda_j=
+\sum_{k=1}^{m}\mu_k=1.
+\end{equation}
+于是
+\begin{equation}
+\begin{aligned}
+\|\boldsymbol p-\boldsymbol q\|_2
+&=
+\left\|
+\sum_{j=1}^{m}\sum_{k=1}^{m}
+\lambda_j\mu_k
+(\boldsymbol v_j-\boldsymbol v_k)
+\right\|_2\\
+&\le
+\sum_{j=1}^{m}\sum_{k=1}^{m}
+\lambda_j\mu_k
+\|\boldsymbol v_j-\boldsymbol v_k\|_2\\
+&\le
+\max_{1\le j,k\le m}
+\|\boldsymbol v_j-\boldsymbol v_k\|_2.
+\end{aligned}
+\end{equation}
+又由于所有顶点均属于 \(P\)，因此顶点对的最大距离不可能超过 \(D(P)\)，两侧结合即得结论。
+
+由此，求解定位区域直径时无须对多边形内部进行离散采样，只需比较所有顶点对的欧氏距离。直接枚举的时间复杂度为 \(O(m^2)\)；若顶点已按边界顺序排列，则可采用旋转卡壳算法将复杂度降至 \(O(m)\)。
+
+先根据半平面约束条件求交点，令$k=2n$，以边界交点枚举。
+\begin{enumerate}[label=\arabic*)]
+ \item 构造约束并求交点。按\cref{eq:q1-halfplanes}生成$k$个半平面，枚举不平行的边界直线对，解对应的二元线性方程组，保留满足全部约束的交点。
+ \item 判定可行性。除上述交点外，还检查原点及其在各条边界直线上的正交投影：非空闭凸集到原点的最近点必为原点、某条边界上的垂足或边界交点，三类候选点均不可行时交集为空。仅凭“没有边界交点”不能判空，平行带状区域即为反例。
+ \item 判定有界性。检查衰退锥$C=\{\bm{d}:A\bm{d}\leq0\}$：存在非零$\bm{d}\in C$时，任一可行点沿$\bm{d}$均可无限延伸，区域无界。二维实现检查各边界的正、反切向并补充坐标轴方向，因为非全平面的二维多面锥必有边界射线。
+ \item 提取顶点并求直径。对保留的交点用单调链凸包算法去除重复点与共线中间点，得到逆时针排列的极点，再按\cref{eq:q1-diameter}枚举顶点对求$D$及一对端点$\bm{a},\bm{b}$。
+ \item 判定覆盖。取$\bm{c}=(\bm{a}+\bm{b})/2$，按\cref{eq:q1-coverage}比较$R_c$与$D/2$。
+\end{enumerate}
+
+边界交点至多$O(n^2)$个，每个交点检查$2n$条约束，故求交耗时$O(n^3)$，其后的凸包排序不改变该阶数；极点数$m\leq2n$，直径枚举耗时$O(m^2)$、覆盖检查$O(m)$，因此总时间复杂度为$O(n^3)$，保存候选交点的空间复杂度为$O(n^2)$。本文验证程序采用顶点对枚举。实现使用双精度浮点，约束距离容差取$10^{-7}$米、平行判定的行列式阈值取$10^{-12}$，覆盖判断用$R_c\leq D/2+10^{-7}$米；这些容差只吸收舍入误差，不改变物理误差界$\delta$。边界近乎平行、可行域极细或覆盖余量接近容差时应以更高精度复核，浮点实现不构成对病态输入的严格数值认证。
+
+\subsubsection{直径圆域覆盖的判据}
+半平面是闭凸集，凸集的交集仍为凸集\cite{boyd2004}，故$P$为闭凸多面集。
+题目中的“圆覆盖”理解为包含圆周及内部的闭圆域。设$\bm{a},\bm{b}$为任意一对直径端点，$\bm{c}=(\bm{a}+\bm{b})/2$。若半径为$D/2$、中心为$\bm{o}$的圆域覆盖$P$，由中线公式
+\begin{equation}
+ \|\bm{a}-\bm{o}\|_2^2+\|\bm{b}-\bm{o}\|_2^2
+ =\frac{D^2}{2}+2\|\bm{o}-\bm{c}\|_2^2
+ \leq\frac{D^2}{2}
+\end{equation}
+可得$\bm{o}=\bm{c}$：该半径下的圆心已由直径端点唯一确定，覆盖失败不能通过平移圆心补救。又闭圆域为凸集，覆盖全部顶点即覆盖其凸包，于是得到充要条件
+\begin{equation}
+ \boxed{\quad P\subseteq B(\bm{c},D/2)
+ \quad\Longleftrightarrow\quad
+ R_c:=\max_{1\leq j\leq m}\|\bm{v}_j-\bm{c}\|_2\leq D/2,\quad}
+ \label{eq:q1-coverage}
+\end{equation}
+等价于各顶点满足$(\bm{v}_j-\bm{a})^{\mathsf T}(\bm{v}_j-\bm{b})\leq0$。该判据回答的是“是否存在直径为$D$的覆盖圆域”，而不只是检验某个随意选定的圆心。
+
+覆盖条件并非总能成立。边长为$\ell$的等边三角形直径为$\ell$，以任一边为直径的圆域半径为$\ell/2$，而第三个顶点到该边中点的距离为$\sqrt{3}\ell/2>\ell/2$；其最小覆盖圆半径为$\ell/\sqrt{3}$，因为重心可达到该半径，而任意中心到三个顶点的平方距离的均值等于$\ell^2/3$加上该中心到重心的平方距离，最大距离不可能更小。
+
+\subsubsection{半平面求交与算法实现}
+令$k=2n$，以边界交点枚举作为可复现的基础算法。
+\begin{enumerate}[label=\arabic*)]
+ \item 构造约束并求交点。按\cref{eq:q1-halfplanes}生成$k$个半平面，枚举不平行的边界直线对，解对应的二元线性方程组，保留满足全部约束的交点。
+ \item 判定可行性。除上述交点外，还检查原点及其在各条边界直线上的正交投影：非空闭凸集到原点的最近点必为原点、某条边界上的垂足或边界交点，三类候选点均不可行时交集为空。仅凭“没有边界交点”不能判空，平行带状区域即为反例。
+ \item 判定有界性。检查衰退锥$C=\{\bm{d}:A\bm{d}\leq0\}$：存在非零$\bm{d}\in C$时，任一可行点沿$\bm{d}$均可无限延伸，区域无界。二维实现检查各边界的正、反切向并补充坐标轴方向，因为非全平面的二维多面锥必有边界射线。
+ \item 提取顶点并求直径。对保留的交点用单调链凸包算法去除重复点与共线中间点，得到逆时针排列的极点，再按\cref{eq:q1-diameter}枚举顶点对求$D$及一对端点$\bm{a},\bm{b}$。
+ \item 判定覆盖。取$\bm{c}=(\bm{a}+\bm{b})/2$，按\cref{eq:q1-coverage}比较$R_c$与$D/2$。
+\end{enumerate}
+
+边界交点至多$O(n^2)$个，每个交点检查$2n$条约束，故求交耗时$O(n^3)$，其后的凸包排序不改变该阶数；极点数$m\leq2n$，直径枚举耗时$O(m^2)$、覆盖检查$O(m)$，因此总时间复杂度为$O(n^3)$，保存候选交点的空间复杂度为$O(n^2)$。检测点较多时可将直径枚举替换为旋转卡壳，对有序凸多边形耗时$O(m)$\cite{toussaint1983}；本文验证程序采用顶点对枚举。实现使用双精度浮点，约束距离容差取$10^{-7}$米、平行判定的行列式阈值取$10^{-12}$，覆盖判断用$R_c\leq D/2+10^{-7}$米；这些容差只吸收舍入误差，不改变物理误差界$\delta$。边界近乎平行、可行域极细或覆盖余量接近容差时应以更高精度复核，浮点实现不构成对病态输入的严格数值认证。
+
+\subsubsection{可复现算例与对后续清除的启示}
+题目第一问未附检测点数据，故构造以下算例检验算法；所有数值均为自建几何算例结果，不是模拟器演练或正式测试结果。算例A取两次观测$(-500,0,0^\circ)$、$(0,-500,90^\circ)$，三元组依次为检测点横坐标、纵坐标与示向度。算例B用于确认上述三角形反例可以由本题的测向约束产生：
+\begin{equation}
+\begin{array}{ll}
+ \bm{s}_1=(-1018,0), &\theta_1=1^\circ,\\
+ \bm{s}_2=(518,-500\sqrt{3}), &\theta_2=121^\circ,\\
+ \bm{s}_3=(500,518\sqrt{3}), &\theta_3=241^\circ .
+\end{array}
+\label{eq:q1-example-input}
+\end{equation}
+三条下边界分别沿等边三角形的三条有向边并保留内侧，三条上边界均不切入三角形，故角域交集恰为$\operatorname{conv}\{(-18,0),(18,0),(0,18\sqrt{3})\}$。取真实源为重心$(0,6\sqrt{3})$，三次观测的角误差均约$0.4151^\circ$、检测距离均约1018.0530米，配以有效接收半径1500米的全向源即满足题设：源位于目标圆域内，且距各检测点均超过5米，能够返回有效示向度。算例C在B的基础上增加观测$(0,-500,90^\circ)$。
 
 \begin{table}[htbp]
-  \centering
-  \caption{问题一结果示例}
-  \label{tab:q1-result}
-  \begin{tabular}{cccc}
-    \toprule
-    指标 & 方案1 & 方案2 & 方案3 \\
-    \midrule
-    【指标A】 & 0.82 & 0.76 & 0.91 \\
-    【指标B】 & 12.4 & 10.8 & 13.1 \\
-    \bottomrule
-  \end{tabular}
+ \centering
+ \caption{自建算例的直径及直径圆域覆盖判定（长度单位：米）}
+ \label{tab:q1-result}
+ \begin{tabular}{ccccccc}
+  \toprule
+  算例 & 观测数 & 顶点数 & $D$ & $D/2$ & $R_c$ & 是否覆盖\\
+  \midrule
+  A & 2 & 4 & 24.6927 & 12.3464 & 12.3464 & 是\\
+  B & 3 & 3 & 36.0000 & 18.0000 & 31.1769 & 否\\
+  C & 4 & 5 & 32.3755 & 16.1877 & 20.3564 & 否\\
+  \bottomrule
+ \end{tabular}
 \end{table}
 
-所有论文图片统一放在 \texttt{figs/} 文件夹。插图示例如\cref{fig:example-result}。
 \begin{figure}[htbp]
-  \centering
-  \includegraphics[width=0.74\textwidth]{example_result.pdf}
-  \caption{模型结果示例图（正式提交时替换）}
-  \label{fig:example-result}
+ \centering
+ \begin{tikzpicture}[x=0.083cm,y=0.083cm,font=\small]
+  \fill[black!6] (-18,0)--(18,0)--(0,31.1769)--cycle;
+  \draw[dashed,thick] (0,0) circle[radius=18];
+  \draw[thick] (-18,0)--(18,0)--(0,31.1769)--cycle;
+  \draw[densely dotted] (0,0)--(0,31.1769);
+  \fill (-18,0) circle[radius=0.5] node[left] {$A$};
+  \fill (18,0) circle[radius=0.5] node[right] {$B$};
+  \fill (0,31.1769) circle[radius=0.5] node[above] {$C$};
+  \fill (0,0) circle[radius=0.5] node[below right] {$O$};
+  \node at (0,-23) {$AB=D=36$};
+  \node[anchor=west] at (24,23) {$OC=18\sqrt{3}>18$};
+  \node[anchor=west] at (24,12) {虚线：半径18的圆周};
+ \end{tikzpicture}
+ \caption{算例B：定位区域不能被其直径圆域覆盖}
+ \label{fig:q1-counterexample}
 \end{figure}
 
-【结果分析示例】可以看出，随着【变量】增加，【指标】总体呈【上升/下降】趋势，并在【区间】附近趋于稳定。该规律与【实际机制】一致，说明模型能够较好地描述变量之间的关系。
+\cref{tab:q1-result}由附录程序直接计算，算例B的覆盖关系见\cref{fig:q1-counterexample}。程序另外检查单点、线段、正方形、空交集、无界角域及无顶点的平行带状区域，并核对重复约束、示向度加$360^\circ$以及平移旋转变换下的结果一致性，上述解析与边界检查均通过；完整观测与未舍入的顶点坐标保存在支撑材料中。该验证只说明程序与本节理论在所测几何情形下一致，不涉及问题三、四的实际定位清除性能。
 
+增加一次相容观测有$P_{n+1}=P_n\cap W_{n+1}\subseteq P_n$，故非空有界区域的直径单调不增：算例C相对B由36米减至32.3755米，但直径圆域仍无法覆盖，可见信息增加与覆盖条件成立是两个不同的判断。若要在单个位置保证清除，真正应控制的是最小覆盖半径
+\begin{equation}
+ R_* =\min_{\bm{o}\in\R^2}\max_{1\leq j\leq m}
+           \|\bm{v}_j-\bm{o}\|_2 ,
+ \label{eq:q1-min-radius}
+\end{equation}
+只有$R_*\leq20$米，才存在一个位置使所有候选源位置都进入光学清除范围。条件$D\leq40$米必要而不充分：算例B的$D=36<40$米，却有$R_*=36/\sqrt{3}\approx20.7846>20$米。若以直径端点中点作为实际行动位置，应直接检查$R_c\leq20$米；$R_c>20$米只说明该中心不能保证覆盖，不能据此断言其他中心也不可行。
+
+\input{ai_version/sections/question2.tex}
+\input{ai_version/sections/question3.tex}
 \subsection{问题二模型的建立与求解}
 【示例】在问题一基础上加入资源总量约束。若目标是最小化总成本，可写为
 \begin{equation}
