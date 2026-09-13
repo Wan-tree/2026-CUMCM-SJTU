@@ -1,236 +1,152 @@
 {
-  "scope": "historical_local_synthetic_not_official",
+  "scope": "paper_algorithm_local_results_and_separate_official_statistics",
   "q3": {
-    "cases": 20,
-    "sources": 247,
-    "cleared_sources": 247,
-    "completed_cases": 20,
-    "all_audits_passed": true,
-    "time_s": 57502.011986,
-    "time_per_source_s": 232.80166795951416,
-    "case_time_mean_s": 2875.1005993,
-    "case_time_min_s": 2356.628347,
-    "case_time_max_s": 3245.989426,
-    "shortest_case": {
-      "seed": 8293107,
-      "source_count": 11,
-      "virtual_time_s": 2356.628347
+    "scope": "paper_algorithm_local_synthetic_not_official",
+    "source_field": "candidate",
+    "benchmark_id": "20260913-163313-f30fb768",
+    "input_file": "data/q3_cases.json",
+    "input_sha256": "e2e57d68611306d8d74e659aedd83bf279488a6183a85b1f403308c97fe2ca6a",
+    "tested_version_sha256": "d3216facac6126e332eeb5a5276df06a2527bf244d498c8455ab833cbe1887d5",
+    "policy": {
+      "per_plan_s": 0.35,
+      "enable_refinements": true,
+      "max_refinements": 12,
+      "max_clear_points": 108,
+      "cover_points": 6,
+      "active_measure": true,
+      "route_mode": "joint",
+      "share_anywhere": true,
+      "station_radius": 1130,
+      "extended_measure": true,
+      "terminal_cover_points": 6,
+      "exit_aware": true,
+      "clear_outside": true,
+      "region_search": true,
+      "source_proxy": "expected",
+      "service_quantum": 0
     },
-    "longest_case": {
-      "seed": 8293115,
-      "source_count": 15,
-      "virtual_time_s": 3245.989426
-    },
-    "case_time_per_source_min_s": 194.76059146666665,
-    "case_time_per_source_max_s": 300.6096703,
-    "fastest_case_per_source": {
-      "seed": 8293102,
-      "source_count": 15,
-      "virtual_time_s": 2921.408872,
-      "time_per_source_s": 194.76059146666665
-    },
-    "slowest_case_per_source": {
-      "seed": 8293116,
-      "source_count": 10,
-      "virtual_time_s": 3006.096703,
-      "time_per_source_s": 300.6096703
-    },
-    "costs_s": {
-      "movement": 43574.011975597474,
-      "measurement": 10470.0,
-      "channel_switch": 1950.0,
-      "clear_success": 1235.0,
-      "clear_failed": 273.0
-    },
-    "costs_per_source_s": {
-      "movement": 176.41300394978734,
-      "measurement": 42.388663967611336,
-      "channel_switch": 7.894736842105263,
-      "clear_success": 5.0,
-      "clear_failed": 1.105263157894737
-    },
-    "costs_pct": {
-      "movement": 75.7782388313759,
-      "measurement": 18.208058532889474,
-      "channel_switch": 3.3911856866413057,
-      "clear_success": 2.147750934872827,
-      "clear_failed": 0.4747659961297828
-    },
-    "counts": {
-      "measure": 2094,
-      "channel_switch": 1950,
-      "no_signal": 1417,
-      "direction": 677,
-      "clear": 338,
-      "clear_success": 247,
-      "clear_failed": 91
-    },
-    "error_models": {
-      "smooth": 16,
-      "hashed": 4
-    },
-    "distributions": {
-      "uniform": 20
-    },
-    "controller_wall_mean_s": 1.7643333299973165,
-    "controller_wall_max_s": 2.2034209999837913
-  },
-  "q4_normal20": {
-    "cases": 20,
-    "sources": 257,
-    "cleared_sources": 257,
-    "completed_cases": 20,
-    "all_audits_passed": true,
-    "time_s": 115413.720946,
-    "time_per_source_s": 449.08062624902726,
-    "case_time_mean_s": 5770.6860473,
-    "case_time_min_s": 3404.264622,
-    "case_time_max_s": 6584.856143,
-    "shortest_case": {
-      "seed": 8292115,
-      "source_count": 16,
-      "virtual_time_s": 3404.264622
-    },
-    "longest_case": {
-      "seed": 8292112,
-      "source_count": 10,
-      "virtual_time_s": 6584.856143
-    },
-    "case_time_per_source_min_s": 212.766538875,
-    "case_time_per_source_max_s": 658.4856143,
-    "fastest_case_per_source": {
-      "seed": 8292115,
-      "source_count": 16,
-      "virtual_time_s": 3404.264622,
-      "time_per_source_s": 212.766538875
-    },
-    "slowest_case_per_source": {
-      "seed": 8292112,
-      "source_count": 10,
-      "virtual_time_s": 6584.856143,
-      "time_per_source_s": 658.4856143
-    },
-    "costs_s": {
-      "movement": 86752.72094691888,
-      "measurement": 23040.0,
-      "channel_switch": 4207.0,
-      "clear_success": 1285.0,
-      "clear_failed": 129.0
-    },
-    "costs_per_source_s": {
-      "movement": 337.5592254743925,
-      "measurement": 89.64980544747081,
-      "channel_switch": 16.36964980544747,
-      "clear_success": 5.0,
-      "clear_failed": 0.5019455252918288
-    },
-    "costs_pct": {
-      "movement": 75.16673081488197,
-      "measurement": 19.962964378195554,
-      "channel_switch": 3.645147184855412,
-      "clear_success": 1.1133858170998823,
-      "clear_failed": 0.11177180576333448
-    },
-    "counts": {
-      "measure": 4608,
-      "channel_switch": 4207,
-      "no_signal": 3993,
-      "direction": 615,
-      "clear": 300,
-      "clear_success": 257,
-      "clear_failed": 43
-    },
-    "error_models": {
-      "smooth": 16,
-      "hashed": 4
-    },
-    "distributions": {
-      "mixed_random": 20
-    },
-    "controller_wall_mean_s": 3.4419748600004825,
-    "controller_wall_max_s": 7.484817100019427
-  },
-  "q4_extended100": {
     "cases": 100,
-    "sources": 1359,
-    "cleared_sources": 1359,
+    "executions_used": 100,
+    "sources": 1303,
+    "cleared_sources": 1303,
     "completed_cases": 100,
-    "all_audits_passed": true,
-    "time_s": 584110.238268,
-    "time_per_source_s": 429.8088581810154,
-    "case_time_mean_s": 5841.102382679999,
-    "case_time_min_s": 3213.343552,
-    "case_time_max_s": 7598.57018,
-    "shortest_case": {
-      "seed": 8290144,
-      "source_count": 16,
-      "virtual_time_s": 3213.343552
-    },
-    "longest_case": {
-      "seed": 8290133,
-      "source_count": 16,
-      "virtual_time_s": 7598.57018
-    },
-    "case_time_per_source_min_s": 200.833972,
-    "case_time_per_source_max_s": 603.6214244,
-    "fastest_case_per_source": {
-      "seed": 8290144,
-      "source_count": 16,
-      "virtual_time_s": 3213.343552,
-      "time_per_source_s": 200.833972
-    },
-    "slowest_case_per_source": {
-      "seed": 8290104,
-      "source_count": 10,
-      "virtual_time_s": 6036.214244,
-      "time_per_source_s": 603.6214244
-    },
+    "clearance_rate": 1.0,
+    "time_s": 308507.389636,
+    "time_per_source_s": 236.76699127858785,
+    "case_time_mean_s": 3085.0738963599997,
+    "distance_m": 1152466.9480216852,
+    "measure_count": 11767,
+    "clear_failed": 610,
+    "channel_switch_count": 10834,
     "costs_s": {
-      "movement": 441497.2382718292,
-      "measurement": 114180.0,
-      "channel_switch": 20825.0,
-      "clear_success": 6795.0,
-      "clear_failed": 813.0
-    },
-    "costs_per_source_s": {
-      "movement": 324.86919666801265,
-      "measurement": 84.0176600441501,
-      "channel_switch": 15.323767476085356,
-      "clear_success": 5.0,
-      "clear_failed": 0.5982339955849889
+      "movement": 230493.38960433702,
+      "measurement": 58835.0,
+      "channel_switch": 10834.0,
+      "clear_success": 6515.0,
+      "clear_failed": 1830.0
     },
     "costs_pct": {
-      "movement": 75.58457451130356,
-      "measurement": 19.547679961673985,
-      "channel_switch": 3.5652516658071534,
-      "clear_success": 1.163307806442238,
-      "clear_failed": 0.1391860554286298
+      "movement": 74.71243715629967,
+      "measurement": 19.07085599129989,
+      "channel_switch": 3.511747324037444,
+      "clear_success": 2.1117808580490998,
+      "clear_failed": 0.5931786600506297
     },
-    "counts": {
-      "measure": 22836,
-      "channel_switch": 20825,
-      "no_signal": 19681,
-      "direction": 3147,
-      "clear": 1630,
-      "clear_success": 1359,
-      "clear_failed": 271,
-      "near": 8
+    "groups": {
+      "uniform": 34,
+      "edge_cluster": 33,
+      "outer_boundary": 33
     },
     "error_models": {
-      "smooth": 70,
-      "hashed": 20,
-      "constant_plus": 5,
-      "constant_minus": 5
+      "smooth": 34,
+      "hashed": 33,
+      "constant": 33
     },
-    "distributions": {
-      "mixed_random": 60,
-      "outward_ring": 10,
-      "grid_nodes": 10,
-      "all_omni": 10,
-      "bearing_wrap": 10
+    "source_count_groups": {
+      "10": 12,
+      "11": 11,
+      "12": 18,
+      "13": 19,
+      "14": 14,
+      "15": 13,
+      "16": 13
     },
-    "controller_wall_mean_s": 2.0134297419973883,
-    "controller_wall_max_s": 3.1859496000106446
+    "controller_wall_mean_s": 1.9690305459988304,
+    "excluded_cases": [],
+    "supplemental_observations": [],
+    "audit_scope": "复核成绩字段和费用恒等式；几何与执行审计状态沿用输入，未重跑原测试"
+  },
+  "q4": {
+    "scope": "paper_algorithm_local_synthetic_not_official",
+    "source_field": "candidate",
+    "benchmark_id": "20260913-163417-0a166821",
+    "input_file": "data/q4_cases.json",
+    "input_sha256": "d52ec2adfa079ca54f71099688724dca369b56460c53f2ef70636b1563defd0d",
+    "tested_version_sha256": "631f17f86698cb6ddab2c8d4c7a8f71b68e4f104b5fd04bd04507eec58f25b71",
+    "policy": {
+      "max_refinements": 12,
+      "per_plan_s": 0.05,
+      "joint_mode": "pair",
+      "joint_passes": 3,
+      "source_bias_s": 0.0,
+      "optical_max_points": 3,
+      "optical_margin_s": 1.0,
+      "optical_score": "mean",
+      "optical_exit": true
+    },
+    "cases": 100,
+    "executions_used": 100,
+    "sources": 1331,
+    "cleared_sources": 1331,
+    "completed_cases": 100,
+    "clearance_rate": 1.0,
+    "time_s": 594980.934945,
+    "time_per_source_s": 447.01798267843725,
+    "case_time_mean_s": 5949.80934945,
+    "distance_m": 2200719.674855637,
+    "measure_count": 24903,
+    "clear_failed": 258,
+    "channel_switch_count": 22893,
+    "costs_s": {
+      "movement": 440143.93497112737,
+      "measurement": 124515.0,
+      "channel_switch": 22893.0,
+      "clear_success": 6655.0,
+      "clear_failed": 774.0
+    },
+    "costs_pct": {
+      "movement": 73.97614093497202,
+      "measurement": 20.927561319508527,
+      "channel_switch": 3.847686313195267,
+      "clear_success": 1.1185232348016643,
+      "clear_failed": 0.13008820191382242
+    },
+    "groups": {
+      "mixed_random": 20,
+      "outward_ring": 20,
+      "grid_nodes": 20,
+      "bearing_wrap": 20,
+      "all_omni": 20
+    },
+    "error_models": {
+      "smooth": 40,
+      "hashed": 40,
+      "constant_plus": 10,
+      "constant_minus": 10
+    },
+    "source_count_groups": {
+      "10": 10,
+      "11": 20,
+      "12": 11,
+      "13": 13,
+      "14": 8,
+      "15": 10,
+      "16": 28
+    },
+    "controller_wall_mean_s": 2.0729304229974512,
+    "excluded_cases": [],
+    "supplemental_observations": [],
+    "audit_scope": "复核成绩字段和费用恒等式；几何与执行审计状态沿用输入，未重跑原测试"
   },
   "formal": {
     "q3": {

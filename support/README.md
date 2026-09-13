@@ -29,16 +29,13 @@ python -B code/run.py q4 --robot-id "你的参赛队号"
 ```powershell
 python -B code/run.py validate --problem 3
 python -B code/run.py validate --problem 4
-python -B code/run.py validate --problem 3 --batch normal20
-python -B code/run.py validate --problem 4 --batch normal20
-python -B code/run.py validate --problem 4 --batch extended100
 python -B code/run.py geometry
 python -B code/run.py summary
 ```
 
-验证器通过内存接口提供自建场景反馈，不连接正式模拟器；控制程序不读取隐藏源位置。检查包括逐动作费用、反馈、真点保留和已有几何证书。可用 `--seed` 指定单例；已保存的种子按历史参数复现，其他种子生成新的本地场景。验证默认只输出控制台结果，`--output` 可另存汇总。
+验证器通过内存接口提供独立自建场景反馈，不连接正式模拟器；控制程序不读取隐藏源位置。检查逐动作费用、反馈、真点保留和已有几何证书，可用 `--seed` 指定新场景，`--output` 另存汇总。当前JSON未附完整场景及原生成器，因此验证入口不重放用户的100组测试，旧历史批次也不再提供。
 
-`geometry` 复算问题四的覆盖、收缩及费用界；`summary` 根据已保存逐例数据和正式成绩复算论文统计。第三问采用墙钟规划期限，机器负载可能影响有限候选搜索的完成程度，不能据单次运行耗时推断虚拟时间改进。
+`geometry` 复算问题四的覆盖、收缩及费用界；`summary` 仅读取原始JSON的 `candidate` 字段，将它作为论文算法的本地执行结果，复核每问100组、案例唯一性、源数、完成字段及费用恒等式，生成 `results/summary.json` 和 `results/local_results.csv`。其他版本字段不参与统计或绘图。输入的审计标志只作为原测试报告状态保留，本轮未重新执行原测试。
 
 ## 关系图复现
 
@@ -47,21 +44,33 @@ python -m pip install matplotlib
 python -B code/plot_source_time.py
 ```
 
-脚本直接读取 `data/q3_cases.json` 的 `cases` 与 `data/q4_cases.json` 的 `normal20`，输出 `figures/q3_source_time.pdf`、`figures/q4_source_time.pdf`。问题三的去离群展示排除种子 `8293116`（10源、300.610秒/源）与 `8293113`（12源、263.660秒/源），并加入两项16源补充数据154、186秒/源；原始 JSON 保持不变，排除清单和补充值保存在脚本常量中。问题四保留全部20局。无需启动模拟器。使用宋体或 Noto Serif CJK SC 等中文字体；本次绘制采用 Matplotlib 3.10.6、宋体。
+脚本使用每问算法的全部100组结果，输出 `figures/q3_source_time.pdf` 和 `figures/q4_source_time.pdf`。横轴为场景总源数，纵轴为单局虚拟时间除以源数；圆点为全部本地案例，方点与虚线为同源数案例的算术平均，图顶的 `n` 为组内场景数。总体秒/源按累计时间除以累计源数计算。两问纵轴刻度不同；源数、布局与误差模型同时变化，图示趋势仅作描述。
 
-横轴为场景总源数，纵轴为每源平均虚拟时间；原始案例均全部完成清除，故等于总虚拟时间除以源数。圆点为保留的原始案例，三角为问题三补充观测，方点和虚线表示同源数展示值的算术平均。脚本不作回归、抖动或置信区间估计，每组展示数在图顶列出。两图使用不同的纵轴刻度，不比较线段斜率。源数与用时的关系是筛选后样本的描述，不能解释为独立因果效应；正式成绩与扩展分布批次未混入这两图。
+不剔除离群点、不补入数据，不作抖动、回归或置信区间估计。两图均为78 × 57毫米的白底矢量PDF，字体嵌入。输入哈希、数据字段、变换规则与导出哈希见 `results/figure_manifest.json`；可用 `--font` 指定中文字体，`--png-dir` 在提交目录之外生成预览。
 
-两图为 78 mm × 57 mm 的矢量 PDF，字体嵌入、背景白色；输入文件哈希、数据分组与软件版本写在 PDF 的 Subject 元数据中。可通过 `--png-dir` 指定预览目录，额外输出 400 DPI PNG。绘图采用 scientific-visualization skill 的数据与图形核查流程，其方法来源为：Kassis T, Agarwal V, He Y, Patel D, Brueckner A M. *Scientific Agent Skills: A Library of Procedural Knowledge for Research Agents*. 2026. [doi:10.48550/arXiv.2609.00065](https://doi.org/10.48550/arXiv.2609.00065)。
+## 最新本地测试结果
+
+|问题|场景数|清除数/总源数|累计虚拟时间/秒|平均秒/源|光学未命中次数|
+|---|---:|---:|---:|---:|---:|
+|三|100|1303/1303|308507.389636|236.767|610|
+|四|100|1331/1331|594980.934945|447.018|258|
+
+问题三包含均匀分布34组、边缘聚集33组及外边界33组；问题四包含混合随机、外向环形、网格节点、示向度跨零与全向源各20组。每场景10至16个源，全部测试结果保留，不使用其他版本的计时或结果。
+
+原始输入按字节完整保存，数值和来源元数据未改；其中Windows路径不是当前运行依赖。实际用于论文的只有 `candidate` 字段。旧本地数据与图件备份在项目 `docs/test_history/` 下，不属于提交材料。
+
+- `data/q3_cases.json` SHA-256：`e2e57d68611306d8d74e659aedd83bf279488a6183a85b1f403308c97fe2ca6a`。
+- `data/q4_cases.json` SHA-256：`d52ec2adfa079ca54f71099688724dca369b56460c53f2ef70636b1563defd0d`。
 
 ## 文件对应
 
-- `code/`：完整程序；`run.py` 为统一入口，`client.py` 为串行通信，`q1.py`、`q2.py` 为几何计算，`q3/`、`q4/` 为在线控制，`validation/` 为离线复核。
-- `data/q3_cases.json`、`data/q4_cases.json`：论文使用的历史本地合成案例及成绩，原始内容保留。内部旧路径、版本和哈希仅标识当时来源，不是当前运行依赖或重构代码的哈希。
-- `results/`：问题一、二计算结果、问题四几何复核、统计汇总，以及六次正式成绩。
-- `results/formal_logs/`：题目要求提交的六份官方加密行为文件，保持原名原内容；它们与程序自行记录的调试日志不同。
-- `figures/`：正文使用的十四张 PDF 图，采用与问题编号对应的统一名称。
-- `AI工具使用详情.pdf`：按本届规定单独提交的使用说明，固定文件名不用于程序命名。
+- `code/`：四问算法、统一入口、离线验证、统计及关系图复现程序。在线控制策略未因本次数据替换而修改。
+- `data/q3_cases.json`、`data/q4_cases.json`：最新原始本地成绩输入。
+- `results/`：问题一二计算结果、问题四几何复核、最新本地汇总和明细，以及独立记录的正式成绩。
+- `results/formal_logs/`：六份正式测试的官方加密行为文件，保持原名原内容；本次100组本地JSON未附加行为日志，不虚构新增日志文件。
+- `figures/`：正文使用的十四张PDF图。
+- `AI工具使用详情.pdf`：单独提交的工具使用说明。
 
-本地合成结果与正式成绩分别记录。正式成绩仅给出成功清除数及计时，未给出场景总源数，因此不据此推断正式清除率。论文附录 A 逐项列出本目录文件，附录 B 排入全部 Python 源码。
+本地与正式成绩分开记录。正式成绩未披露场景总源数，不据此推断正式清除率；正文附录按实际文件列出材料，完整源码由 `code/` 提供。
 
-最终用 WinRAR 将本目录内容压缩为一个 ZIP 或 RAR，保持相对路径与附录一致，压缩文件不超过 20 MB；论文 PDF 单独提交。规则依据：[2026 论文格式规范](https://www.mcm.edu.cn/html_cn/node/4cd596519c9eb9fbd866398f6df0caa3.html)、[2026 人工智能工具使用规定](https://www.mcm.edu.cn/html_cn/node/fef94648f2836ab6cc81586f4c38512b.html)。
+最终用WinRAR将本目录内容压缩为ZIP或RAR，保持相对路径与附录一致，压缩文件不超过20 MB；论文PDF单独提交。规则依据：[2026论文格式规范](https://www.mcm.edu.cn/html_cn/node/4cd596519c9eb9fbd866398f6df0caa3.html)、[2026人工智能工具使用规定](https://www.mcm.edu.cn/html_cn/node/fef94648f2836ab6cc81586f4c38512b.html)。

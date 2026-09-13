@@ -1,0 +1,1322 @@
+{
+  "schema": "q3-local-evaluation",
+  "scope": "Local synthetic, not official test results",
+  "data_note": "Recorded local executions are preserved without a new batch run during manuscript preparation.",
+  "design": {
+    "first_seed": 8293100,
+    "case_count": 20,
+    "distribution": "uniform",
+    "smooth_count": 16,
+    "hashed_count": 4,
+    "per_plan_s": 0.35,
+    "source_proxy": "expected",
+    "fallback_count_meaning": "actual ACTIVE RF at retained center; not all are timeout fallbacks"
+  },
+  "runtime": {
+    "python": "3.14.7 (main, Aug  8 2026, 21:15:19)  [MINGW GCC UCRT 16.2.0 64 bit (AMD64)]",
+    "platform": "Windows-11-10.0.26200-SP0"
+  },
+  "source_sha256": {
+    "B题/第三问自动测试/support/audit_policy_certificates.py": "dd45876b4468982a5d38fc7dbf95ebfbd5ab2e3ea73c3903bae1424fb3ae4628",
+    "B题/第三问自动测试/support/evaluate_q3.py": "760f68672836409caf41a056dbd85bd9715e292625942dff4344a82059e74773",
+    "B题/第三问自动测试/support/fixture_snapshot/local_environment.py": "f3c1a09b7285d01d06c429bb3110aa6f258b422093508d6b624b73f4113fcc0f",
+    "B题/第三问自动测试/support/fixture_snapshot/local_http_mock.py": "a39ab62745d5f7511f514facfdc188edddac104fa3dc8f089097834784cbb4d9",
+    "第三问程序/q3_active_measure.py": "4f952dd98e811409ac9c3acb033a180d10e5d0cfef31387ada54fec98bf4a1ff",
+    "第三问程序/q3_clear_cover.py": "78e16883777d8cd4234e595ce610677427d861a82c049f78f6e8a61f31e53b4e",
+    "第三问程序/q3_client.py": "6d15cc5e1a411bff82217aecf0b2f6d6613ffc535da283952a0adf14f64a12d5",
+    "第三问程序/q3_controller.py": "de6ffa4160a5f6f1e38d0bb1f058796da8591e67ba0d5f4f5ab2d935d8682436",
+    "第三问程序/q3_cost_to_clear.py": "c22e54d679a821f7cede494e3806d186de18200a8a9e72903cc040f6c4223e93",
+    "第三问程序/q3_discovery_regions.py": "accac6f06898232a033345247e5607eb2988881c9fee0a7c11f031f789cbc8ac",
+    "第三问程序/q3_geometry.py": "57620b2f8d317049ecfbe79810f02311c3cc1d99cb919b3d8baa09e3d827494c",
+    "第三问程序/q3_performance.py": "8130b2bf5138cd16d9564afe6adc2c04570b8274ada2877ba60934e52807ae57",
+    "第三问程序/q3_range_posterior.py": "ea1355622b9e6c0b6ad267e23239bd11525612398cd41f66c59ac0fbdde37cdf",
+    "第三问程序/q3_region_policy.py": "3a92027c6745a52bdae6132e4b32e96f4c1499bc490fb89057d5862dfca4f10d",
+    "第三问程序/q3_route_scenarios.py": "bd194d5d59a561bbb89b0173140535d5d3ced8551d567792ac2da945e3fb31f1",
+    "第三问程序/q3_shrink.py": "0670929a2710c7debd38614eb299fe0f9190bf87f433889a1813ee447845617c",
+    "第三问程序/q3_state.py": "7e8fb36ccb6239e798e5ecfcdcb80e5ac9369c937503b86d859bbb978ff61b01",
+    "第三问程序/run_q3.py": "0766a1644bca9455700035abc770eec4a2ed5c612610c50eff3c2d73c4e60c21"
+  },
+  "support_provenance": {
+    "selected_directory": "ai_version/validation/q3_support",
+    "files": [
+      {
+        "original_path": "B题/第三问自动测试/support/evaluate_q3.py",
+        "selected_path": "ai_version/validation/q3_support/evaluate_q3.py",
+        "sha256": "760f68672836409caf41a056dbd85bd9715e292625942dff4344a82059e74773"
+      },
+      {
+        "original_path": "B题/第三问自动测试/support/audit_policy_certificates.py",
+        "selected_path": "ai_version/validation/q3_support/audit_policy_certificates.py",
+        "sha256": "dd45876b4468982a5d38fc7dbf95ebfbd5ab2e3ea73c3903bae1424fb3ae4628"
+      },
+      {
+        "original_path": "B题/第三问自动测试/support/fixture_snapshot/local_environment.py",
+        "selected_path": "ai_version/validation/q3_support/fixture_snapshot/local_environment.py",
+        "sha256": "f3c1a09b7285d01d06c429bb3110aa6f258b422093508d6b624b73f4113fcc0f"
+      },
+      {
+        "original_path": "B题/第三问自动测试/support/fixture_snapshot/local_http_mock.py",
+        "selected_path": "ai_version/validation/q3_support/fixture_snapshot/local_http_mock.py",
+        "sha256": "a39ab62745d5f7511f514facfdc188edddac104fa3dc8f089097834784cbb4d9"
+      }
+    ]
+  },
+  "geometry_example": {
+    "scope": "Exact discrete task-distance calculation; no RF/clear costs or online replan.",
+    "nodes": {
+      "S": [
+        [
+          [
+            0.0,
+            0.0
+          ],
+          1.0
+        ]
+      ],
+      "A": [
+        [
+          [
+            100.0,
+            -600.0
+          ],
+          0.5
+        ],
+        [
+          [
+            100.0,
+            600.0
+          ],
+          0.5
+        ]
+      ],
+      "B": [
+        [
+          [
+            200.0,
+            0.0
+          ],
+          1.0
+        ]
+      ],
+      "C": [
+        [
+          [
+            500.0,
+            0.0
+          ],
+          1.0
+        ]
+      ]
+    },
+    "weighted_distance_m": {
+      "S": {
+        "S": 0.0,
+        "A": 608.276253029822,
+        "B": 200.0,
+        "C": 500.0
+      },
+      "A": {
+        "S": 608.276253029822,
+        "A": 0.0,
+        "B": 608.276253029822,
+        "C": 721.1102550927978
+      },
+      "B": {
+        "S": 200.0,
+        "A": 608.276253029822,
+        "B": 0.0,
+        "C": 300.0
+      },
+      "C": {
+        "S": 500.0,
+        "A": 721.1102550927978,
+        "B": 300.0,
+        "C": 0.0
+      }
+    },
+    "all_open_paths": [
+      {
+        "route": "SABC",
+        "weighted_length_m": 1516.552506059644,
+        "movement_proxy_s": 303.3105012119288
+      },
+      {
+        "route": "SACB",
+        "weighted_length_m": 1629.38650812262,
+        "movement_proxy_s": 325.87730162452397
+      },
+      {
+        "route": "SBAC",
+        "weighted_length_m": 1529.38650812262,
+        "movement_proxy_s": 305.87730162452397
+      },
+      {
+        "route": "SBCA",
+        "weighted_length_m": 1221.1102550927978,
+        "movement_proxy_s": 244.22205101855957
+      },
+      {
+        "route": "SCAB",
+        "weighted_length_m": 1829.38650812262,
+        "movement_proxy_s": 365.87730162452397
+      },
+      {
+        "route": "SCBA",
+        "weighted_length_m": 1408.2762530298219,
+        "movement_proxy_s": 281.6552506059644
+      }
+    ],
+    "self_distance_zero": true,
+    "production_open_route_matches_exhaustive": true,
+    "best_weighted_route": "SBCA",
+    "best_weighted_length_m": 1221.1102550927978,
+    "best_movement_proxy_s": 244.22205101855957
+  },
+  "summary": {
+    "cases": 20,
+    "sources": 247,
+    "cleared_sources": 247,
+    "completed_cases": 20,
+    "all_audits_passed": true,
+    "time_s": 57502.011986,
+    "time_per_source_s": 232.80166795951416,
+    "case_time_mean_s": 2875.1005993,
+    "case_time_min_s": 2356.628347,
+    "case_time_max_s": 3245.989426,
+    "shortest_case": {
+      "seed": 8293107,
+      "source_count": 11,
+      "virtual_time_s": 2356.628347
+    },
+    "longest_case": {
+      "seed": 8293115,
+      "source_count": 15,
+      "virtual_time_s": 3245.989426
+    },
+    "case_time_per_source_min_s": 194.76059146666665,
+    "case_time_per_source_max_s": 300.6096703,
+    "fastest_case_per_source": {
+      "seed": 8293102,
+      "source_count": 15,
+      "virtual_time_s": 2921.408872,
+      "time_per_source_s": 194.76059146666665
+    },
+    "slowest_case_per_source": {
+      "seed": 8293116,
+      "source_count": 10,
+      "virtual_time_s": 3006.096703,
+      "time_per_source_s": 300.6096703
+    },
+    "costs_s": {
+      "movement": 43574.011975597474,
+      "measurement": 10470.0,
+      "channel_switch": 1950.0,
+      "clear_success": 1235.0,
+      "clear_failed": 273.0
+    },
+    "costs_per_source_s": {
+      "movement": 176.41300394978734,
+      "measurement": 42.388663967611336,
+      "channel_switch": 7.894736842105263,
+      "clear_success": 5.0,
+      "clear_failed": 1.105263157894737
+    },
+    "costs_pct": {
+      "movement": 75.7782388313759,
+      "measurement": 18.208058532889474,
+      "channel_switch": 3.3911856866413057,
+      "clear_success": 2.147750934872827,
+      "clear_failed": 0.4747659961297828
+    },
+    "counts": {
+      "measure": 2094,
+      "channel_switch": 1950,
+      "no_signal": 1417,
+      "direction": 677,
+      "clear": 338,
+      "clear_success": 247,
+      "clear_failed": 91
+    },
+    "error_models": {
+      "smooth": 16,
+      "hashed": 4
+    },
+    "distributions": {
+      "uniform": 20
+    },
+    "controller_wall_mean_s": 1.7643333299973165,
+    "controller_wall_max_s": 2.2034209999837913
+  },
+  "cases": [
+    {
+      "seed": 8293100,
+      "error_model": "smooth",
+      "case_sha256": "26195d4814e5b1ea21f08409651a4429f6dc66113f3e0de3fdf1060a23e6be2c",
+      "source_count": 10,
+      "completed": true,
+      "status": "completed",
+      "stop_reason": "all_channels_resolved",
+      "cleared_count": 10,
+      "virtual_time_s": 2487.654185,
+      "costs_s": {
+        "movement": 1778.6541851257161,
+        "measurement": 550.0,
+        "channel_switch": 103.0,
+        "clear_success": 50.0,
+        "clear_failed": 6.0
+      },
+      "counts": {
+        "measure": 110,
+        "channel_switch": 103,
+        "no_signal": 82,
+        "direction": 28,
+        "clear": 12,
+        "clear_success": 10,
+        "clear_failed": 2
+      },
+      "rounding_residual_s": -1.2571626939461567e-07,
+      "controller_wall_s": 1.637122600019211,
+      "program_runtime_s_local": 1.6369504000176676,
+      "audits": {
+        "physical": true,
+        "circle": true,
+        "short_clear": true,
+        "optical": true,
+        "active": true
+      },
+      "audit_errors": {},
+      "default_action_bounds_passed": true,
+      "max_extra_rf": 3,
+      "max_clear_attempts": 2,
+      "fallback_counts": {
+        "active_rf_away_from_retained_center": 18
+      },
+      "actions_sha256": "238580b3c632fd60c3acff62aec329789fcff0e68cbff3fb8de30a12ea150dba",
+      "distribution": "uniform"
+    },
+    {
+      "seed": 8293101,
+      "error_model": "smooth",
+      "case_sha256": "cbb33e68ee6f73108d8d93c02a3a690a5a8c6c5dacb1abc4a23495cd4e430776",
+      "source_count": 15,
+      "completed": true,
+      "status": "completed",
+      "stop_reason": "all_channels_resolved",
+      "cleared_count": 15,
+      "virtual_time_s": 2968.833987,
+      "costs_s": {
+        "movement": 2314.8339885474597,
+        "measurement": 475.0,
+        "channel_switch": 86.0,
+        "clear_success": 75.0,
+        "clear_failed": 18.0
+      },
+      "counts": {
+        "measure": 95,
+        "channel_switch": 86,
+        "direction": 43,
+        "no_signal": 52,
+        "clear": 21,
+        "clear_failed": 6,
+        "clear_success": 15
+      },
+      "rounding_residual_s": -1.5474597603315488e-06,
+      "controller_wall_s": 1.813325499999337,
+      "program_runtime_s_local": 1.8132914000016171,
+      "audits": {
+        "physical": true,
+        "circle": true,
+        "short_clear": true,
+        "optical": true,
+        "active": true
+      },
+      "audit_errors": {},
+      "default_action_bounds_passed": true,
+      "max_extra_rf": 3,
+      "max_clear_attempts": 3,
+      "fallback_counts": {
+        "active_rf_away_from_retained_center": 29
+      },
+      "actions_sha256": "1d59215dbec7c3fedcac73b76dc7301a31e030032f8275509198c9b24e9643d8",
+      "distribution": "uniform"
+    },
+    {
+      "seed": 8293102,
+      "error_model": "smooth",
+      "case_sha256": "56b4446d3ea1c6ff6006b3c98a6249fc08d3f90a7256647b2b58f4b4ca32e8f4",
+      "source_count": 15,
+      "completed": true,
+      "status": "completed",
+      "stop_reason": "all_channels_resolved",
+      "cleared_count": 15,
+      "virtual_time_s": 2921.408872,
+      "costs_s": {
+        "movement": 2229.4088723072578,
+        "measurement": 505.0,
+        "channel_switch": 94.0,
+        "clear_success": 75.0,
+        "clear_failed": 18.0
+      },
+      "counts": {
+        "measure": 101,
+        "channel_switch": 94,
+        "direction": 41,
+        "no_signal": 60,
+        "clear": 21,
+        "clear_failed": 6,
+        "clear_success": 15
+      },
+      "rounding_residual_s": -3.0725777833140455e-07,
+      "controller_wall_s": 1.8245575000182725,
+      "program_runtime_s_local": 1.8245213000045624,
+      "audits": {
+        "physical": true,
+        "circle": true,
+        "short_clear": true,
+        "optical": true,
+        "active": true
+      },
+      "audit_errors": {},
+      "default_action_bounds_passed": true,
+      "max_extra_rf": 3,
+      "max_clear_attempts": 3,
+      "fallback_counts": {
+        "active_rf_away_from_retained_center": 26
+      },
+      "actions_sha256": "c97f5954d7275bdea960de7037be5e8c5d4960c7b363b9864cf8e7daa7e233df",
+      "distribution": "uniform"
+    },
+    {
+      "seed": 8293103,
+      "error_model": "smooth",
+      "case_sha256": "3d90e9a512f9d8ab0e2957ba585a7c4b81845ce2f1246221f930b2a1bcaa4886",
+      "source_count": 13,
+      "completed": true,
+      "status": "completed",
+      "stop_reason": "all_channels_resolved",
+      "cleared_count": 13,
+      "virtual_time_s": 2875.99827,
+      "costs_s": {
+        "movement": 2168.9982665565303,
+        "measurement": 535.0,
+        "channel_switch": 101.0,
+        "clear_success": 65.0,
+        "clear_failed": 6.0
+      },
+      "counts": {
+        "measure": 107,
+        "channel_switch": 101,
+        "no_signal": 74,
+        "direction": 33,
+        "clear": 15,
+        "clear_success": 13,
+        "clear_failed": 2
+      },
+      "rounding_residual_s": 3.4434697226970457e-06,
+      "controller_wall_s": 1.892899899976328,
+      "program_runtime_s_local": 1.8928680999961216,
+      "audits": {
+        "physical": true,
+        "circle": true,
+        "short_clear": true,
+        "optical": true,
+        "active": true
+      },
+      "audit_errors": {},
+      "default_action_bounds_passed": true,
+      "max_extra_rf": 2,
+      "max_clear_attempts": 2,
+      "fallback_counts": {
+        "active_rf_away_from_retained_center": 20
+      },
+      "actions_sha256": "f13ffc692d8d28cdf023d4a826e96b7d0ecbbed1caaa0cef07ed32079642a0da",
+      "distribution": "uniform"
+    },
+    {
+      "seed": 8293104,
+      "error_model": "smooth",
+      "case_sha256": "6edc32d09948e5014a3323f6424132868c1d4395c4e8cc24cfc21a8c983c3be1",
+      "source_count": 13,
+      "completed": true,
+      "status": "completed",
+      "stop_reason": "all_channels_resolved",
+      "cleared_count": 13,
+      "virtual_time_s": 2777.228125,
+      "costs_s": {
+        "movement": 2141.228122721577,
+        "measurement": 470.0,
+        "channel_switch": 89.0,
+        "clear_success": 65.0,
+        "clear_failed": 12.0
+      },
+      "counts": {
+        "measure": 94,
+        "channel_switch": 89,
+        "no_signal": 59,
+        "direction": 35,
+        "clear": 17,
+        "clear_success": 13,
+        "clear_failed": 4
+      },
+      "rounding_residual_s": 2.2784229258832056e-06,
+      "controller_wall_s": 1.8993695999961346,
+      "program_runtime_s_local": 1.8993382999906316,
+      "audits": {
+        "physical": true,
+        "circle": true,
+        "short_clear": true,
+        "optical": true,
+        "active": true
+      },
+      "audit_errors": {},
+      "default_action_bounds_passed": true,
+      "max_extra_rf": 2,
+      "max_clear_attempts": 3,
+      "fallback_counts": {
+        "active_rf_away_from_retained_center": 22
+      },
+      "actions_sha256": "7b02ca44a9236ab1f000db81f07a13efe9f08c66d370b19a8688071446d3f13b",
+      "distribution": "uniform"
+    },
+    {
+      "seed": 8293105,
+      "error_model": "smooth",
+      "case_sha256": "9ff1b338da5379a9a13d3277726087d143140373c90a327cc2806f602f5c08bf",
+      "source_count": 14,
+      "completed": true,
+      "status": "completed",
+      "stop_reason": "all_channels_resolved",
+      "cleared_count": 14,
+      "virtual_time_s": 3014.54796,
+      "costs_s": {
+        "movement": 2287.5479606269714,
+        "measurement": 520.0,
+        "channel_switch": 98.0,
+        "clear_success": 70.0,
+        "clear_failed": 39.0
+      },
+      "counts": {
+        "measure": 104,
+        "channel_switch": 98,
+        "no_signal": 70,
+        "direction": 34,
+        "clear": 27,
+        "clear_failed": 13,
+        "clear_success": 14
+      },
+      "rounding_residual_s": -6.269715413509402e-07,
+      "controller_wall_s": 1.5723144999938086,
+      "program_runtime_s_local": 1.5722792000160553,
+      "audits": {
+        "physical": true,
+        "circle": true,
+        "short_clear": true,
+        "optical": true,
+        "active": true
+      },
+      "audit_errors": {},
+      "default_action_bounds_passed": true,
+      "max_extra_rf": 2,
+      "max_clear_attempts": 5,
+      "fallback_counts": {
+        "active_rf_away_from_retained_center": 20
+      },
+      "actions_sha256": "d8e40863d7099c46aa7d1e7d92a10434c9e84e86343d4bcb5f2ec91adf15ad13",
+      "distribution": "uniform"
+    },
+    {
+      "seed": 8293106,
+      "error_model": "smooth",
+      "case_sha256": "e54a020b57a2b034a66da1c77fb869a95d29f9f640245021d86383c152515ce5",
+      "source_count": 10,
+      "completed": true,
+      "status": "completed",
+      "stop_reason": "all_channels_resolved",
+      "cleared_count": 10,
+      "virtual_time_s": 2715.159749,
+      "costs_s": {
+        "movement": 2015.159747576734,
+        "measurement": 540.0,
+        "channel_switch": 101.0,
+        "clear_success": 50.0,
+        "clear_failed": 9.0
+      },
+      "counts": {
+        "measure": 108,
+        "channel_switch": 101,
+        "no_signal": 81,
+        "direction": 27,
+        "clear": 13,
+        "clear_success": 10,
+        "clear_failed": 3
+      },
+      "rounding_residual_s": 1.423265985067701e-06,
+      "controller_wall_s": 1.5472214999899734,
+      "program_runtime_s_local": 1.5471857000084128,
+      "audits": {
+        "physical": true,
+        "circle": true,
+        "short_clear": true,
+        "optical": true,
+        "active": true
+      },
+      "audit_errors": {},
+      "default_action_bounds_passed": true,
+      "max_extra_rf": 3,
+      "max_clear_attempts": 3,
+      "fallback_counts": {
+        "active_rf_away_from_retained_center": 17
+      },
+      "actions_sha256": "f56b2316d3e1886cc40f85ce94e4f8cdde92fd859230e23170a7b026307379e0",
+      "distribution": "uniform"
+    },
+    {
+      "seed": 8293107,
+      "error_model": "smooth",
+      "case_sha256": "8a9674be3831ce784ed4a5f9daf11c946d8a121dc0ece027cd36373100cf6b19",
+      "source_count": 11,
+      "completed": true,
+      "status": "completed",
+      "stop_reason": "all_channels_resolved",
+      "cleared_count": 11,
+      "virtual_time_s": 2356.628347,
+      "costs_s": {
+        "movement": 1721.6283456793142,
+        "measurement": 480.0,
+        "channel_switch": 91.0,
+        "clear_success": 55.0,
+        "clear_failed": 9.0
+      },
+      "counts": {
+        "measure": 96,
+        "channel_switch": 91,
+        "no_signal": 67,
+        "direction": 29,
+        "clear": 14,
+        "clear_success": 11,
+        "clear_failed": 3
+      },
+      "rounding_residual_s": 1.320685441896785e-06,
+      "controller_wall_s": 1.5311827000114135,
+      "program_runtime_s_local": 1.5311467999999877,
+      "audits": {
+        "physical": true,
+        "circle": true,
+        "short_clear": true,
+        "optical": true,
+        "active": true
+      },
+      "audit_errors": {},
+      "default_action_bounds_passed": true,
+      "max_extra_rf": 2,
+      "max_clear_attempts": 2,
+      "fallback_counts": {
+        "active_rf_away_from_retained_center": 18
+      },
+      "actions_sha256": "f7023f26ecc5a2b9b3cfd2164ff68a9864361f9b0e111bccb7d10231f52d5f02",
+      "distribution": "uniform"
+    },
+    {
+      "seed": 8293108,
+      "error_model": "smooth",
+      "case_sha256": "885a46c9c42b13c00ffc21e297bf09c9e89d4cec701687af2858ee7e41175d6c",
+      "source_count": 12,
+      "completed": true,
+      "status": "completed",
+      "stop_reason": "all_channels_resolved",
+      "cleared_count": 12,
+      "virtual_time_s": 2915.890032,
+      "costs_s": {
+        "movement": 2157.8900330245397,
+        "measurement": 590.0,
+        "channel_switch": 108.0,
+        "clear_success": 60.0,
+        "clear_failed": 0.0
+      },
+      "counts": {
+        "measure": 118,
+        "channel_switch": 108,
+        "no_signal": 82,
+        "direction": 36,
+        "clear": 12,
+        "clear_success": 12
+      },
+      "rounding_residual_s": -1.0245398698316421e-06,
+      "controller_wall_s": 2.2034209999837913,
+      "program_runtime_s_local": 2.203390999988187,
+      "audits": {
+        "physical": true,
+        "circle": true,
+        "short_clear": true,
+        "optical": true,
+        "active": true
+      },
+      "audit_errors": {},
+      "default_action_bounds_passed": true,
+      "max_extra_rf": 3,
+      "max_clear_attempts": 1,
+      "fallback_counts": {
+        "active_rf_away_from_retained_center": 24
+      },
+      "actions_sha256": "05ea7958afd5b0350b00ff98ca1ee03c1c7550cfbd701a04053e3039d44efb19",
+      "distribution": "uniform"
+    },
+    {
+      "seed": 8293109,
+      "error_model": "smooth",
+      "case_sha256": "261571470bd445806eb90e9a3d6b9714aa7cda405097ee48839b394d48f0a99f",
+      "source_count": 10,
+      "completed": true,
+      "status": "completed",
+      "stop_reason": "all_channels_resolved",
+      "cleared_count": 10,
+      "virtual_time_s": 2640.667535,
+      "costs_s": {
+        "movement": 1939.6675340397856,
+        "measurement": 535.0,
+        "channel_switch": 101.0,
+        "clear_success": 50.0,
+        "clear_failed": 15.0
+      },
+      "counts": {
+        "measure": 107,
+        "channel_switch": 101,
+        "no_signal": 78,
+        "direction": 29,
+        "clear": 15,
+        "clear_failed": 5,
+        "clear_success": 10
+      },
+      "rounding_residual_s": 9.602144928066991e-07,
+      "controller_wall_s": 1.4346893000183627,
+      "program_runtime_s_local": 1.4346583999868017,
+      "audits": {
+        "physical": true,
+        "circle": true,
+        "short_clear": true,
+        "optical": true,
+        "active": true
+      },
+      "audit_errors": {},
+      "default_action_bounds_passed": true,
+      "max_extra_rf": 3,
+      "max_clear_attempts": 3,
+      "fallback_counts": {
+        "active_rf_away_from_retained_center": 19
+      },
+      "actions_sha256": "253ddfee07a8321746572e2d08c390481aee1e4f34564ae66dcd7d59ee8b874d",
+      "distribution": "uniform"
+    },
+    {
+      "seed": 8293110,
+      "error_model": "smooth",
+      "case_sha256": "f7e76bef1b23d5360d71ad30656df8ec51b4dba6e8f775fb29c68c6ae6349083",
+      "source_count": 15,
+      "completed": true,
+      "status": "completed",
+      "stop_reason": "all_channels_resolved",
+      "cleared_count": 15,
+      "virtual_time_s": 3161.583302,
+      "costs_s": {
+        "movement": 2531.583302571299,
+        "measurement": 455.0,
+        "channel_switch": 79.0,
+        "clear_success": 75.0,
+        "clear_failed": 21.0
+      },
+      "counts": {
+        "measure": 91,
+        "channel_switch": 79,
+        "no_signal": 44,
+        "direction": 47,
+        "clear": 22,
+        "clear_failed": 7,
+        "clear_success": 15
+      },
+      "rounding_residual_s": -5.712990969186649e-07,
+      "controller_wall_s": 1.7941127000085544,
+      "program_runtime_s_local": 1.794079099985538,
+      "audits": {
+        "physical": true,
+        "circle": true,
+        "short_clear": true,
+        "optical": true,
+        "active": true
+      },
+      "audit_errors": {},
+      "default_action_bounds_passed": true,
+      "max_extra_rf": 3,
+      "max_clear_attempts": 3,
+      "fallback_counts": {
+        "active_rf_away_from_retained_center": 32
+      },
+      "actions_sha256": "73dabe451ac3de69ffb9c9ce8d96b48e3f75ee08c9dc68bbde658700f83d3772",
+      "distribution": "uniform"
+    },
+    {
+      "seed": 8293111,
+      "error_model": "smooth",
+      "case_sha256": "69a9df3a46dfafc88a8b37072fd893847f9379b6d964cbf1f83b0ee751aee924",
+      "source_count": 12,
+      "completed": true,
+      "status": "completed",
+      "stop_reason": "all_channels_resolved",
+      "cleared_count": 12,
+      "virtual_time_s": 2672.260904,
+      "costs_s": {
+        "movement": 1991.26090358205,
+        "measurement": 515.0,
+        "channel_switch": 97.0,
+        "clear_success": 60.0,
+        "clear_failed": 9.0
+      },
+      "counts": {
+        "measure": 103,
+        "channel_switch": 97,
+        "no_signal": 71,
+        "direction": 32,
+        "clear": 15,
+        "clear_failed": 3,
+        "clear_success": 12
+      },
+      "rounding_residual_s": 4.179501047474332e-07,
+      "controller_wall_s": 1.6024473999859765,
+      "program_runtime_s_local": 1.6024163000111002,
+      "audits": {
+        "physical": true,
+        "circle": true,
+        "short_clear": true,
+        "optical": true,
+        "active": true
+      },
+      "audit_errors": {},
+      "default_action_bounds_passed": true,
+      "max_extra_rf": 3,
+      "max_clear_attempts": 2,
+      "fallback_counts": {
+        "active_rf_away_from_retained_center": 20
+      },
+      "actions_sha256": "3eeb305b6b39ba28385e0b8fb05d5e5b9c8a9c3e1b333e1422eb99d97235da4d",
+      "distribution": "uniform"
+    },
+    {
+      "seed": 8293112,
+      "error_model": "smooth",
+      "case_sha256": "010c5cef67bb377c6589ff6349815752e1266f6284c3c74ac6b9ebace85c8794",
+      "source_count": 11,
+      "completed": true,
+      "status": "completed",
+      "stop_reason": "all_channels_resolved",
+      "cleared_count": 11,
+      "virtual_time_s": 2899.899587,
+      "costs_s": {
+        "movement": 2160.899585135781,
+        "measurement": 565.0,
+        "channel_switch": 104.0,
+        "clear_success": 55.0,
+        "clear_failed": 15.0
+      },
+      "counts": {
+        "measure": 113,
+        "channel_switch": 104,
+        "no_signal": 83,
+        "direction": 30,
+        "clear": 16,
+        "clear_failed": 5,
+        "clear_success": 11
+      },
+      "rounding_residual_s": 1.864219029812375e-06,
+      "controller_wall_s": 1.8882402000017464,
+      "program_runtime_s_local": 1.888207899988629,
+      "audits": {
+        "physical": true,
+        "circle": true,
+        "short_clear": true,
+        "optical": true,
+        "active": true
+      },
+      "audit_errors": {},
+      "default_action_bounds_passed": true,
+      "max_extra_rf": 3,
+      "max_clear_attempts": 4,
+      "fallback_counts": {
+        "active_rf_away_from_retained_center": 19
+      },
+      "actions_sha256": "b31d88e5db95a8f91234ab6ec31a69181b0de74760e0d85eec7c1f3cf02a8e1d",
+      "distribution": "uniform"
+    },
+    {
+      "seed": 8293113,
+      "error_model": "smooth",
+      "case_sha256": "b148003006ac244cf222a75678bdf7a7f76faae8e89f674e528d83039d4053da",
+      "source_count": 12,
+      "completed": true,
+      "status": "completed",
+      "stop_reason": "all_channels_resolved",
+      "cleared_count": 12,
+      "virtual_time_s": 3163.92019,
+      "costs_s": {
+        "movement": 2457.920186549389,
+        "measurement": 535.0,
+        "channel_switch": 99.0,
+        "clear_success": 60.0,
+        "clear_failed": 12.0
+      },
+      "counts": {
+        "measure": 107,
+        "channel_switch": 99,
+        "no_signal": 73,
+        "direction": 34,
+        "clear": 16,
+        "clear_success": 12,
+        "clear_failed": 4
+      },
+      "rounding_residual_s": 3.450610620348016e-06,
+      "controller_wall_s": 1.9202456999919377,
+      "program_runtime_s_local": 1.9202138000109699,
+      "audits": {
+        "physical": true,
+        "circle": true,
+        "short_clear": true,
+        "optical": true,
+        "active": true
+      },
+      "audit_errors": {},
+      "default_action_bounds_passed": true,
+      "max_extra_rf": 3,
+      "max_clear_attempts": 3,
+      "fallback_counts": {
+        "active_rf_away_from_retained_center": 23
+      },
+      "actions_sha256": "cea0b2a45ee076e2bdd49e940ea119d5d4e8c3de5ed0460f7d99390d12719724",
+      "distribution": "uniform"
+    },
+    {
+      "seed": 8293114,
+      "error_model": "smooth",
+      "case_sha256": "99d068b85bc1d0efa5345ff1ea8891f7b888c7538b4109803f11cdb1ab6ab7e9",
+      "source_count": 13,
+      "completed": true,
+      "status": "completed",
+      "stop_reason": "all_channels_resolved",
+      "cleared_count": 13,
+      "virtual_time_s": 2988.549572,
+      "costs_s": {
+        "movement": 2302.5495720776075,
+        "measurement": 515.0,
+        "channel_switch": 94.0,
+        "clear_success": 65.0,
+        "clear_failed": 12.0
+      },
+      "counts": {
+        "measure": 103,
+        "channel_switch": 94,
+        "direction": 36,
+        "no_signal": 67,
+        "clear": 17,
+        "clear_success": 13,
+        "clear_failed": 4
+      },
+      "rounding_residual_s": -7.760763764963485e-08,
+      "controller_wall_s": 1.790981300000567,
+      "program_runtime_s_local": 1.7909492999897338,
+      "audits": {
+        "physical": true,
+        "circle": true,
+        "short_clear": true,
+        "optical": true,
+        "active": true
+      },
+      "audit_errors": {},
+      "default_action_bounds_passed": true,
+      "max_extra_rf": 3,
+      "max_clear_attempts": 2,
+      "fallback_counts": {
+        "active_rf_away_from_retained_center": 23
+      },
+      "actions_sha256": "9da3513a0de7c79f0f35b327e8579ca487cb1439ff30478392aa25831f0f2e1c",
+      "distribution": "uniform"
+    },
+    {
+      "seed": 8293115,
+      "error_model": "smooth",
+      "case_sha256": "8d7899e35a79f1e3b027af7e92d2c9c011c484fec9896a3ded1b29f112ac2178",
+      "source_count": 15,
+      "completed": true,
+      "status": "completed",
+      "stop_reason": "all_channels_resolved",
+      "cleared_count": 15,
+      "virtual_time_s": 3245.989426,
+      "costs_s": {
+        "movement": 2557.989427295619,
+        "measurement": 505.0,
+        "channel_switch": 93.0,
+        "clear_success": 75.0,
+        "clear_failed": 15.0
+      },
+      "counts": {
+        "measure": 101,
+        "channel_switch": 93,
+        "no_signal": 57,
+        "direction": 44,
+        "clear": 20,
+        "clear_failed": 5,
+        "clear_success": 15
+      },
+      "rounding_residual_s": -1.2956188584212214e-06,
+      "controller_wall_s": 2.1233446999976877,
+      "program_runtime_s_local": 2.1233080999809317,
+      "audits": {
+        "physical": true,
+        "circle": true,
+        "short_clear": true,
+        "optical": true,
+        "active": true
+      },
+      "audit_errors": {},
+      "default_action_bounds_passed": true,
+      "max_extra_rf": 4,
+      "max_clear_attempts": 2,
+      "fallback_counts": {
+        "active_rf_away_from_retained_center": 30
+      },
+      "actions_sha256": "4325d8acecb479adec20f7275bd408916596ef6cea1feee5174e547687ab7a68",
+      "distribution": "uniform"
+    },
+    {
+      "seed": 8293116,
+      "error_model": "hashed",
+      "case_sha256": "8a0f73239e6b4df5d9c034e76c97733612088be98625fab56c776a1b8b304e75",
+      "source_count": 10,
+      "completed": true,
+      "status": "completed",
+      "stop_reason": "all_channels_resolved",
+      "cleared_count": 10,
+      "virtual_time_s": 3006.096703,
+      "costs_s": {
+        "movement": 2285.0967039365814,
+        "measurement": 555.0,
+        "channel_switch": 107.0,
+        "clear_success": 50.0,
+        "clear_failed": 9.0
+      },
+      "counts": {
+        "measure": 111,
+        "channel_switch": 107,
+        "no_signal": 87,
+        "direction": 24,
+        "clear": 13,
+        "clear_failed": 3,
+        "clear_success": 10
+      },
+      "rounding_residual_s": -9.365812729811296e-07,
+      "controller_wall_s": 1.5146109999914188,
+      "program_runtime_s_local": 1.5145808999950532,
+      "audits": {
+        "physical": true,
+        "circle": true,
+        "short_clear": true,
+        "optical": true,
+        "active": true
+      },
+      "audit_errors": {},
+      "default_action_bounds_passed": true,
+      "max_extra_rf": 2,
+      "max_clear_attempts": 2,
+      "fallback_counts": {
+        "active_rf_away_from_retained_center": 15
+      },
+      "actions_sha256": "6312c126fa906e32a03d0d40a1144363dc3daafb017ea52f78fadf74b3761d58",
+      "distribution": "uniform"
+    },
+    {
+      "seed": 8293117,
+      "error_model": "hashed",
+      "case_sha256": "9c7fa25d312eb1efdb74e2d7164d9d04320ee3ff3be0f81e94537e0a6a1d077a",
+      "source_count": 11,
+      "completed": true,
+      "status": "completed",
+      "stop_reason": "all_channels_resolved",
+      "cleared_count": 11,
+      "virtual_time_s": 2808.247544,
+      "costs_s": {
+        "movement": 2077.2475425823854,
+        "measurement": 560.0,
+        "channel_switch": 104.0,
+        "clear_success": 55.0,
+        "clear_failed": 12.0
+      },
+      "counts": {
+        "measure": 112,
+        "channel_switch": 104,
+        "no_signal": 81,
+        "direction": 31,
+        "clear": 15,
+        "clear_success": 11,
+        "clear_failed": 4
+      },
+      "rounding_residual_s": 1.417614384990884e-06,
+      "controller_wall_s": 1.682503199990606,
+      "program_runtime_s_local": 1.6824687999906018,
+      "audits": {
+        "physical": true,
+        "circle": true,
+        "short_clear": true,
+        "optical": true,
+        "active": true
+      },
+      "audit_errors": {},
+      "default_action_bounds_passed": true,
+      "max_extra_rf": 3,
+      "max_clear_attempts": 2,
+      "fallback_counts": {
+        "active_rf_away_from_retained_center": 20
+      },
+      "actions_sha256": "ebbc66e76079193259a80bd1d5101c63d2cef7e527c26fe1df6d1e37a39021a9",
+      "distribution": "uniform"
+    },
+    {
+      "seed": 8293118,
+      "error_model": "hashed",
+      "case_sha256": "1c24ad5e45ead9ea7844cbc79bbfd57f86c28d6f73c73652942604737e244a11",
+      "source_count": 11,
+      "completed": true,
+      "status": "completed",
+      "stop_reason": "all_channels_resolved",
+      "cleared_count": 11,
+      "virtual_time_s": 2732.895302,
+      "costs_s": {
+        "movement": 2001.895300362096,
+        "measurement": 565.0,
+        "channel_switch": 105.0,
+        "clear_success": 55.0,
+        "clear_failed": 6.0
+      },
+      "counts": {
+        "measure": 113,
+        "channel_switch": 105,
+        "no_signal": 84,
+        "direction": 29,
+        "clear": 13,
+        "clear_success": 11,
+        "clear_failed": 2
+      },
+      "rounding_residual_s": 1.6379040062020067e-06,
+      "controller_wall_s": 1.77626159999636,
+      "program_runtime_s_local": 1.776225899986457,
+      "audits": {
+        "physical": true,
+        "circle": true,
+        "short_clear": true,
+        "optical": true,
+        "active": true
+      },
+      "audit_errors": {},
+      "default_action_bounds_passed": true,
+      "max_extra_rf": 3,
+      "max_clear_attempts": 2,
+      "fallback_counts": {
+        "active_rf_away_from_retained_center": 18
+      },
+      "actions_sha256": "4a469ea1f0daf6aab1c47700fefad0e9ecffbc2f2d3800900ddbb84308be5130",
+      "distribution": "uniform"
+    },
+    {
+      "seed": 8293119,
+      "error_model": "hashed",
+      "case_sha256": "8e4c9b71b16aec2f036ad872d2dc55ddf99a3fe9f7d5743311beca54709f4ed7",
+      "source_count": 14,
+      "completed": true,
+      "status": "completed",
+      "stop_reason": "all_channels_resolved",
+      "cleared_count": 14,
+      "virtual_time_s": 3148.552394,
+      "costs_s": {
+        "movement": 2452.55239529878,
+        "measurement": 500.0,
+        "channel_switch": 96.0,
+        "clear_success": 70.0,
+        "clear_failed": 30.0
+      },
+      "counts": {
+        "measure": 100,
+        "channel_switch": 96,
+        "direction": 35,
+        "no_signal": 65,
+        "clear": 24,
+        "clear_failed": 10,
+        "clear_success": 14
+      },
+      "rounding_residual_s": -1.298780262004584e-06,
+      "controller_wall_s": 1.8378146999748424,
+      "program_runtime_s_local": 1.8377789999940433,
+      "audits": {
+        "physical": true,
+        "circle": true,
+        "short_clear": true,
+        "optical": true,
+        "active": true
+      },
+      "audit_errors": {},
+      "default_action_bounds_passed": true,
+      "max_extra_rf": 2,
+      "max_clear_attempts": 6,
+      "fallback_counts": {
+        "active_rf_away_from_retained_center": 21
+      },
+      "actions_sha256": "6c5335456a221ac10dbdd190a7c4b9987f5fe28810fad0dcba0f289a1da8c5fe",
+      "distribution": "uniform"
+    }
+  ],
+  "portable_support_single_case_check": {
+    "seed": 8293100,
+    "virtual_time_s": 2487.654185,
+    "actions_sha256": "238580b3c632fd60c3acff62aec329789fcff0e68cbff3fb8de30a12ea150dba",
+    "all_audits_passed": true,
+    "same_as_saved_execution": true
+  },
+  "discovery_geometry": {
+    "scope": "Exact-circle formulas and full-vertex checks of the current outer-polygon responsibility regions; no case execution.",
+    "target_radius_m": 1800.0,
+    "reception_radius_lower_m": 1000.0,
+    "ring_radius_m": 1130.0,
+    "reference_stations_m": [
+      [
+        0.0,
+        0.0
+      ],
+      [
+        1130.0,
+        0.0
+      ],
+      [
+        565.0000000000001,
+        978.6087062764157
+      ],
+      [
+        -564.9999999999998,
+        978.6087062764158
+      ],
+      [
+        -1130.0,
+        1.3838508830365092e-13
+      ],
+      [
+        -565.0000000000005,
+        -978.6087062764154
+      ],
+      [
+        565.0000000000001,
+        -978.6087062764157
+      ]
+    ],
+    "source_domain_sides": 64,
+    "station_distance_added_margin_m": 1e-06,
+    "station_distance_upper_definition": "max_computed_vertex_distance_m + station_distance_added_margin_m",
+    "continuous_annulus_radius_interval_m": [
+      1000.0,
+      1800.0
+    ],
+    "continuous_nearest_outer_station_angle_bound_deg": 30.0,
+    "continuous_annulus_endpoint_bounds": [
+      {
+        "source_radius_m": 1000.0,
+        "distance_upper_m": 565.4047996322356
+      },
+      {
+        "source_radius_m": 1800.0,
+        "distance_upper_m": 996.9496764656195
+      }
+    ],
+    "continuous_annulus_distance_upper_m": 996.9496764656195,
+    "continuous_feasible_ring_radius_interval_m": [
+      1122.955832457922,
+      1732.0508075688772
+    ],
+    "continuous_interval_note": "Closed interval for the exact circle and non-strict reception inequality; numerical outer regions require a separate strict check.",
+    "regions": [
+      {
+        "region_index": 0,
+        "reference_station_m": [
+          0.0,
+          0.0
+        ],
+        "vertex_count": 6,
+        "max_computed_vertex_distance_m": 652.4058043228413,
+        "station_distance_upper_m": 652.4058053228413,
+        "reception_margin_m": 347.5941946771587
+      },
+      {
+        "region_index": 1,
+        "reference_station_m": [
+          1130.0,
+          0.0
+        ],
+        "vertex_count": 15,
+        "max_computed_vertex_distance_m": 997.1482337792887,
+        "station_distance_upper_m": 997.1482347792887,
+        "reception_margin_m": 2.851765220711286
+      },
+      {
+        "region_index": 2,
+        "reference_station_m": [
+          565.0000000000001,
+          978.6087062764157
+        ],
+        "vertex_count": 15,
+        "max_computed_vertex_distance_m": 998.7389609124658,
+        "station_distance_upper_m": 998.7389619124658,
+        "reception_margin_m": 1.261038087534189
+      },
+      {
+        "region_index": 3,
+        "reference_station_m": [
+          -564.9999999999998,
+          978.6087062764158
+        ],
+        "vertex_count": 15,
+        "max_computed_vertex_distance_m": 998.7389609124657,
+        "station_distance_upper_m": 998.7389619124657,
+        "reception_margin_m": 1.2610380875343026
+      },
+      {
+        "region_index": 4,
+        "reference_station_m": [
+          -1130.0,
+          1.3838508830365092e-13
+        ],
+        "vertex_count": 15,
+        "max_computed_vertex_distance_m": 997.1482337792891,
+        "station_distance_upper_m": 997.148234779289,
+        "reception_margin_m": 2.851765220710945
+      },
+      {
+        "region_index": 5,
+        "reference_station_m": [
+          -565.0000000000005,
+          -978.6087062764154
+        ],
+        "vertex_count": 15,
+        "max_computed_vertex_distance_m": 998.738960912466,
+        "station_distance_upper_m": 998.738961912466,
+        "reception_margin_m": 1.2610380875339615
+      },
+      {
+        "region_index": 6,
+        "reference_station_m": [
+          565.0000000000001,
+          -978.6087062764157
+        ],
+        "vertex_count": 15,
+        "max_computed_vertex_distance_m": 998.738960912466,
+        "station_distance_upper_m": 998.738961912466,
+        "reception_margin_m": 1.2610380875339615
+      }
+    ],
+    "max_computed_vertex_distance_m": 998.738960912466,
+    "max_station_distance_upper_m": 998.738961912466,
+    "minimum_reception_margin_m": 1.2610380875339615,
+    "all_regions_strictly_covered": true,
+    "numerical_scope": "Double-precision construction with outward geometry margins and complete vertex checks; no interval-arithmetic rounding proof."
+  }
+}

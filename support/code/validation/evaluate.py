@@ -827,9 +827,9 @@ def main(argv=None):
     )
     try:
         references = reference_rows(args.problem, args.batch, seed)
-    except ValueError:
+    except ValueError as exc:
         if seed is None or args.batch is not None:
-            raise
+            parser.error(str(exc))
         references = [dict(seed=seed, distribution="uniform" if args.problem == 3 else "mixed_random",
                            error_model="smooth")]
     rows = []

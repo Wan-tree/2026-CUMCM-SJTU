@@ -1,0 +1,45 @@
+{
+  "schema_version": "1.1",
+  "project": {"id": "cumcm-b-local100", "title": "无线电干扰源的快速自动定位与清除策略研究", "archetype": "computational", "study_designs": ["simulation", "paired-version-benchmark", "geometric-proof"], "lifecycle_stage": "revision", "review_maturity": "data-update", "target_venue": "CUMCM 2026", "active_release": "working"},
+  "artifacts": [
+    {"id": "main", "path": "main.tex", "role": "main_manuscript", "status": "ACTIVE", "required_for_release": true},
+    {"id": "summary", "path": "support/results/summary.json", "role": "analysis_output", "status": "ACTIVE", "required_for_release": true},
+    {"id": "ai-use", "path": "commons/tool_usage.tex", "role": "companion", "status": "ACTIVE", "required_for_release": true}
+  ],
+  "authority_sources": [
+    {"id": "q3-input", "kind": "user-provided-benchmark", "path_or_reference": "support/data/q3_cases.json", "scope": ["q3-local-results"], "status": "VERIFIED", "last_verified": "2026-09-13", "sha256": "e2e57d68611306d8d74e659aedd83bf279488a6183a85b1f403308c97fe2ca6a"},
+    {"id": "q4-input", "kind": "user-provided-benchmark", "path_or_reference": "support/data/q4_cases.json", "scope": ["q4-local-results"], "status": "VERIFIED", "last_verified": "2026-09-13", "sha256": "d52ec2adfa079ca54f71099688724dca369b56460c53f2ef70636b1563defd0d"},
+    {"id": "formal", "kind": "official-statistics", "path_or_reference": "support/results/formal_results.csv", "scope": ["formal-results"], "status": "VERIFIED", "last_verified": "2026-09-13"}
+  ],
+  "contract": {"gap": "更新本地执行证据而非改动算法", "task": "以每问100组配对结果替换旧本地样本，同步统计、配图、正文和支持说明", "outcomes": ["full-clearance", "virtual-time", "paired-version-difference"], "questions": [{"id": "Q3", "text": "全向源策略的本地完成与费用表现", "lock": "SEMANTIC"}, {"id": "Q4", "text": "混合源策略的本地完成与费用表现", "lock": "SEMANTIC"}], "contribution": "现行策略的本地配对证据", "nonclaims": ["不是新正式成绩", "不是组件消融", "不是全局最优保证", "不是原场景重放"]},
+  "semantic_locks": [{"id": "official-denominator", "kind": "SEMANTIC", "canonical": "正式统计未披露场景总源数，不推断正式清除率"}],
+  "terminology": [{"id": "time", "preferred": "虚拟时间"}, {"id": "replication-unit", "preferred": "组配对场景"}, {"id": "scope", "preferred": "本地合成"}],
+  "style_profile": {"language_variant": "zh-CN", "protected_terms": ["虚拟时间", "清除", "配对"], "discouraged_phrases": ["充分验证了", "普遍优于", "全面证明了"], "allowed_repetitions": ["技术术语与指标名"], "sentence_opening_words": 4, "phrase_words": 5, "phrase_min_occurrences": 3},
+  "facts": [],
+  "alignment": [
+    {"question_id": "Q3", "method": "基线v5与输入候选版逐场景比较", "evidence": "100组成对成绩及计费字段", "result": "1303源全清除，累计时间降低3.59656%", "interpretation": "本批全版本收益", "limitation": "几何审计状态沿用输入；未重跑，非消融", "contribution": "本地执行证据", "status": "COMPLETE"},
+    {"question_id": "Q4", "method": "基线v6.1与候选v7逐场景比较", "evidence": "100组成对成绩及计费字段", "result": "1331源全清除，累计时间降低9.07719%", "interpretation": "本批全版本收益", "limitation": "场景与误差类型成组设置；非重复运行或消融", "contribution": "本地执行证据", "status": "COMPLETE"}
+  ],
+  "dimensions": [],
+  "decisions": [{"id": "B-data-update", "class": "B", "decision": "重新打开结果、解释、图表、摘要、结论及伴随文件一致性检查；保持数学方法、正式成绩不变"}],
+  "issues": [{"id": "pre-existing-release-issues", "severity": "S2", "status": "OPEN", "evidence_status": "CONFIRMED", "description": "本次为证据更新，不等于解决docs/main_全文审阅_20260913.md中的全部提交审阅问题"}],
+  "release": {
+    "status": "WORKING",
+    "candidate_artifact_ids": ["main", "summary", "ai-use"],
+    "required_checks": ["argument_structure", "evidence_scope", "scholarly_writing", "delivery_integrity", "functional_completeness"],
+    "completed_checks": ["argument_structure", "evidence_scope", "scholarly_writing", "delivery_integrity", "functional_completeness"],
+    "checked_hashes": {
+      "main": "6a54ecf0ba6bd2c2426e112623ab171adfdd1345a676b24778dbfe380f55b153",
+      "summary": "603b541503b9ac3947ddc183bc6b768d9d3811b6434a871ca3ed83ce695d294b",
+      "ai-use": "8580165e2a48ed76669b75cdcb24f7b36e355448206bd0d411b4e9501a9c6616"
+    },
+    "visual_check": "PASSED: 四张最新PDF及摘要、更新结果表、检验、结论和附录的受影响页面已检查",
+    "scope": "仅认证本次100组数据更新及跨文件一致性；不是全文最终提交批准",
+    "exact_candidate_audit": {
+      "main": "39项确定性提示经上下文复核均为LaTeX命令、数学结构、标签或正式案例编码，不改动受保护符号；新增中文段落另作人工式逻辑与证据范围核对",
+      "ai-use": "0项确定性提示",
+      "citation_check": "正文参考文献和引用范围不变；新本地结果引用用户输入，不引入外部事实或书目",
+      "delivery_check": "XeLaTeX无未定义引用和溢出警告；预检通过；正文30页、摘要1页、附录2页"
+    }
+  }
+}

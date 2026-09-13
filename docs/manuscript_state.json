@@ -1,0 +1,224 @@
+{
+  "schema_version": "1.1",
+  "project": {
+    "id": "cumcm-b-local100",
+    "title": "无线电干扰源的快速自动定位与清除策略研究",
+    "archetype": "computational",
+    "study_designs": [
+      "simulation",
+      "geometric-proof"
+    ],
+    "lifecycle_stage": "revision",
+    "review_maturity": "data-update",
+    "target_venue": "CUMCM 2026",
+    "active_release": "working"
+  },
+  "artifacts": [
+    {
+      "id": "main",
+      "path": "main.tex",
+      "role": "main_manuscript",
+      "status": "ACTIVE",
+      "required_for_release": true
+    },
+    {
+      "id": "summary",
+      "path": "support/results/summary.json",
+      "role": "analysis_output",
+      "status": "ACTIVE",
+      "required_for_release": true
+    },
+    {
+      "id": "ai-use",
+      "path": "commons/tool_usage.tex",
+      "role": "companion",
+      "status": "ACTIVE",
+      "required_for_release": true
+    }
+  ],
+  "authority_sources": [
+    {
+      "id": "q3-input",
+      "kind": "user-provided-benchmark",
+      "path_or_reference": "support/data/q3_cases.json",
+      "scope": [
+        "q3-local-results"
+      ],
+      "status": "VERIFIED",
+      "last_verified": "2026-09-13",
+      "sha256": "e2e57d68611306d8d74e659aedd83bf279488a6183a85b1f403308c97fe2ca6a"
+    },
+    {
+      "id": "q4-input",
+      "kind": "user-provided-benchmark",
+      "path_or_reference": "support/data/q4_cases.json",
+      "scope": [
+        "q4-local-results"
+      ],
+      "status": "VERIFIED",
+      "last_verified": "2026-09-13",
+      "sha256": "d52ec2adfa079ca54f71099688724dca369b56460c53f2ef70636b1563defd0d"
+    },
+    {
+      "id": "formal",
+      "kind": "official-statistics",
+      "path_or_reference": "support/results/formal_results.csv",
+      "scope": [
+        "formal-results"
+      ],
+      "status": "VERIFIED",
+      "last_verified": "2026-09-13"
+    }
+  ],
+  "contract": {
+    "gap": "更新本地执行证据而非改动算法",
+    "task": "仅采用candidate字段的每问100组结果替换旧本地数据，保留原论文结构，不进行版本比较",
+    "outcomes": [
+      "full-clearance",
+      "virtual-time"
+    ],
+    "questions": [
+      {
+        "id": "Q3",
+        "text": "全向源策略的本地完成与费用表现",
+        "lock": "SEMANTIC"
+      },
+      {
+        "id": "Q4",
+        "text": "混合源策略的本地完成与费用表现",
+        "lock": "SEMANTIC"
+      }
+    ],
+    "contribution": "现行策略的本地配对证据",
+    "nonclaims": [
+      "不是新正式成绩",
+      "不是原场景重放",
+      "不进行版本比较"
+    ]
+  },
+  "semantic_locks": [
+    {
+      "id": "official-denominator",
+      "kind": "SEMANTIC",
+      "canonical": "正式统计未披露场景总源数，不推断正式清除率"
+    },
+    {
+      "id": "candidate-only-author-lock",
+      "kind": "SEMANTIC",
+      "canonical": "输入candidate版为论文算法，本地统计仅使用该版每问100组数据"
+    }
+  ],
+  "terminology": [
+    {
+      "id": "time",
+      "preferred": "虚拟时间"
+    },
+    {
+      "id": "replication-unit",
+      "preferred": "组配对场景"
+    },
+    {
+      "id": "scope",
+      "preferred": "本地合成"
+    }
+  ],
+  "style_profile": {
+    "language_variant": "zh-CN",
+    "protected_terms": [
+      "虚拟时间",
+      "清除",
+      "配对"
+    ],
+    "discouraged_phrases": [
+      "充分验证了",
+      "普遍优于",
+      "全面证明了"
+    ],
+    "allowed_repetitions": [
+      "技术术语与指标名"
+    ],
+    "sentence_opening_words": 4,
+    "phrase_words": 5,
+    "phrase_min_occurrences": 3
+  },
+  "facts": [],
+  "alignment": [
+    {
+      "question_id": "Q3",
+      "method": "汇总论文算法的100组本地结果",
+      "evidence": "用户输入candidate字段",
+      "result": "1303源全部清除，236.767秒/源",
+      "interpretation": "本地执行表现",
+      "limitation": "有限案例不替代几何证明，未重跑原场景",
+      "contribution": "执行证据",
+      "status": "COMPLETE"
+    },
+    {
+      "question_id": "Q4",
+      "method": "汇总论文算法的100组本地结果",
+      "evidence": "用户输入candidate字段",
+      "result": "1331源全部清除，447.018秒/源",
+      "interpretation": "本地执行表现",
+      "limitation": "有限案例不替代全朝向连续证明，未重跑原场景",
+      "contribution": "执行证据",
+      "status": "COMPLETE"
+    }
+  ],
+  "dimensions": [],
+  "decisions": [
+    {
+      "id": "B-data-update",
+      "class": "B",
+      "decision": "重新打开结果、解释、图表、摘要、结论及伴随文件一致性检查；保持数学方法、正式成绩不变"
+    },
+    {
+      "id": "author-scope-correction",
+      "class": "A",
+      "decision": "用户明确撤销版本比较；仅更新论文算法的100组本地成绩、原关系图、相关数字和附录文件清单。配对输出移至历史备份。"
+    }
+  ],
+  "issues": [
+    {
+      "id": "pre-existing-release-issues",
+      "severity": "S2",
+      "status": "OPEN",
+      "evidence_status": "CONFIRMED",
+      "description": "本次为证据更新，不等于解决docs/main_全文审阅_20260913.md中的全部提交审阅问题"
+    }
+  ],
+  "release": {
+    "status": "WORKING",
+    "candidate_artifact_ids": [
+      "main",
+      "summary",
+      "ai-use"
+    ],
+    "required_checks": [
+      "argument_structure",
+      "evidence_scope",
+      "scholarly_writing",
+      "delivery_integrity",
+      "functional_completeness"
+    ],
+    "completed_checks": [
+      "argument_structure",
+      "evidence_scope",
+      "scholarly_writing",
+      "delivery_integrity",
+      "functional_completeness"
+    ],
+    "checked_hashes": {
+      "main": "04970ae4564c0cf0ef6df74cbde0e954eaa71cf99ad4b1522a3f1eafaf1b9908",
+      "summary": "fd1de05313721a9139a41929dce2b3824376abf4564223931a2face96bb11f86",
+      "ai-use": "2b4b9eefd50e919f3fd2465689d97d53c12d2060175fdd2371189cd81406ba8b"
+    },
+    "visual_check": "PASSED: 更新摘要、两问本地结果、两张原关系图、检验与结论页面及AI说明均已渲染检查",
+    "scope": "用户限定的candidate-only本地数据替换；不认证全文投稿就绪",
+    "exact_candidate_audit": {
+      "main": "39项提示为LaTeX结构、数学命令、标签与正式案例编码，经上下文核对保留；新增段落逐项核对事实、术语、引用及相邻衔接",
+      "ai-use": "0项提示",
+      "dependency_check": "删除原始输入其他版本结果字段后，全部采用统计值不变",
+      "delivery": "正文29页、摘要1页、附录2页；预检通过；六份正式日志不变"
+    }
+  }
+}

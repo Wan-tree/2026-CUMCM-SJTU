@@ -1,0 +1,79 @@
+{
+  "scope": "paper_algorithm_all100_local_not_official",
+  "figures": [
+    {
+      "file": "figures/q3_source_time.pdf",
+      "sha256": "fb0fd596689d915923b53a60b4bff2f2268fdd8e0c1fb674a92a6300efc38ad2",
+      "problem": 3,
+      "input_file": "data/q3_cases.json",
+      "input_sha256": "e2e57d68611306d8d74e659aedd83bf279488a6183a85b1f403308c97fe2ca6a",
+      "cases": 100,
+      "exclusions": [],
+      "supplementary_values": [],
+      "size_mm": [
+        78,
+        57
+      ],
+      "matplotlib_version": "3.10.0",
+      "font": "AR PL SungtiL GB",
+      "source_count_groups": {
+        "10": 12,
+        "11": 11,
+        "12": 18,
+        "13": 19,
+        "14": 14,
+        "15": 13,
+        "16": 13
+      },
+      "source_field": "candidate",
+      "tested_version_sha256": "d3216facac6126e332eeb5a5276df06a2527bf244d498c8455ab833cbe1887d5",
+      "transformation": "all100 candidate time_s/source_count; unweighted arithmetic mean within each source count; raw points; no regression, jitter or CI",
+      "group_means_s": {
+        "10": 308.180789875,
+        "11": 289.76035959504134,
+        "12": 257.3167422685185,
+        "13": 225.51316900404856,
+        "14": 214.04098961734692,
+        "15": 223.6181738871795,
+        "16": 190.50454035096152
+      }
+    },
+    {
+      "file": "figures/q4_source_time.pdf",
+      "sha256": "1990e69ed347085d562044f44e3257cdd2cec64ba132c9f0b4fd07409791f5ef",
+      "problem": 4,
+      "input_file": "data/q4_cases.json",
+      "input_sha256": "d52ec2adfa079ca54f71099688724dca369b56460c53f2ef70636b1563defd0d",
+      "cases": 100,
+      "exclusions": [],
+      "supplementary_values": [],
+      "size_mm": [
+        78,
+        57
+      ],
+      "matplotlib_version": "3.10.0",
+      "font": "AR PL SungtiL GB",
+      "source_count_groups": {
+        "10": 10,
+        "11": 20,
+        "12": 11,
+        "13": 13,
+        "14": 8,
+        "15": 10,
+        "16": 28
+      },
+      "source_field": "candidate",
+      "tested_version_sha256": "631f17f86698cb6ddab2c8d4c7a8f71b68e4f104b5fd04bd04507eec58f25b71",
+      "transformation": "all100 candidate time_s/source_count; unweighted arithmetic mean within each source count; raw points; no regression, jitter or CI",
+      "group_means_s": {
+        "10": 580.55529935,
+        "11": 526.8664117909091,
+        "12": 483.19698124999996,
+        "13": 449.82589434911245,
+        "14": 409.96727992857143,
+        "15": 388.98387018666665,
+        "16": 394.97388586160713
+      }
+    }
+  ]
+}
