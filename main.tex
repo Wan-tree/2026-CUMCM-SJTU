@@ -325,8 +325,9 @@ D(P)=\max_{1\le j,k\le m}
 
 \textbf{求解多边形区域直径：}在求得多边形顶点后，只需比较所有顶点对的欧氏距离。直接枚举的时间复杂度为 \(O(m^2)\)；若顶点已按边界顺序排列，则可采用旋转卡壳算法将复杂度降至 \(O(m)\)。
 
-\subsubsection{直径圆域覆盖的判据}
-半平面是闭凸集，凸集的交集仍为凸集\cite{boyd2004}，$P$为$2n$个半平面的交集，因此$P$为闭凸多面集。
+\subsubsection{直径圆域覆盖的判断}
+
+\textbf{等价关系分析：}半平面是闭凸集，凸集的交集仍为凸集\cite{boyd2004}，$P$为$2n$个半平面的交集，因此$P$为闭凸多面集。
 题目中的“圆覆盖”理解为包含圆周及内部的闭圆域。设$\bm{a},\bm{b}$为任意一对直径端点，$\bm{c}=(\bm{a}+\bm{b})/2$。若半径为$D/2$、中心为$\bm{o}$的圆域覆盖$P$，由中线公式
 \begin{equation}
  \|\bm{a}-\bm{o}\|_2^2+\|\bm{b}-\bm{o}\|_2^2
@@ -342,32 +343,45 @@ D(P)=\max_{1\le j,k\le m}
 \end{equation}
 等价于各顶点满足$(\bm{v}_j-\bm{a})^{\mathsf T}(\bm{v}_j-\bm{b})\leq0$。
 
-覆盖条件并非总能成立。例如边长为$\ell$的等边三角形直径为$\ell$，以任一边为直径的圆域半径为$\ell/2$，而第三个顶点到该边中点的距离为$\sqrt{3}\ell/2>\ell/2$。为了脱离纯理论分析，我们在结合题设约束的前提下，模拟生成多组若干测试点和固定干扰源测试：
 
-\begin{figure}[htbp]
-  \centering
+\textbf{计算结果与反例：}采用满足题设的几何算例。两次正交观测取为$(-500,0,0^\circ)$与$(0,-500,90^\circ)$。令$t=\tan1^\circ$，区域满足$|y|\le t(x+500)$、$|x|\le t(y+500)$。求交得到4个顶点，直径为24.6927米，直径圆心为$(0.152386,0.152386)$，覆盖半径为12.3464米，本例满足覆盖条件。
 
-  \begin{subfigure}[t]{0.48\textwidth}
-    \centering
-    \includegraphics[width=\linewidth]
-      {figs/01_测点数量与直径圆覆盖率.pdf}
-    \caption{测点数量与直径圆覆盖率}
-    \label{fig:q1-cover-rate}
-  \end{subfigure}
-  \hfill
-  \begin{subfigure}[t]{0.50\textwidth}
-    \centering
-    \includegraphics[width=\linewidth]
-      {figs/04_代表性检测布局与定位多边形.pdf}
-    \caption{代表性检测布局与定位多边形}
-    \label{fig:q1-layout}
-  \end{subfigure}
+但是，直径圆并不总能覆盖定位区域。取三次观测
+\begin{equation}
+\begin{array}{ll}
+ \bm s_1=(-1018,0),&\theta_1=1^\circ,\\
+ \bm s_2=(518,-500\sqrt3),&\theta_2=121^\circ,\\
+ \bm s_3=(500,518\sqrt3),&\theta_3=241^\circ.
+\end{array}
+\label{eq:q1-example-input}
+\end{equation}
+其中三条误差边界沿等边三角形的有向边保留内侧，另外三条不切入三角形，交集恰为
+$\operatorname{conv}\{(-18,0),(18,0),(0,18\sqrt3)\}$。
+真实源可取$(0,6\sqrt3)$，三次误差均约为$0.4151^\circ$，源到测点的距离均约1018.0530米，取接收半径1500米即可满足全部条件。因而这一反例能够由合法观测实现。
 
-  \caption{问题一的定位区域覆盖检验结果}
-  \label{fig:q1-validation}
+该三角形的直径为36米。取底边为直径时，第三个顶点到中点的距离为$18\sqrt3=31.1769$米，大于圆半径18米，故覆盖失败。再加入观测$(0,-500,90^\circ)$，交集缩小为5个顶点的多边形，直径降为32.3755米，但仍不能被其直径圆覆盖。三组结果见\cref{tab:q1-result}和\cref{fig:q1-geometry}。
+
+\begin{table}[!htbp]
+\centering\small
+\caption{定位区域直径与圆覆盖结果（长度单位：米）}
+\label{tab:q1-result}
+\begin{tabular}{lrrrrc}
+\toprule
+观测组 & 顶点数 & $D$ & $D/2$ & $R_c$ & 直径圆覆盖\\
+\midrule
+两次正交观测 &4&24.6927&12.3464&12.3464&是\\
+三次三角形观测 &3&36.0000&18.0000&31.1769&否\\
+增加一次纵向观测 &5&32.3755&16.1877&20.3564&否\\
+\bottomrule
+\end{tabular}
+\end{table}
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=0.62\textwidth]{ai_version/figures/q1_geometry.pdf}
+\caption{三组合法观测的测点布局与定位区域}
+\label{fig:q1-geometry}
 \end{figure}
-如图\ref{fig:q1-cover-rate}所示，随着测点数量增加，
-直径圆域覆盖的比例总体呈下降趋势；图\ref{fig:q1-layout}也可以直观地说明以定位区域直径为直径的圆不一定能覆盖此定位区域。
+
 
 \subsection{问题二模型的建立与求解}
 【示例】在问题一基础上加入资源总量约束。若目标是最小化总成本，可写为
@@ -464,9 +478,9 @@ D(P)=\max_{1\le j,k\le m}
   \centering
   \includegraphics[
     width=0.96\linewidth,
-    height=0.42\textheight,
+    height=0.48\textheight,
     keepaspectratio
-  ]{figs/q3r_01_observation.pdf}
+  ]{figs/q3r_01_observation_compact.pdf}
   \caption{正负观测的联合裁切与保守外包示意}
   \label{fig:q3r-q1}
 \end{figure}
@@ -514,7 +528,7 @@ D(P)=\max_{1\le j,k\le m}
     width=0.96\linewidth,
     height=0.42\textheight,
     keepaspectratio
-  ]{figs/q3r_02_discovery.pdf}
+  ]{figs/q3r_02_discovery_landscape.pdf}
   \caption{七责任区自由停靠与频道存在性判定树}
   \label{fig:q3r-discovery}
 \end{figure}
@@ -586,7 +600,7 @@ D(P)=\max_{1\le j,k\le m}
     width=0.96\linewidth,
     height=0.42\textheight,
     keepaspectratio
-  ]{figs/q3r_03_task_cost.pdf}
+  ]{figs/q3r_03_task_cost_landscape.pdf}
   \caption{从可行域积分节点到带权任务转场费用}
   \label{fig:q3r-task-cost}
 \end{figure}
