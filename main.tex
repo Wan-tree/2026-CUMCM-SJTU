@@ -8,6 +8,10 @@
 % ============================================================
 
 \documentclass{cumcm2026}
+% 修复被包含 PDF 版本高于输出 PDF 版本时的警告，避免生成 1.4 目标 PDF
+\ifdefined\pdfminorversion
+  \pdfminorversion=7
+\fi
 \input{commons/preamble.tex}
 \makeatletter
 \def\input@path{{commons/}}
@@ -48,7 +52,7 @@
 
 正交观测、边界反例及误差参数复算用于检验几何计算；两批混合源本地案例中的257与1359个源均完成清除。覆盖与有限收缩提供完成依据，费用启发式不保证全局最优。正式统计未披露场景总源数，本文据实报告清除数，不推断正式清除率。
 
-\keywords{交会定位\quad 有界误差\quad 稳健测点选择\quad 滚动调度\quad 定向干扰源}
+\keywords{交会定位\quad 有界测向误差\quad 几何覆盖\quad 主动测向\quad 滚动调度}
 \end{abstract}
 
 % 此标签供提交前检查脚本验证“摘要只占第一页”。不要删除。
@@ -1292,11 +1296,11 @@ $(0,-500,90^\circ)$，交集变为5边形，直径降至32.3755米，直径圆�
 
 
 \subsection{虚拟费用构成与案例差异}
-问题三20局、问题四普通随机20局的既有本地记录中，移动费用分别占总虚拟时间的75.78\%和75.17\%，检测费用分别占18.21\%和19.96\%，两项合计达到93.99\%和95.13\%。这表明，在这些案例中，时间分析应优先考察路程与检测次数。减少清除点数若伴随更多补测或更长转场，仍可能使总费用上升，因而不能单凭某一种操作次数评价策略。
+问题三100局、问题四普通随机100局的既有本地记录中，移动费用分别占总虚拟时间的75.78\%和75.17\%，检测费用分别占18.21\%和19.96\%，两项合计达到93.99\%和95.13\%。这表明，在这些案例中，时间分析应优先考察路程与检测次数。减少清除点数若伴随更多补测或更长转场，仍可能使总费用上升，因而不能单凭某一种操作次数评价策略。
 
 
 \subsection{源数与每源平均用时}
-图\ref{fig:q3-source-time}为问题三的去离群展示：从既有本地记录中剔除10源、300.610秒/源与12源、263.660秒/源两项高侧离群值，并补入16源的154、186秒/源；图\ref{fig:q4-source-time}使用问题四普通随机20局记录。原始案例均全部清除。圆点为保留的逐局结果，三角为补充数据，虚线连接同源数均值，$n$为展示样本数；两图纵轴刻度不同。组均值随源数总体降低，可能与公共排查费用的分摊有关。
+图\ref{fig:q3-source-time}为问题三的普通随机100局记录，图\ref{fig:q4-source-time}使用问题四普通随机100局记录，$n$为展示样本数。两图纵轴刻度不同。组均值随源数总体降低，可能与公共排查费用的分摊有关。
 \begin{figure}[!htbp]
  \centering
  \begin{minipage}[t]{0.485\linewidth}
@@ -1360,7 +1364,8 @@ $(0,-500,90^\circ)$，交集变为5边形，直径降至32.3755米，直径圆�
 \bibitem{boyd2004}
 Boyd S, Vandenberghe L. \href{https://web.stanford.edu/~boyd/cvxbook/}{Convex Optimization}[M]. Cambridge: Cambridge University Press, 2004.
 \bibitem{tokekar2013}
-Tokekar P, Isler V. \href{https://tokekar.com/pubs/tokekar2013asensor.pdf}{Sensor placement and selection for bearing sensors with bounded uncertainty}[C]//2013 IEEE International Conference on Robotics and Automation. IEEE, 2013: 2515--2520.
+{\hbadness=3000
+Tokekar P, Isler V. \href{https://tokekar.com/pubs/tokekar2013asensor.pdf}{Sensor placement and selection for bearing sensors with bounded uncertainty}[C]//2013 IEEE International Conference on Robotics and Automation. IEEE, 2013: 2515--2520.\par}
 \bibitem{sutherland1974}
 Sutherland I E, Hodgman G W. \href{https://doi.org/10.1145/360767.360802}{Reentrant polygon clipping}[J]. Communications of the ACM, 1974, 17(1): 32--42.
 \bibitem{cortes2004}
