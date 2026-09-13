@@ -4,12 +4,23 @@
 % ------------------------------------------------------------
 % 1. 比赛写作主要修改本 main.tex；
 % 2. 图片全部放 figs/；源码和支撑材料放 support/；
-% 3. 【...】为模板占位内容，正式提交前必须全部替换或删除；
 % 4. 正式提交前运行：python tools/preflight.py
 % ============================================================
 
 \documentclass{cumcm2026}
 \input{commons/preamble.tex}
+\makeatletter
+\def\input@path{{commons/}}
+\makeatother
+\usepackage{placeins}
+
+% 复核后的重复引用结果；由本地几何结果与正式统计统一生成。
+\providecommand{\ClaimValue}[1]{\csname paperclaim#1\endcsname}
+\expandafter\def\csname paperclaimq2-upper\endcsname{110.9958}
+\expandafter\def\csname paperclaimq2-upper-rounded\endcsname{111.00}
+\expandafter\def\csname paperclaimq3-formal-average\endcsname{228.677}
+\expandafter\def\csname paperclaimq4-formal-average\endcsname{468.948}
+
 
 \title{无线电干扰源的快速自动定位与清除策略研究}
 
@@ -20,20 +31,19 @@
 % ============================================================
 \maketitle
 \begin{abstract}
+针对具有有界测向误差、未知接收半径及未知频道分布的干扰源，本文以观测相容区域为信息载体，将几何定位、下一测点选择与机器狗搜索清除统一于反馈更新过程。
 
-无线电干扰源会降低无线电频谱资源的利用效率和承载业务的可靠性，研究干扰源自动定位清除系统对于无线点频谱管理具有重要意义。本文采用
+\textbf{针对问题一：}将示向度的$\pm1^\circ$误差写成半平面约束，构造交会定位多边形，证明其直径等于顶点对距离的最大值，并给出直径圆覆盖的充要条件。由合法观测构成的等边三角形直径为36米，而其第三顶点距直径中点31.1769米，说明直径圆不一定覆盖定位区域。
 
-\textbf{针对问题一:} 将示向度的\([-1^\circ,1^\circ]\)有界误差转化为\textbf{半平面约束}，通过交会定位法构造\textbf{凸多边形}可行域；证明区域直径可由\textbf{顶点对距离的最大值}求得，并通过顶点枚举法计算；给出\textbf{直径圆域覆盖定位区域}的\textbf{充要条件}，以\textbf{可由测向约束实现的等边三角形反例}说明，以定位区域直径为直径的圆\textbf{不一定}能覆盖此定位区域。
+\textbf{针对问题二：}利用首次成功接收同时约束源位置和接收半径，构造四圆交集形式的保证接收候选域，并以最坏后验直径上界评价候选。首次在原点沿$0^\circ$测向的算例中，网格搜索选得$(840,\pm550)$米，最坏直径上界为\ClaimValue{q2-upper-rounded}米；该结果为已搜索候选中的较优解。
 
-\textbf{针对问题二:}
+\textbf{针对问题三：}构造七责任区覆盖，结合自由停靠、带权任务转场及滚动调度完成未知频道搜索。源内采用少点光学覆盖与主动测向，并保留六次圆心补测后半径降至约11.73米的完成后备。三次正式测试合计清除36个源，按累计虚拟时间与清除数计算的平均每源时间为\ClaimValue{q3-formal-average}秒。
 
-\textbf{针对问题三:}
+\textbf{针对问题四：}针对定向源阴性反馈的歧义，采用21站全朝向发现与认证测向对，在阳性及成对阴性分支下维持距离收缩，再以入口、出口和服务费用代理组织任务。三次正式测试合计清除36个源，按同一口径计算的平均每源时间为\ClaimValue{q4-formal-average}秒。
 
-\textbf{针对问题四:}
+几何包含与有限收缩支撑策略的完成性，既有两批混合源本地案例均完成全部清除。正式统计未给出场景总源数，因而不据清除数推断正式清除比例。
 
-综合来看，本文模型能够较好地描述【实际机制】，具有【结构清晰、可解释性强、求解效率高等】优点，可为【实际应用场景】提供定量决策依据。
-
-\keywords{数学建模\quad 【关键词2】\quad 【关键词3】\quad 【关键词4】}
+\keywords{交会定位\quad 有界误差\quad 稳健测点选择\quad 滚动调度\quad 定向干扰源}
 \end{abstract}
 
 % 此标签供提交前检查脚本验证“摘要只占第一页”。不要删除。
@@ -73,39 +83,27 @@
 % ============================================================
 \section{问题分析}
 
-（问题分析的重点不是重复题意，而是解释“为什么采用后面的模型”。建议从数据特征、变量关系、约束条件和求解目标四个方面展开。）
-
 \subsection{问题一分析}
-问题一的核心是将测向误差引起的位置不确定性转化为可计算的几何区域。单次有效示向度对应一个张角为$2^\circ$的闭角域，多次观测的角域交集由有限个半平面共同确定。交集非空、有界且具有内部时为凸多边形，其直径可归结为有限顶点之间的最远距离。圆域覆盖则需要额外判定：直径控制的是区域内点对的距离，而清除能力取决于所有可能位置到同一选定中心的距离，两者不能直接等同。（还需修改）
+单次有效示向度对应张角为$2^\circ$的角域，多次观测的角域交集由有限个半平面确定。交集非空、有界且具有内部时为凸多边形，其直径可归结为顶点之间的最远距离。圆域覆盖还需检验所有可能位置到同一中心的距离；区域内的最大点对距离并不能直接保证该覆盖关系。
 
 \subsection{问题二分析}
-【示例】问题二在问题一基础上新增【成本、容量、时间、风险等】约束，因此不能只追求单一指标最优。可将其转化为带约束的【单目标/多目标】优化问题，以【目标函数】为优化目标，同时满足【主要约束】。
+第二测点的选择同时受接收能力和交会几何影响。沿首次示向度移动可能保留较大距离不确定性，横向侧移虽能改善交会，却可能失去接收。首次正观测给出的接收半径下界应与位置约束共同构造候选域；在此保证接收域内，以全部合法反馈下的最坏区域直径选点，不另设误差概率分布。
 
 \subsection{问题三分析}
-【示例】问题三需要进一步考察模型在不同情景下的适用性。为此，在前述模型基础上改变【关键参数】，利用【灵敏度分析/情景模拟/蒙特卡洛方法】比较输出变化，并据此评价模型稳定性与推广能力。
+源数量和频道未知，需要先保证整个目标圆域得到充分排查，再对已发现源完成定位清除。搜索与清除共用机器狗的当前位置和测向频道，适合在任务完成后合并调度；源内则随真实反馈连续更新动作。费用优化采用有限候选与路线启发式，同时保留覆盖证明和圆心收缩后备，使预计费用的偏差不破坏完成条件。
 
 \subsection{问题四分析}
-【示例】问题三需要进一步考察模型在不同情景下的适用性。为此，在前述模型基础上改变【关键参数】，利用【灵敏度分析/情景模拟/蒙特卡洛方法】比较输出变化，并据此评价模型稳定性与推广能力。
+定向源可因机器狗位于辐射背面而返回无信号，因此问题三的距离排除规则不能直接沿用。发现阶段需要覆盖全部可能辐射朝向；定位阶段则需构造能在阳性或成对阴性反馈下均缩小距离界的测向组合。完整位置外包承担动作认证，位置、半径与朝向的有限情景承担费用预测，并据此组织搜索和源服务任务。
 
-% ============================================================
-% 三、模型假设
-% ============================================================
 \section{模型假设}
-根据题意并结合实际情况，作如下合理假设。正式论文中只保留真正服务于模型的假设。
-\begin{enumerate}[
-  label=\textbf{假设\arabic*：},
-  leftmargin=*,
-  labelsep=0.8em
-]
-  \item 题目所给数据真实可靠，除已识别异常值外不存在系统性记录错误；
-  \item 在研究时间范围内，题目未明确考虑的外部环境因素保持相对稳定；
-  \item 同一指标采用统一统计口径，不同样本之间具有可比性；
-  \item 优化模型中的所有决策变量均满足题目给出的实际可行域约束。
+模型采用题面给定的静态源与理想接口条件，并作如下计算约定。
+\begin{enumerate}[label=\textbf{假设\arabic*：},leftmargin=*,labelsep=0.8em]
+ \item 每个源的位置、所占频道、接收半径及定向源的辐射方向在一次任务中保持不变；同一位置的测向误差不通过重复检测平均消除。
+ \item 平面坐标与移动距离采用统一的欧氏度量，移动和各类操作的虚拟费用按题设分别累计，不额外引入障碍绕行或能耗模型。
+ \item 经确认的反馈满足题设距离、方向与清除规则；通信中断和几何矛盾作为异常处理，不解释为无源证据。
+ \item 测向误差仅假定有界，不另设独立性、零均值或概率分布。有限情景用于比较动作费用，不能代替对完整可行域的包含检验。
 \end{enumerate}
 
-% ============================================================
-% 四、符号说明
-% ============================================================
 \section{符号说明}
 为便于后文表述，定义主要符号如\cref{tab:symbols}所示，临时变量可在首次出现时说明。
 
@@ -145,18 +143,18 @@
   $D,\bm{c},R_c$
     & 区域直径、直径端点中点及该中心的覆盖半径
     & 米 \\
-  $q$
-    & 第二次检测点的坐标
-    & 米 \\
-  $P_2$
-    & 第二次测量后的干扰源可行域
+  $\bm p,F_1$
+    & 待选检测点、首次观测后的相容位置集合
+    & 米、-- \\
+  $\mathcal C_4,J_D$
+    & 四圆保证接收候选域、最坏后验直径
+    & --、米 \\
+  $\widehat F_j,\sigma_j,e_j$
+    & 频道$j$的位置外包、存在性状态及清除标记
     & -- \\
-  $r_*(P)$
-    & 区域 $P$ 的最小包围圆半径
-    & 米 \\
-  $r_2(P)$
-    & 区域 $P$ 的最小二圆覆盖半径
-    & 米 \\
+  $N_m,N_s,N_f,N_c$
+    & 检测、换台、光学未命中及成功清除次数
+    & 次 \\
   $R$
     & 干扰源的有效接收半径
     & 米 \\
@@ -169,23 +167,15 @@
 % ============================================================
 \section{数据与预处理}
 
-\subsection{数据来源与说明}
-【示例】题目直接给出的原始数据用于【用途】；另通过【公开数据库/政府网站/文献】获得【外部数据】用于【用途】。自行查阅并实际使用的数据应同时放入支撑材料，并在正文对应位置按科技论文规范标注引用，例如文献\cite{ref1}。若没有使用题面之外的数据，直接说明即可。
+\subsection{数据来源与用途}
+模型输入为题设参数及执行过程中取得的位置、频道与观测反馈。问题一、二使用构造的几何算例验证推导；问题三、四的正式结果来自模拟器保存的最近三次测试统计，按累计虚拟时间除以清除数复算平均时间，程序运行时间单独记录。表\ref{tab:q4r-results}另采用已有本地合成执行记录，案例真值只用于事后评价，不参与在线决策。本文未使用外部统计数据拟合源位置分布。
 
-\subsection{缺失值与异常值处理}
-【示例】首先统计各变量缺失比例。对于少量随机缺失值，采用【均值/中位数/插值】补全；对于明显异常且无法由实际机制解释的数据点，依据【3$\sigma$/箱线图/IQR/业务规则】进行识别与处理。
+\subsection{反馈编码与几何处理}
+方向、近距和无信号均是有效观测类别，不按缺失值填补。角度在计算中统一转为弧度，并以正弦、余弦构造角域，避免$0^\circ/360^\circ$跨界和竖直方向的斜率奇异。重复顶点、共线边和退化区域分别处理；检测记录与完整位置外包保留各自含义，不能以少量代表点代替区域本身。
 
-\subsection{数据标准化}
-若不同指标量纲差异较大，可采用极差标准化：
-\begin{equation}
-  z_{ij}=\frac{x_{ij}-\min_i x_{ij}}{\max_i x_{ij}-\min_i x_{ij}}.
-  \label{eq:normalization}
-\end{equation}
-经处理后，各指标处于统一尺度，便于后续模型计算与比较。
+\subsection{单位与数值余量}
+坐标和距离统一为米，时间统一为秒，各费用按题设换算后相加，无需进行极差标准化。解析推导采用误差半宽$1^\circ$；问题三、四的程序采用$1.005^\circ$并向外保留几何容差，以覆盖读数舍入和计算误差。清除与接收条件另留内侧余量，扩大不确定区域与收紧动作阈值分别处理。
 
-% ============================================================
-% 六、模型建立与求解
-% ============================================================
 \section{模型建立与求解}
 
 \subsection{问题一：交会定位区域的直径与圆域覆盖}
@@ -235,7 +225,7 @@ a_{j1}b_k-b_j a_{k1}
 =a_{j1}a_{k2}-a_{j2}a_{k1}\neq0,
 \label{eq:q1-line-det}
 \)
-表示两条边界不平行
+表示两条边界不平行。
 
 另外还需将$\bm{p}_{jk}$代入所有半平面约束进行检验即须满足
 \(
@@ -383,32 +373,144 @@ $(0,-500,90^\circ)$后，交集缩小为5个顶点的多边形，
 \end{figure}
 
 
-\subsection{问题二模型的建立与求解}
-【示例】在问题一基础上加入资源总量约束。若目标是最小化总成本，可写为
-\begin{equation}
-  \min_{\bm{x}} F(\bm{x})=\sum_{i=1}^{n} c_i x_i,
-  \quad
-  \text{s.t.}\quad
-  \begin{cases}
-    \sum_{i=1}^{n} a_i x_i \geq b,\\
-    0\leq x_i\leq u_i,\quad i=1,2,\ldots,n.
-  \end{cases}
-  \label{eq:q2-model}
-\end{equation}
-采用【线性规划/整数规划/遗传算法/粒子群算法】求解，得到最优目标值为【结果】，对应决策方案为【方案】。
+\subsection{问题二：基于保证接收域与最坏直径的第二检测点选择}
+\label{sec:question2}
 
-% 问题三章节草稿：依据当前第三问程序/run_q3.py 的 v6 默认策略。
-% 作为正文片段插入使用；依赖 amsmath、amssymb、bm、graphicx、
-% booktabs、tabularx、enumitem，现有 cumcm2026.cls 已加载这些宏包。
-% 六张图暂为占位，图稿放入对应位置后会自动替换占位框。
-% 可视化提示词另见 Q3_可视化方案与提示词.md，不包含在本文代码中。
-\providecommand{\QthreeDraftFigure}[3]{%
-  \begin{figure}[htbp]
-    \centering
-    \IfFileExists{#1}{\includegraphics[width=0.96\linewidth]{#1}}{%
-      \fbox{\parbox[c][1.25cm][c]{0.91\linewidth}{\centering\small 配图占位：#2}}}
-    \caption{#2}\label{#3}
-  \end{figure}}
+第一次示向度只将干扰源限制在狭长角域内，沿示向方向继续移动未必能有效缩小定位范围。为利用侧向交会信息，先根据首次接收事件构造第二点的候选区域，再比较各点在最不利反馈下的剩余直径。接收保证作为约束，定位效果作为目标；后续移动与清除时间由问题三统一考虑。
+
+\subsubsection{首次观测与固定接收半径的联合约束}
+设首次检测点为$\bm s$，有效示向度为$\theta_1$，全向源的位置为$\bm g$，固定接收半径为$R\in[r_{\min},r_{\max}]$，其中$r_{\min}=1000$米、$r_{\max}=1500$米。记目标圆域为$\mathcal D=B(\bm0,1800)$，$W(\bm s,\theta_1,\delta)$为问题一的闭角域，$\delta=1^\circ$。首次返回示向度意味着源距检测点超过5米且接收成功，因此
+\begin{equation}
+ \begin{aligned}
+ F_1&=\mathcal D\cap W(\bm s,\theta_1,\delta)
+ \cap\{\bm g:5<\|\bm g-\bm s\|\le r_{\max}\},\\
+ \max\{r_{\min},\|\bm g-\bm s\|\}&\le R\le r_{\max}.
+ \end{aligned}
+ \label{eq:q2-first-region}
+\end{equation}
+源位置与接收半径不能独立取值。例如，某相容位置距首次点1400米，则其接收半径必不小于1400米，不能再与1000米半径组合。
+
+要求第二点$\bm p$对全部相容的源位置与半径均能接收，等价于
+\begin{equation}
+ \mathcal C=\bigcap_{\bm g\in F_1}
+ B\bigl(\bm g,\max\{r_{\min},\|\bm g-\bm s\|\}\bigr).
+ \label{eq:q2-safe-general}
+\end{equation}
+若$\bm p\in\mathcal C$，则到任一相容源的距离均不超过其最小相容接收半径，故必能接收；反之，若违反其中一个圆约束，取该位置及其最小相容半径，便构成第二次接收失败的情形。$F_1$非空时，$\mathcal C$是包含$\bm s$的紧凸集。实际选点须排除$\bm p=\bm s$，因为题设规定同一地点的测向误差固定，原地重复检测不提供独立方向信息。
+
+\subsubsection{保证接收候选区域的四圆表示}
+为将式\eqref{eq:q2-safe-general}的无限个约束化为可计算条件，建立以首次示向度为横轴的局部坐标：
+\begin{equation}
+ \bm u=(\cos\theta_1,\sin\theta_1)^{\mathsf T},\quad
+ \bm v=(-\sin\theta_1,\cos\theta_1)^{\mathsf T},\quad
+ \bm p=\bm s+a\bm u+b\bm v.
+ \label{eq:q2-coordinate}
+\end{equation}
+记$\bm a_\pm(\rho)=\bm s+\rho(\cos(\theta_1\pm\delta),\sin(\theta_1\pm\delta))^{\mathsf T}$，取四圆交集
+\begin{equation}
+ \mathcal C_4=\bigcap_{\rho\in\{5,r_{\min}\}}
+ \left[B(\bm a_-(\rho),r_{\min})\cap B(\bm a_+(\rho),r_{\min})\right].
+ \label{eq:q2-four-disks}
+\end{equation}
+当目标圆不裁切首次环扇形时，$\mathcal C_4=\mathcal C$；发生裁切时，仍有$\mathcal C_4\subseteq\mathcal C$。因此，无论首次点位于何处，四圆交集均给出保证接收的候选区域。其局部坐标表达式为
+\begin{equation}
+ \boxed{\begin{aligned}
+ (a-5\cos\delta)^2+(|b|+5\sin\delta)^2&\le r_{\min}^2,\\
+ (a-r_{\min}\cos\delta)^2+(|b|+r_{\min}\sin\delta)^2&\le r_{\min}^2.
+ \end{aligned}}
+ \label{eq:q2-safe-explicit}
+\end{equation}
+
+\textbf{四圆表示的证明：}在局部坐标下令$\bm z=(a,b)$，候选源写为$\rho\bm u_\varphi$，其中$\bm u_\varphi=(\cos\varphi,\sin\varphi)$、$5<\rho\le r_{\max}$、$|\varphi|\le\delta$。设$m(\varphi)=\bm z^{\mathsf T}\bm u_\varphi$。由半径$r_{\min}$处的两个圆约束，$m(\pm\delta)\ge\|\bm z\|^2/(2r_{\min})\ge0$。又有
+\begin{equation}
+ \begin{gathered}
+ \bm u_\varphi=\lambda\bm u_{-\delta}+\mu\bm u_\delta,\qquad
+ \lambda=\frac{\sin(\delta-\varphi)}{\sin2\delta},\quad
+ \mu=\frac{\sin(\delta+\varphi)}{\sin2\delta},\\
+ \lambda,\mu\ge0,\qquad\lambda+\mu=\frac{\cos\varphi}{\cos\delta}\ge1.
+ \end{gathered}
+ \label{eq:q2-cone}
+\end{equation}
+因而$m(\varphi)\ge\min\{m(-\delta),m(\delta)\}$，距离平方$\|\bm z-\rho\bm u_\varphi\|^2$的角度最大值在端点取得。
+对$5\le\rho\le r_{\min}$，该距离平方关于$\rho$为凸函数，两端均不超过$r_{\min}^2$，故整段均满足接收要求。对$r_{\min}\le\rho\le r_{\max}$，有
+\begin{equation}
+ \|\bm z-\rho\bm u_\varphi\|^2-\rho^2
+ =\|\bm z\|^2-2\rho m(\varphi)
+ \le\|\bm z\|^2-2r_{\min}m(\varphi)\le0.
+ \label{eq:q2-far-branch}
+\end{equation}
+此时第二点到源的距离不超过$\rho$，而首次接收已保证$R\ge\rho$，充分性成立。未裁切时，$\rho=r_{\min},\varphi=\pm\delta$给出两个必要约束，另两个由$\rho\downarrow5$的连续极限得到。目标圆裁切只会减少相容位置，故一般情形仍保留充分性。
+
+在$\delta=1^\circ$时，式\eqref{eq:q2-safe-explicit}给出的沿向最远位置为1004.9992米，最大侧移为858.5620米。第二点可以位于源位置扇形之外；这正是形成侧向交会的空间。候选域关于示向轴对称，但目标圆裁切后的定位效果未必对称。
+
+\subsubsection{最不利反馈下的剩余直径目标}
+第二点位于$\mathcal C_4$内时，反馈为近距或示向度，对应的相容位置集合为
+\begin{align}
+ F_{\rm near}(\bm p)&=F_1\cap B(\bm p,5),\label{eq:q2-near}\\
+ F_{\rm dir}(\bm p,\gamma)&=F_1\cap W(\bm p,\gamma,\delta)
+ \cap\{\bm g:5<\|\bm g-\bm p\|\le r_{\max}\}.\label{eq:q2-update}
+\end{align}
+近距分支的直径不超过10米，且可原地清除；方向分支继续按问题一的半平面约束求交。令$\mathcal Z(\bm p)$为全部非空相容反馈，建立
+\begin{equation}
+ J_D(\bm p)=\sup_{z\in\mathcal Z(\bm p)}\operatorname{diam}F_z(\bm p),\qquad
+ \inf_{\bm p\in\mathcal C_4\setminus\{\bm s\}}J_D(\bm p).
+ \label{eq:q2-minimax}
+\end{equation}
+其中集合可能含严格距离边界，直径统一按点对距离的上确界解释。有界测向误差下的最坏区域评价可参见文献\cite{tokekar2013}；本题的四圆接收约束则由首次接收事件推导。该目标不需要假定源位置和误差的概率分布，也不预设$90^\circ$交会为最优条件：侧移同时改变交会角和接收距离，须通过完整相容区域比较。
+
+\subsubsection{空间候选枚举与连续读数的区间外包}
+圆弧不能用内接多边形替代，否则可能误删合法位置。对首次扇形采用相邻切线方向间隔不超过$0.1^\circ$的外接多边形，最大径向外扩量为$r_{\max}(\sec0.05^\circ-1)\approx0.00057116$米；再用切线半平面交入目标圆与第二点的1500米接收圆。评分时放宽两个5米排除孔，得到包含方向分支位置的多边形$P(\bm p)$，据此计算
+\begin{equation}
+ \overline J_D(\bm p)=\max\left\{10,\sup_\gamma
+ \operatorname{diam}[P(\bm p)\cap W(\bm p,\gamma,\delta)]\right\}
+ \ge J_D(\bm p).
+ \label{eq:q2-upper-proxy}
+\end{equation}
+对连续读数区间$I=[\gamma_-,\gamma_+]$，记中点为$\bar\gamma$、半宽为$\eta$，则
+\begin{equation}
+ \bigcup_{\gamma\in I}W(\bm p,\gamma,\delta)
+ \subseteq W(\bm p,\bar\gamma,\delta+\eta).
+ \label{eq:q2-angle-enclosure}
+\end{equation}
+由扩宽角域与$P(\bm p)$的交集直径，即可给出整个区间的上界，避免只检查少量读数而遗漏不利反馈。具体求解步骤如下。
+\begin{enumerate}[label=\arabic*)]
+ \item 在局部坐标生成规则网格，按式\eqref{eq:q2-safe-explicit}筛选，并保留$10^{-6}$米圆约束余量，排除首次点。
+ \item 对每个候选，以不超过$2^\circ$的初始区间覆盖可能读数；跨零角先展开，无法可靠确定单一区间时覆盖完整$360^\circ$。
+ \item 计算各区间端点、中点的直径及式\eqref{eq:q2-angle-enclosure}的上界，优先二分上界最大的区间，直到最大上界与已算读数最大值之差不超过容差，或达到20000次细分上限。
+ \item 在粗网格较优点附近加密，以所算上界$\widehat J_D$最小的点作为候选解；降低角度容差复核后，按式\eqref{eq:q2-coordinate}还原坐标并执行检测。
+\end{enumerate}
+达到细分上限时保留当前上界，不将未达到的精度声明为已达到。角度间隙只反映同一外包模型的读数离散误差，既不是空间全局最优误差，也不是统计置信区间；双精度计算仍需检验几何容差。一般首次位置必须重新加入目标圆裁剪并分别评价两侧。
+
+\subsubsection{候选点比较与定位结果}
+取首次点$(0,0)$、示向度$0^\circ$，首次环扇形完全位于目标圆内，此时四圆表示精确成立。以50米步长枚举$a,b\in[0,1000]$，得到251个合法非首点候选；在较优点两坐标方向各$\pm50$米范围内，以5米步长得到237个局部候选。两阶段的角度容差分别为0.1米和0.05米，表\ref{tab:q2-candidates}所列代表点再以0.01米容差复核。
+
+\begin{table}[!htbp]
+ \centering\small
+ \caption{保证接收域内的候选点比较（长度单位：米）}
+ \label{tab:q2-candidates}
+ \begin{tabular}{crrr}
+ \toprule
+ 局部坐标$(a,b)$ & 四圆约束余量 & 示向度直径上界 & $\widehat J_D$\\
+ \midrule
+ $(750,0)$ &254.9992&750.2284&750.2284\\
+ $(750,250)$ &214.1439&199.7272&199.7272\\
+ $(750,650)$ &11.2434&114.7087&114.7087\\
+ $(835,550)$ &4.2604&111.6701&111.6701\\
+ $(840,550)$ &0.0889&\ClaimValue{q2-upper}&\ClaimValue{q2-upper}\\
+ \bottomrule
+ \end{tabular}
+\end{table}
+四圆约束余量为$r_{\min}$减去式\eqref{eq:q2-safe-explicit}左端两项开方后的较大值，各点的近距分支上界均为10米。$(750,0)$沿首次示向轴移动，最坏定位区域仍很长；增大侧移后，交会约束明显增强。较优网格点为$(840,\pm550)$，最坏后验直径上界为\ClaimValue{q2-upper}米，四圆余量为0.0889米。其方向采样最大值与区间上界分别为110.9865米和\ClaimValue{q2-upper}米，间隙0.00925米小于复核容差。候选域及各点的比较见图\ref{fig:q2-design}。
+
+\begin{figure}[!htbp]
+ \centering
+ \includegraphics[width=0.96\linewidth]{figs/q2r_second_point.pdf}
+ \caption{保证接收候选域与第二检测点的最坏直径比较}
+ \label{fig:q2-design}
+\end{figure}
+图中几何面板使用等比例局部坐标，首次环扇形表示源可能位置，四圆交集表示机器狗可选择的第二点，二者含义不同。右侧比较采用对数坐标，展示有限候选的直径上界，而非覆盖圆半径。
+
+另取合成源$(1200,0)$、接收半径1500米，在$(840,550)$处施加允许的$+1^\circ$误差，得到第二示向度$304.20657032^\circ$。将其按式\eqref{eq:q2-update}裁入首次区域，所得四边形仍包含真源，顶点对枚举得到直径71.0049米。这是一条具体反馈后的结果；选点时的\ClaimValue{q2-upper}米上界则兼顾所有相容读数。该选点结果仅针对上述中心算例及所搜索的有限候选。
 
 \subsection{问题三：基于责任区搜索与滚动调度的全向干扰源清除}
 \label{sec:q3r}
@@ -742,7 +844,7 @@ $(0,-500,90^\circ)$后，交集缩小为5个顶点的多边形，
 
 
 \paragraph{源内反馈循环与共享检测}
-每次服务已发现源时，先利用完整区域尝试收紧包围圆，再比较当前光学覆盖与圆心后备；未选覆盖且不能单点清除时，才进入主动测点评价。测得真实方向后，将新角域、接收约束与正负耦合交入可行域；新圆通过包含关系、半径不增、剩余额度及当前位置续行费用检查后替换旧圆，随后重复上述局部决策。实际顺序如图\ref{fig:q3r-local-flow}所示。
+每次服务已发现源时，先利用完整区域尝试收紧包围圆，最小包围圆采用增量构造并复核全部顶点的包含关系\cite{welzl1991}；随后再比较当前光学覆盖与圆心后备；未选覆盖且不能单点清除时，才进入主动测点评价。测得真实方向后，将新角域、接收约束与正负耦合交入可行域；新圆通过包含关系、半径不增、剩余额度及当前位置续行费用检查后替换旧圆，随后重复上述局部决策。实际顺序如图\ref{fig:q3r-local-flow}所示。
 
 搜索停靠点及一个源清除后的终点还可用于共享检测。对未清除源，筛选与其首次测点间距至少200米、到当前包围圆心不超过1000米且未在同点测过的机会，每源共享至多两次，并保留六次圆心补测的额度。此处到圆心的距离只作机会筛选，共享检测允许返回无信号，反馈照常更新几何并保留完成后备。当前源连续服务期间不在每个中间测点切换其他频道。
 
@@ -819,10 +921,30 @@ $(0,-500,90^\circ)$后，交集缩小为5个顶点的多边形，
 \end{figure}
 
 
-% 本节为模型与算法正文。正式测试结果应另列题面要求的三次测试表，
-% 本地对照实验用于评价自由停靠、主动测向与少点覆盖的实际费用收益。
 
-\clearpage % 先排完问题三的浮动图，避免前一问的流程图进入本问正文。
+\FloatBarrier
+\subsubsection{正式测试结果}
+\label{sec:q3r-formal}
+表\ref{tab:q3r-formal}列出2026年9月12日三次正式测试的模拟器统计。平均定位清除时间按该局全部已执行行动的累计虚拟时间除以实际清除数计算，不剔除搜索与频道排查费用；程序运行时间为模拟器单独记录的现实时间。
+
+\begin{table}[!htbp]
+ \centering\small
+ \caption{问题三的三次正式测试结果}
+ \label{tab:q3r-formal}
+ \begin{tabular}{lrrr}
+  \toprule
+  测试案例编码 & 清除数 & 平均定位清除时间/秒 & 程序运行时间/秒\\
+  \midrule
+  \texttt{5EQN-D2F3-G847-BT2M} & 10 & 252.483 & 2.524\\
+  \texttt{VGBG-WSDC-WEZ6-KED4} & 15 & 179.623 & 2.953\\
+  \texttt{2TCY-RYC6-BM7N-DHB2} & 11 & 273.927 & 2.978\\
+  \bottomrule
+ \end{tabular}
+\end{table}
+
+三次测试累计虚拟时间为8232.359211秒，共清除36个源，加权平均为\ClaimValue{q3-formal-average}秒/源。正式统计未给出各局干扰源总数，故此处报告清除数，不据此推断清除比例。各案例的原名加密行为日志作为对应支撑材料保留。
+
+\FloatBarrier
 \subsection{问题四：基于全朝向发现与成对测向的混合干扰源清除}
 \label{sec:q4r}
 
@@ -1077,108 +1199,232 @@ $(0,-500,90^\circ)$后，交集缩小为5个顶点的多边形，
 %============================================================
 % 七、模型检验与敏感性分析
 % ============================================================
+\subsubsection{正式测试结果}
+\label{sec:q4r-formal}
+三次正式测试见表\ref{tab:q4r-formal}，测试日期及计时口径与表\ref{tab:q3r-formal}相同，虚拟时间和程序运行时间分别统计。
+
+\begin{table}[!htbp]
+ \centering\small
+ \caption{问题四的三次正式测试结果}
+ \label{tab:q4r-formal}
+ \begin{tabular}{lrrr}
+  \toprule
+  测试案例编码 & 清除数 & 平均定位清除时间/秒 & 程序运行时间/秒\\
+  \midrule
+  \texttt{3J83-7F9E-KNGB-UENE} & 13 & 458.091 & 2.802\\
+  \texttt{9TET-SQQC-EMVK-DC7T} & 13 & 427.123 & 3.351\\
+  \texttt{DJ2E-AW9C-YE8J-GWJ3} & 10 & 537.434 & 2.584\\
+  \bottomrule
+ \end{tabular}
+\end{table}
+
+三次累计虚拟时间为16882.124568秒，清除36个源，加权平均为\ClaimValue{q4-formal-average}秒/源。正式记录未给出总源数，不推断清除比例；原名行为日志列入支撑材料。
+
+\FloatBarrier
 \section{模型检验与敏感性分析}
 
-\subsection{模型检验}
-若模型属于预测问题，可使用 MAE、RMSE、$R^2$ 或交叉验证评价精度；若属于优化问题，可比较不同算法、不同初值下的结果；若属于机理模型，则应检查结果是否满足实际边界条件。
+\subsection{几何与完成条件检验}
+问题一的正交观测与三角形反例分别检查圆域覆盖成立和失败的分支，结果见表\ref{tab:q1-result}。问题二以独立位置、距离组合检查接收条件，并分别验证圆弧外包和连续读数区间包含关系；这些检查用于发现实现错误，不能替代四圆域证明，也不能把角度细分间隙解释为空间最优误差。
 
-以均方根误差为例：
-\begin{equation}
-  \mathrm{RMSE}=\sqrt{\frac{1}{n}\sum_{i=1}^{n}(y_i-\hat y_i)^2}.
-\end{equation}
-【示例】训练集 RMSE 为【数值】，验证集 RMSE 为【数值】，两者差异较小，模型未出现明显过拟合。
+问题三、四分别由搜索覆盖和有限收缩证明完成性，式\eqref{eq:q3r-action-bound}的操作数界与式\eqref{eq:q4r-time-bound}的虚拟时间界口径不同。表\ref{tab:q4r-results}的本地案例均完成全部清除；两问各三次正式测试分别合计清除36个源，但统计未给出总源数，不据此计算正式清除率。两类证据分别报告，不同案例批次或不同题号的时间差均不能解释为算法改进幅度。
 
-\subsection{敏感性分析}
-【示例】选取对模型影响较大的参数 $\theta$，在基准值上下 $10\%$--$20\%$ 范围内扰动并重新计算目标函数。若关键结论与最优方案基本保持不变，则说明模型对该参数不敏感、稳定性较好；反之，应进一步解释敏感原因并给出使用限制。
+\subsection{误差界与算法参数的影响}
+固定观测位置及示向度，增大误差界会放宽角域，故区域直径与最小包围圆半径均不会减小。问题二固定测点$(840,550)$，以统一0.02米角度容差复算，得到表\ref{tab:error-sensitivity}。该表只改变误差参数而未重新优化坐标；基准行与表\ref{tab:q2-candidates}的微小差异来自角度计算容差。
+\begin{table}[!htbp]
+ \centering\small
+ \caption{固定第二测点的误差参数检验}
+ \label{tab:error-sensitivity}
+ \begin{tabular}{ccccc}
+  \toprule
+  误差半宽/度 &0.5&1&1.005&1.5\\
+  \midrule
+  最坏直径上界/米&58.0049&111.0029&111.5086&159.7507\\
+  \bottomrule
+ \end{tabular}
+\end{table}
 
-% ============================================================
-% 八、模型评价与推广
-% ============================================================
+问题三的收缩系数$\kappa=1/(2\cos\delta_e)$随误差界增大而增大，所需补测次数可能增加。额外检测额度和覆盖点数则同时影响移动节省与操作开销，不能从参数增大推断时间改善；其性能须在同一案例上配对比较，分别报告完成率、各项虚拟费用及现实运行时间。
+
 \section{模型评价与推广}
 
 \subsection{模型优点}
-\begin{enumerate}
-  \item 模型结构与题目各子问题一一对应，变量和约束具有明确的实际含义；
-  \item 通过误差检验和敏感性分析验证结果稳定性，而非仅给出单次计算结果；
-  \item 求解流程可复现，参数设置、评价指标和输出结果较为清晰。
-\end{enumerate}
+模型将有界误差直接转化为位置集合，直径、包围圆及覆盖条件具有明确的几何含义。搜索覆盖、有限收缩和光学覆盖分别提供完成依据；滚动调度利用真实位置、频道和新增反馈选择合法动作，费用评分与几何认证分别承担效率优化和完成保证。
 
 \subsection{模型不足}
-\begin{enumerate}
-  \item 部分外部影响因素未被题目数据覆盖，因此模型仍依赖一定的简化假设；
-  \item 当样本量较小或数据分布发生明显变化时，模型泛化能力可能下降。
-\end{enumerate}
+有限候选与任务费用代理不能保证真实总时间的全局最优，保守外包还可能增加测向或清除次数。完成性依赖反馈正确和动作执行条件；本地案例未覆盖全部源配置，正式统计缺少场景总源数，也限制了清除比例的核算。
 
 \subsection{模型推广}
-【示例】若将【某变量】替换为其他同类指标并重新估计参数，该框架还可用于【相似应用场景】。若获得更丰富的数据，可进一步加入【空间因素/时间因素/不确定性因素】以提升实际适用性。
+若接收距离、角误差或光学清除半径变化，可重新计算发现覆盖、收缩系数与动作阈值，再沿用可行域更新和滚动调度框架。推广至障碍环境或移动源时，还需分别引入可通行路径与状态随时间演化的约束，原有直线费用和静态包含证明不能直接照搬。
 
-% ============================================================
-% 九、结论
-% ============================================================
 \section{结论}
-本文围绕题目提出的多个子问题完成了数据处理、模型建立、求解与检验。主要结论可概括为：
 \begin{enumerate}
-  \item 【问题一结论】给出最关键的数值、排序、规律或预测结果；
-  \item 【问题二结论】给出最优方案及其主要指标；
-  \item 【问题三结论】说明不同情景或参数变化下的最终建议；
-  \item 【稳健性结论】说明误差、敏感性或验证结果支持模型在什么范围内可靠。
+ \item 问题一的多边形直径由最远顶点对取得；直径圆是否覆盖区域，等价于全部顶点到直径中点的距离不超过半直径。合法角域交会可以形成不满足该条件的多边形。
+ \item 问题二在四圆保证接收域内按最坏后验直径选点；中心算例的局部网格搜索得到$(840,\pm550)$米及\ClaimValue{q2-upper-rounded}米的直径上界，不将离散结果解释为连续全局最优。
+ \item 问题三以七责任区覆盖、圆心补测与完整光学覆盖维持完成保证，采用自由停靠和滚动调度组织行动。三次正式测试合计清除36个源，加权平均虚拟时间为\ClaimValue{q3-formal-average}秒/源。
+ \item 问题四以21站全朝向发现和认证测向对处理阴性歧义。三次正式测试合计清除36个源，加权平均虚拟时间为\ClaimValue{q4-formal-average}秒/源；两批本地案例均完成全部清除，正式清除率则因缺少总源数而不予推断。
 \end{enumerate}
 
-% ============================================================
-% AI 工具使用声明：2026 官方要求放在参考文献之前，二选一
-% ============================================================
-\CumcmAINotUsed
-% 如果竞赛过程中使用了 AI：注释上一行，启用下一行，并据实填写用途；
-% 同时编译 support/AI工具使用详情.tex，生成 support/AI工具使用详情.pdf。
-% \CumcmAIUsed{【请据实填写，如语言润色、代码调试等】}
+\CumcmAIUsed{模型分析、程序与数值核验、论文文字完善和图表排版\cite{codex2026}}
 
-% ============================================================
-% 参考文献：默认保留。示例条目正式提交前全部换成真实引用。
-% ============================================================
 \begin{thebibliography}{99}
-\bibitem{ref1}
-【期刊文献格式示例】作者. 文献题名[J]. 期刊名称, 年, 卷(期): 起止页码.
-
-\bibitem{ref2}
-【图书文献格式示例】作者. 书名[M]. 出版地: 出版社, 年.
+\bibitem{boyd2004}
+Boyd S, Vandenberghe L. Convex Optimization[M]. Cambridge: Cambridge University Press, 2004.
+\bibitem{tokekar2013}
+Tokekar P, Isler V. Sensor placement and selection for bearing sensors with bounded uncertainty[C]//2013 IEEE International Conference on Robotics and Automation. IEEE, 2013: 2515--2520.
+\bibitem{welzl1991}
+Welzl E. Smallest enclosing disks (balls and ellipsoids)[C]//Maurer H, ed. New Results and New Trends in Computer Science. Lecture Notes in Computer Science, Vol. 555. Berlin: Springer, 1991: 359--370.
+\bibitem{codex2026}
+OpenAI. Codex（本轮系统标识为GPT-6）[CP]. 2026-09-13. 用于模型与程序核对、论文补写及图表排版，使用情况见支撑材料。
 \end{thebibliography}
 
-% ============================================================
-% 附录：页数不限；必须包含“支撑材料文件列表”和全部完整源程序
-% ============================================================
 \CumcmAppendix
+\section{支撑材料与复算说明}
+文件路径均相对于本项目根目录。几何计算只使用题设参数和构造算例；控制程序通过接口读取真实反馈，不读取隐藏源位置。问题一、二分别运行\texttt{python -B ai\_version/question1.py}与\texttt{python -B ai\_version/question2.py}。问题三、四分别以\texttt{run\_q3.py}和\texttt{run\_q4.py}为入口，通过命令行参数传入队号，运行方法见各程序目录的\texttt{README.md}。以下列出本论文使用的计算与结果文件，不包括模板中的回归演示程序。
 
-\section{支撑材料文件列表}
-下面列的是最终支撑材料压缩包中应出现的\textbf{实际文件}，不要只写目录名。正式参赛时请把示例文件替换为真实文件，并保证论文附录代码与支撑材料源码完全一致。
+\begin{longtable}{p{0.76\linewidth}p{0.17\linewidth}}
+\caption{实际使用的计算与结果文件}\label{tab:support-files}\\
+\toprule 文件路径 & 用途\\\midrule\endfirsthead
+\toprule 文件路径 & 用途\\\midrule\endhead
+\bottomrule\endlastfoot
+\path{ai_version/question1.py} & 几何计算\\
+\path{ai_version/question2.py} & 几何计算\\
+\texttt{\detokenize{B题/第三问程序/q3_active_measure.py}} & 全向源控制\\
+\texttt{\detokenize{B题/第三问程序/q3_clear_cover.py}} & 全向源控制\\
+\texttt{\detokenize{B题/第三问程序/q3_client.py}} & 全向源控制\\
+\texttt{\detokenize{B题/第三问程序/q3_controller.py}} & 全向源控制\\
+\texttt{\detokenize{B题/第三问程序/q3_cost_to_clear.py}} & 全向源控制\\
+\texttt{\detokenize{B题/第三问程序/q3_discovery_regions.py}} & 全向源控制\\
+\texttt{\detokenize{B题/第三问程序/q3_geometry.py}} & 全向源控制\\
+\texttt{\detokenize{B题/第三问程序/q3_performance.py}} & 全向源控制\\
+\texttt{\detokenize{B题/第三问程序/q3_range_posterior.py}} & 全向源控制\\
+\texttt{\detokenize{B题/第三问程序/q3_region_policy.py}} & 全向源控制\\
+\texttt{\detokenize{B题/第三问程序/q3_route_scenarios.py}} & 全向源控制\\
+\texttt{\detokenize{B题/第三问程序/q3_shrink.py}} & 全向源控制\\
+\texttt{\detokenize{B题/第三问程序/q3_state.py}} & 全向源控制\\
+\texttt{\detokenize{B题/第三问程序/run_q3.py}} & 全向源控制\\
+\texttt{\detokenize{B题/第四问程序/q4_clear_cover.py}} & 混合源控制\\
+\texttt{\detokenize{B题/第四问程序/q4_client.py}} & 混合源控制\\
+\texttt{\detokenize{B题/第四问程序/q4_controller.py}} & 混合源控制\\
+\texttt{\detokenize{B题/第四问程序/q4_discovery_cover.py}} & 混合源控制\\
+\texttt{\detokenize{B题/第四问程序/q4_geometry.py}} & 混合源控制\\
+\texttt{\detokenize{B题/第四问程序/q4_joint_schedule.py}} & 混合源控制\\
+\texttt{\detokenize{B题/第四问程序/q4_probe_planner.py}} & 混合源控制\\
+\texttt{\detokenize{B题/第四问程序/q4_research.py}} & 混合源控制\\
+\texttt{\detokenize{B题/第四问程序/q4_route.py}} & 混合源控制\\
+\texttt{\detokenize{B题/第四问程序/q4_shrink.py}} & 混合源控制\\
+\texttt{\detokenize{B题/第四问程序/q4_single_voi.py}} & 混合源控制\\
+\texttt{\detokenize{B题/第四问程序/q4_state.py}} & 混合源控制\\
+\texttt{\detokenize{B题/第四问程序/q4_v5_base.py}} & 混合源控制\\
+\texttt{\detokenize{B题/第四问程序/run_q4.py}} & 混合源控制\\
+\path{ai_version/q4_evaluate.py} & 本地检验与结果汇总\\
+\path{ai_version/q4_geometry_calculations.py} & 本地检验与结果汇总\\
+\path{ai_version/recalculate_paper.py} & 本地检验与结果汇总\\
+\path{ai_version/validation/q4_support/evaluate_q4.py} & 本地检验与结果汇总\\
+\path{ai_version/validation/q4_support/fixture_snapshot/local_environment.py} & 本地检验与结果汇总\\
+\path{ai_version/validation/q4_support/fixture_snapshot/local_http_mock.py} & 本地检验与结果汇总\\
+\path{ai_version/question1.json} & 问题一结果\\
+\path{ai_version/question2_results.json} & 问题二结果\\
+\path{ai_version/question2_grid.json} & 候选点结果\\
+\path{ai_version/q3_results.json} & 历史本地数据\\
+\path{ai_version/q4_results.json} & 混合源本地数据\\
+\path{ai_version/q4_geometry_results.json} & 混合源几何复核\\
+\path{ai_version/paper_computations.json} & 统计复算结果\\
+\texttt{\detokenize{B题/第三问程序/config.json}} & 全向源参数\\
+\texttt{\detokenize{B题/第四问程序/config.json}} & 混合源参数\\
+\texttt{\detokenize{B题/第三问程序/README.md}} & 全向源运行说明\\
+\texttt{\detokenize{B题/第四问程序/README.md}} & 混合源运行说明\\
+\path{support/result/formal_results.csv} & 六次正式统计\\
+\texttt{\detokenize{support/AI工具使用详情.pdf}} & AI使用说明\\
+\end{longtable}
+正式行为日志保持模拟器导出的文件名及文件内容，保存位置如下。
 \begin{itemize}
-  \SupportFile{code/preprocess.py}{数据清洗、标准化与数据集划分程序；}
-  \SupportFile{code/model.py}{模型建立、评价指标与敏感性分析程序；}
-  \SupportFile{code/main.py}{完整求解流程入口程序；}
-  \SupportFile{requirements.txt}{Python 第三方依赖；}
-  \SupportFile{environment.txt}{程序运行环境与运行方式说明；}
-  \SupportFile{result/metrics.csv}{模型评价指标结果；}
-  \SupportFile{result/sensitivity.csv}{敏感性分析结果；}
-  \SupportFile{result/allocation.csv}{优化示例结果。}
-  % 若实际使用 AI，启用下面一行；未使用 AI 时不要提交该 PDF。
-  % \SupportFile{AI工具使用详情.pdf}{AI 工具使用详情说明。}
+\item \path{support/result/formal_logs/formal-p3-1-5EQN-D2F3-G847-BT2M.jlog}
+\item \path{support/result/formal_logs/formal-p3-2-VGBG-WSDC-WEZ6-KED4.jlog}
+\item \path{support/result/formal_logs/formal-p3-3-2TCY-RYC6-BM7N-DHB2.jlog}
+\item \path{support/result/formal_logs/formal-p4-1-3J83-7F9E-KNGB-UENE.jlog}
+\item \path{support/result/formal_logs/formal-p4-2-9TET-SQQC-EMVK-DC7T.jlog}
+\item \path{support/result/formal_logs/formal-p4-3-DJ2E-AW9C-YE8J-GWJ3.jlog}
 \end{itemize}
+正式统计仅整理案例编码和计时字段；未对加密行为日志作修改。既有本地混合源记录可用\texttt{ai\_version/recalculate\_paper.py}复算，本次编写不重新执行正式测试。该汇总程序还读取已有全向源记录，但本文未用它替代正式统计。控制与几何程序采用Python标准库，运行需要Python 3.10或更高版本。
 
-\section{完整源程序代码}
-本节\textbf{直接排入全部实际使用的源程序代码}。不要只摘录“核心代码”。若正式项目包含多个 Python、MATLAB、R、C/C++ 或其他源文件，应逐个使用 \verb|\lstinputlisting| 引入；代码较多时会自然连续排成十几页或几十页，附录页数不受正文 30 页限制。
+\section{几何计算程序}
+\subsection{\texttt{question1.py}}
+\lstinputlisting[language=Python]{ai_version/question1.py}
+\subsection{\texttt{question2.py}}
+\lstinputlisting[language=Python]{ai_version/question2.py}
 
-\subsection{数据预处理程序 \texttt{preprocess.py}}
-\lstinputlisting[language=Python,caption={数据预处理完整源程序}]{support/code/preprocess.py}
+\section{全向源控制程序}
+\subsection{\texttt{q3\_active\_measure.py}}
+\lstinputlisting[language=Python]{B题/第三问程序/q3_active_measure.py}
+\subsection{\texttt{q3\_clear\_cover.py}}
+\lstinputlisting[language=Python]{B题/第三问程序/q3_clear_cover.py}
+\subsection{\texttt{q3\_client.py}}
+\lstinputlisting[language=Python]{B题/第三问程序/q3_client.py}
+\subsection{\texttt{q3\_controller.py}}
+\lstinputlisting[language=Python]{B题/第三问程序/q3_controller.py}
+\subsection{\texttt{q3\_cost\_to\_clear.py}}
+\lstinputlisting[language=Python]{B题/第三问程序/q3_cost_to_clear.py}
+\subsection{\texttt{q3\_discovery\_regions.py}}
+\lstinputlisting[language=Python]{B题/第三问程序/q3_discovery_regions.py}
+\subsection{\texttt{q3\_geometry.py}}
+\lstinputlisting[language=Python]{B题/第三问程序/q3_geometry.py}
+\subsection{\texttt{q3\_performance.py}}
+\lstinputlisting[language=Python]{B题/第三问程序/q3_performance.py}
+\subsection{\texttt{q3\_range\_posterior.py}}
+\lstinputlisting[language=Python]{B题/第三问程序/q3_range_posterior.py}
+\subsection{\texttt{q3\_region\_policy.py}}
+\lstinputlisting[language=Python]{B题/第三问程序/q3_region_policy.py}
+\subsection{\texttt{q3\_route\_scenarios.py}}
+\lstinputlisting[language=Python]{B题/第三问程序/q3_route_scenarios.py}
+\subsection{\texttt{q3\_shrink.py}}
+\lstinputlisting[language=Python]{B题/第三问程序/q3_shrink.py}
+\subsection{\texttt{q3\_state.py}}
+\lstinputlisting[language=Python]{B题/第三问程序/q3_state.py}
+\subsection{\texttt{run\_q3.py}}
+\lstinputlisting[language=Python]{B题/第三问程序/run_q3.py}
 
-\subsection{模型与评价程序 \texttt{model.py}}
-\lstinputlisting[language=Python,caption={模型与评价完整源程序}]{support/code/model.py}
+\section{混合源控制程序}
+\subsection{\texttt{q4\_clear\_cover.py}}
+\lstinputlisting[language=Python]{B题/第四问程序/q4_clear_cover.py}
+\subsection{\texttt{q4\_client.py}}
+\lstinputlisting[language=Python]{B题/第四问程序/q4_client.py}
+\subsection{\texttt{q4\_controller.py}}
+\lstinputlisting[language=Python]{B题/第四问程序/q4_controller.py}
+\subsection{\texttt{q4\_discovery\_cover.py}}
+\lstinputlisting[language=Python]{B题/第四问程序/q4_discovery_cover.py}
+\subsection{\texttt{q4\_geometry.py}}
+\lstinputlisting[language=Python]{B题/第四问程序/q4_geometry.py}
+\subsection{\texttt{q4\_joint\_schedule.py}}
+\lstinputlisting[language=Python]{B题/第四问程序/q4_joint_schedule.py}
+\subsection{\texttt{q4\_probe\_planner.py}}
+\lstinputlisting[language=Python]{B题/第四问程序/q4_probe_planner.py}
+\subsection{\texttt{q4\_research.py}}
+\lstinputlisting[language=Python]{B题/第四问程序/q4_research.py}
+\subsection{\texttt{q4\_route.py}}
+\lstinputlisting[language=Python]{B题/第四问程序/q4_route.py}
+\subsection{\texttt{q4\_shrink.py}}
+\lstinputlisting[language=Python]{B题/第四问程序/q4_shrink.py}
+\subsection{\texttt{q4\_single\_voi.py}}
+\lstinputlisting[language=Python]{B题/第四问程序/q4_single_voi.py}
+\subsection{\texttt{q4\_state.py}}
+\lstinputlisting[language=Python]{B题/第四问程序/q4_state.py}
+\subsection{\texttt{q4\_v5\_base.py}}
+\lstinputlisting[language=Python]{B题/第四问程序/q4_v5_base.py}
+\subsection{\texttt{run\_q4.py}}
+\lstinputlisting[language=Python]{B题/第四问程序/run_q4.py}
 
-\subsection{主求解程序 \texttt{main.py}}
-\lstinputlisting[language=Python,caption={主求解流程完整源程序}]{support/code/main.py}
-
-% 正式比赛如果还有更多文件，继续逐个加入，例如：
-% \subsection{优化程序 \texttt{optimizer.py}}
-% \lstinputlisting[language=Python,caption={优化程序完整源程序}]{support/code/optimizer.py}
-% \subsection{MATLAB程序 \texttt{solve.m}}
-% \lstinputlisting[language=Matlab,caption={MATLAB完整源程序}]{support/code/solve.m}
+\section{本地检验与结果汇总程序}
+\subsection{\texttt{q4\_evaluate.py}}
+\lstinputlisting[language=Python]{ai_version/q4_evaluate.py}
+\subsection{\texttt{q4\_geometry\_calculations.py}}
+\lstinputlisting[language=Python]{ai_version/q4_geometry_calculations.py}
+\subsection{\texttt{recalculate\_paper.py}}
+\lstinputlisting[language=Python]{ai_version/recalculate_paper.py}
+\subsection{\texttt{evaluate\_q4.py}}
+\lstinputlisting[language=Python]{ai_version/validation/q4_support/evaluate_q4.py}
+\subsection{\texttt{local\_environment.py}}
+\lstinputlisting[language=Python]{ai_version/validation/q4_support/fixture_snapshot/local_environment.py}
+\subsection{\texttt{local\_http\_mock.py}}
+\lstinputlisting[language=Python]{ai_version/validation/q4_support/fixture_snapshot/local_http_mock.py}
 
 \end{document}
