@@ -383,15 +383,432 @@ D(P)=\max_{1\le j,k\le m}
 \end{equation}
 采用【线性规划/整数规划/遗传算法/粒子群算法】求解，得到最优目标值为【结果】，对应决策方案为【方案】。
 
-\subsection{问题三模型的建立与求解}
-【示例】针对更复杂情景，在前述模型上引入【随机扰动/多目标权衡/时序变化】。定义综合目标
-\begin{equation}
-  J=\lambda F_1+(1-\lambda)F_2,
-  \label{eq:q3-model}
-\end{equation}
-其中 $\lambda\in[0,1]$ 表示不同目标之间的权衡系数。通过改变 $\lambda$，得到不同偏好下的候选方案，并结合实际需求给出最终推荐。
+% 问题三章节草稿：依据当前第三问程序/run_q3.py 的 v6 默认策略。
+% 作为正文片段插入使用；依赖 amsmath、amssymb、bm、graphicx、
+% booktabs、tabularx、enumitem，现有 cumcm2026.cls 已加载这些宏包。
+% 六张图暂为占位，图稿放入对应位置后会自动替换占位框。
+% 可视化提示词另见 Q3_可视化方案与提示词.md，不包含在本文代码中。
+\providecommand{\QthreeDraftFigure}[3]{%
+  \begin{figure}[htbp]
+    \centering
+    \IfFileExists{#1}{\includegraphics[width=0.96\linewidth]{#1}}{%
+      \fbox{\parbox[c][1.25cm][c]{0.91\linewidth}{\centering\small 配图占位：#2}}}
+    \caption{#2}\label{#3}
+  \end{figure}}
 
-% ============================================================
+\subsection{问题三：基于责任区搜索与滚动调度的全向干扰源清除}
+\label{sec:q3r}
+
+全向干扰源的位置与数量均未知，搜索过程还会不断改变后续定位所依据的信息。为兼顾搜索完整性与行动效率，将尚未排除的区域搜索和已发现源的清除纳入同一任务集合，在每个任务完成后利用新增观测重新安排访问顺序。源内定位保留有限次圆心补测的完成方案，并根据当前可行域选择主动测向或直接光学覆盖。
+
+设机器狗的总移动距离为$L$，检测、换台、光学清除失败及成功次数分别为$N_m,N_s,N_f,N_c$，则任务总时间为
+\begin{equation}
+ T=\frac{L}{5}+5N_m+N_s+3N_f+5N_c.
+ \label{eq:q3r-total-time}
+\end{equation}
+优化目标是在全部干扰源被清除且其余频道完成排除的条件下减小$T$。各次决策只使用已取得的观测及行动记录，真实源位置不参与在线计算。
+
+\subsubsection{观测约束下的可行域更新}
+\label{sec:q3r-feasible}
+
+记目标圆域为$\mathcal D=B(\bm0,1800)$，频道$j$的源位置为$\bm x$，其固定接收半径为$R_j\in[1000,1500]$。令$F_j$表示在该频道存在源的条件下，与全部历史反馈相容的位置集合；尚未发现该频道时，还保留其不存在源的可能。初始取$F_j=\mathcal D$。
+
+在检测点$\bm p$得到示向度$\gamma$时，源位于角域$W(\bm p,\gamma,\delta)$内，其中题设误差半宽为$\delta=1^\circ$。计算采用$\delta_e=1.005^\circ$留出读数舍入余量。有效方向反馈同时说明距离大于5米且不超过接收半径；近距反馈则把源限制在检测点的5米圆域内。各类反馈的直接几何更新见表\ref{tab:q3r-observation}。
+
+\begin{table}[htbp]
+ \centering\small
+ \caption{观测反馈对应的可行域更新}
+ \label{tab:q3r-observation}
+ \begin{tabularx}{\linewidth}{lX}
+  \toprule
+  反馈 & 直接加入的几何约束\\
+  \midrule
+  方向$\gamma$ & $F_j\leftarrow[F_j\cap W(\bm p,\gamma,\delta)\cap B(\bm p,1500)]\setminus B(\bm p,5)$\\
+  近距 & $F_j\leftarrow F_j\cap B(\bm p,5)$，原地即可光学清除\\
+  无信号 & 在存在源的条件下，$F_j\leftarrow F_j\setminus B(\bm p,1000)$\\
+  已发现源清除失败 & $F_j\leftarrow F_j\setminus B(\bm p,20)$\\
+  \bottomrule
+ \end{tabularx}
+\end{table}
+
+接收半径在同一源的全部观测中保持不变，因而正、负观测还存在联合约束。设$\mathcal P_j$和$\mathcal N_j$分别为历史正接收点集与负接收点集，定义
+\begin{equation}
+ L_j(\bm x)=\max\!\left\{1000,\max_{\bm p\in\mathcal P_j}\|\bm x-\bm p\|\right\}.
+ \label{eq:q3r-radius-lower}
+\end{equation}
+其中正接收包括方向与近距反馈；没有正观测时取$L_j=1000$。存在一个固定半径符合全部接收反馈的充要条件为
+\begin{equation}
+ L_j(\bm x)\le1500,\qquad
+ L_j(\bm x)<\|\bm x-\bm n\|\quad(\forall\bm n\in\mathcal N_j).
+ \label{eq:q3r-radius-compatible}
+\end{equation}
+对每一对正、负观测点$\bm p,\bm n$，由此得到
+\begin{equation}
+ \|\bm x-\bm p\|<\|\bm x-\bm n\|
+ \iff
+ 2(\bm p-\bm n)^{\mathsf T}\bm x>
+ \|\bm p\|^2-\|\bm n\|^2.
+ \label{eq:q3r-positive-negative}
+\end{equation}
+因此，每次取得反馈后，除表中的直接裁切外，还加入新观测与异号历史观测形成的半平面。例如，若一个候选位置到某正测点的距离为1300米、到某负测点的距离为1200米，则正测要求$R_j\ge1300$，负测要求$R_j<1200$，该位置应被排除。这部分信息能够进一步缩小仅利用1000米与1500米圆域得到的区域。
+
+圆外排除可能产生孔洞和不连通区域，故用凸多边形单元的并集$\widehat F_j$保存可行域的保守外包，并维持
+\begin{equation}
+ F_j\subseteq\widehat F_j,\qquad
+ \widehat F_j=\bigcup_{\ell=1}^{m_j}P_{j\ell}.
+ \label{eq:q3r-outer}
+\end{equation}
+其中，圆内约束采用外接多边形，圆外排除采用内接多边形做差，严格半平面向保留侧之外放宽少量容差。目标圆以64边外接多边形初始化，所有剩余单元均予保留。这样的近似允许暂时保留额外位置，从而避免数值裁切误删真源。后续用于规划的凸包还可能填回孔洞，其包含关系仍须保持。
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[
+    width=0.96\linewidth,
+    height=0.42\textheight,
+    keepaspectratio
+  ]{figs/q3r_01_observation.pdf}
+  \caption{正负观测的联合裁切与保守外包示意}
+  \label{fig:q3r-q1}
+\end{figure}
+
+
+\subsubsection{七责任区搜索与频道存在性判定}
+\label{sec:q3r-discovery}
+
+利用全向源接收半径不小于1000米的条件，设置中心站与六个正六边形顶点站
+\begin{equation}
+ \bm s_0=\bm0,\qquad
+ \bm s_{k+1}=1130\left(\cos\frac{k\pi}{3},\sin\frac{k\pi}{3}\right),
+ \quad k=0,\ldots,5.
+ \label{eq:q3r-stations}
+\end{equation}
+半径1000米以内的位置由中心站覆盖。对极径$\rho\in[1000,1800]$的源，与最近外围站的极角差不超过$30^\circ$，故
+\begin{equation}
+ d^2\le\rho^2+1130^2-2\times1130\rho\cos30^\circ.
+ \label{eq:q3r-seven-cover}
+\end{equation}
+右端关于$\rho$为凸函数，在区间端点处的距离分别约为565.41米与996.95米，均小于1000米。因此，七站接收圆覆盖整个目标圆域，任一实际存在的源至少能在一站被发现。
+
+以七站的Voronoi单元划分目标圆的外接多边形，得到七个闭责任区$D_k$。各区内部互不重叠，公共边界同时保留，并逐区验证原站对其全部顶点的接收覆盖。对尚未发现的频道$j$，第$k$区尚未排除的位置为
+\begin{equation}
+ \Omega_{jk}=\widehat F_j\cap D_k.
+ \label{eq:q3r-residual-region}
+\end{equation}
+若该集合为空，则无需前往即可完成该频道在该区的排除。若非空，机器狗也不必到达原站：只要实际停靠点覆盖整个剩余区域，负反馈便具有同样的排除作用。
+
+设$V_{jk}$为$\Omega_{jk}$所有凸单元的顶点集合，允许停靠的位置可由
+\begin{equation}
+ \mathcal A_{jk}=\bigcap_{\bm v\in V_{jk}}B(\bm v,r_s),
+ \qquad r_s=999.99999\ \mathrm m
+ \label{eq:q3r-admissible-stop}
+\end{equation}
+给出。圆盘的凸性保证，任一$\bm p\in\mathcal A_{jk}$均能接收到位于$\Omega_{jk}$内的全向源；执行前另检查距离余量。若此时实际返回无信号，则$\Omega_{jk}$内不存在该频道的源。上述覆盖条件必须使用检测前的剩余区域验证。一个停靠点若同时覆盖多个剩余责任区，其一次负反馈可以同时完成这些区域的排除。
+
+频道存在性与清除进度分别记录。记存在性状态为$\sigma_j$，取值UNKNOWN、ACTIVE或ABSENT，依次表示尚未确定、已证实存在和已证实无源；另用$e_j\in\{0,1\}$记录已发现源是否清除。实现中的CLEARED对应$\sigma_j=\mathrm{ACTIVE},e_j=1$。无信号$\mathrm{no\_signal}$是一次反馈，不能单独作为已证实无源的状态。
+
+方向或近距反馈使UNKNOWN转为ACTIVE，并取消该频道的剩余搜索任务。UNKNOWN频道只有在七区全部排除、完整位置外包为空，或已确认16个不同频道存在源时，才转为ABSENT。已确认源即使随后出现负反馈，仍保留其存在性；其区域若被计算为空，应检查观测与几何计算的一致性。由七站覆盖可知，合法观测不会将实际存在的源逐区排除，因而该机制保证完整发现。
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[
+    width=0.96\linewidth,
+    height=0.42\textheight,
+    keepaspectratio
+  ]{figs/q3r_02_discovery.pdf}
+  \caption{七责任区自由停靠与频道存在性判定树}
+  \label{fig:q3r-discovery}
+\end{figure}
+
+
+\subsubsection{基于任务中心的联合调度}
+\label{sec:q3r-scheduling}
+
+\paragraph{任务集合的构建}
+任务中心汇总两类尚未完成的工作：一类是在某责任区检测尚未排除的UNKNOWN频道；另一类是定位并清除ACTIVE且$e_j=0$的源。同一区域的多个频道合并为一次搜索批次，故搜索任务至多七个；每个未清除的已发现源对应一个清除任务。任务以$(\mathrm{search},k)$和$(\mathrm{clear},j)$分别标识，区域编号与频道编号不混用。
+
+设区域$k$待检测频道集合为$J_k$。为使一次停靠能够承担该批次，取
+\begin{equation}
+ \mathcal A_k=\bigcap_{j\in J_k}\mathcal A_{jk},\qquad
+ \bm p_k\in\operatorname*{arg\,min}_{\bm p\in\mathcal A_k}
+                    \|\bm p-\bm p_0\|,
+ \label{eq:q3r-search-point}
+\end{equation}
+其中$\bm p_0$为机器狗实际当前位置。该计算从满足覆盖的当前位置、单圆径向投影及圆边界交点中选择最近可行点；未能完成计算时使用已验证的原站。由此，搜索点随各频道剩余区域变化，不再固定为七个站点坐标。
+
+\paragraph{任务位置表示与费用估计}
+搜索任务具有确定的停靠位置，而清除任务的最终位置仍取决于后续观测。若仅用一个中心代表源，可能低估狭长或分散可行域之间的移动距离。因此，根据当前区域构造带权代表位置，并用位置间距离的加权平均评价转场费用。
+
+对一个顶点依次为$\bm v_0,\ldots,\bm v_{h-1}$的凸单元，作扇形三角划分
+\begin{equation}
+ T_t=\operatorname{conv}\{\bm v_0,\bm v_t,\bm v_{t+1}\},
+ \quad t=1,\ldots,h-2.
+ \label{eq:q3r-triangulation}
+\end{equation}
+每个三角形取重心坐标$(2/3,1/6,1/6)$及其两个排列对应的三个积分节点。设三角形面积为$A_T$，节点为$\bm x_\ell$，令
+\begin{equation}
+ \begin{aligned}
+ U_j(\bm x)&=\min\!\left\{1500,
+                    \min_{\bm n\in\mathcal N_j}\|\bm x-\bm n\|\right\},\\
+ \alpha_\ell&=A_T\max\{0,U_j(\bm x_\ell)-L_j(\bm x_\ell)\}.
+ \end{aligned}
+ \label{eq:q3r-node-weight}
+\end{equation}
+没有负观测时取$U_j=1500$，目标圆域外的积分节点不参与评分。面积项使大面积单元获得相应贡献，区间宽度项体现该位置能够兼容的固定接收半径范围。该权重采用位置按面积均匀、半径均匀的辅助假设；三个积分节点共有的$1/3$系数及半径密度常数在归一化时消去。
+
+将积分节点沿加权协方差矩阵的主轴投影排序，依次分配到至多七个近等权重组。跨越组界时可拆分节点权重，每组以加权平均坐标及组总权重表示，得到$\mu_j=\{(\bm x_{ja},w_{ja})\}$，其中$\sum_aw_{ja}=1$。三角形数量由区域顶点数决定，七个组是压缩后的代表节点数。积分退化或计算未完成时，用已有包围圆心作为单个代表位置。
+
+搜索任务取$\mu_k=\{(\bm p_k,1)\}$。对不同任务$i,j$，定义移动费用估计
+\begin{equation}
+ \widehat c_{ij}=\frac{1}{5}\sum_a\sum_b
+              w_{ia}w_{jb}\|\bm x_{ia}-\bm x_{jb}\|,
+ \qquad
+ \widehat c_{0j}=\frac{1}{5}\sum_b
+              w_{jb}\|\bm p_0-\bm x_{jb}\|,
+ \label{eq:q3r-transfer-cost}
+\end{equation}
+并取自环费用为零。例如，若一个源以$(100,-600)$和$(100,600)$两个等权位置表示，从原点出发的移动估计为$\sqrt{100^2+600^2}/5\approx121.66$秒；若直接使用其均值$(100,0)$，则只得到20秒，丢失了侧向分散的信息。这里的权重只影响路线评分，存在性判断、接收保证与光学覆盖仍依据完整几何区域。
+
+任务的操作费用在实际执行时计入式\eqref{eq:q3r-total-time}。例如，固定搜索批次含$m_k$个不同频道，按当前频道优先检测，其计划费用为
+\begin{equation}
+ C_k^{\mathrm{scan}}=
+ \frac{\|\bm p_0-\bm p_k\|}{5}+5m_k+(m_k-1)
+       +\mathbf1_{\{f_0\notin J_k\}},\qquad m_k\ge1,
+ \label{eq:q3r-scan-cost}
+\end{equation}
+其中$f_0$为当前频道。该式对应批次内未提前排除频道、未插入近距清除的情形。已发现源的剩余服务费用则通过下一部分的圆心补测、主动测向和光学覆盖计算。
+
+外层将当前任务的内部服务项暂作固定项，采用式\eqref{eq:q3r-transfer-cost}比较访问顺序；搜索扫描费和源内服务费并未全部加入这一排序目标。内部几何会随反馈改变，因此该排序是对整局时间目标的近似。实际路径和所有操作仍按式\eqref{eq:q3r-total-time}累计。
+
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[
+    width=0.96\linewidth,
+    height=0.42\textheight,
+    keepaspectratio
+  ]{figs/q3r_03_task_cost.pdf}
+  \caption{从可行域积分节点到带权任务转场费用}
+  \label{fig:q3r-task-cost}
+\end{figure}
+
+\paragraph{多起点贪心排序与局部改进}
+设当前任务集合为$\mathcal T$，任务数为$m$。从当前位置出发且不要求返回原点，开放路线$\pi$的评分为
+\begin{equation}
+ J(\pi)=\widehat c_{0,\pi_1}
+       +\sum_{t=1}^{m-1}\widehat c_{\pi_t,\pi_{t+1}}.
+ \label{eq:q3r-route}
+\end{equation}
+按$\widehat c_{0j}$排序，取最近的至多六个任务分别作为起始任务，再逐次选择与当前末任务转场费用最小的未访问任务，补成完整路线。对每条路线按固定索引顺序检查2-opt片段反转，仅接受评分下降的反转，最多进行12轮，并在已生成路线中保留评分最小者。该方法不使用随机反转，也不要求找到全部任务排列中的全局最优解。
+
+每次只执行所选路线的首个任务。若为搜索任务，完成该位置的频道批次；若为源任务，连续处理至清除。任务完成后，利用实际终点、新观测和更新后的责任区重新生成任务集合。源内每次测向后重选局部动作，但不立即重排全局任务。
+
+\subsubsection{圆心后备与主动测向相结合的清除算法}
+\label{sec:q3r-clearing}
+
+\paragraph{有限次圆心补测的完成保证}
+设一次方向反馈将源限制在以$\bm p$为顶点、距离上界为$d$的扇形内。记$\bm u_\gamma=(\cos\gamma,\sin\gamma)^{\mathsf T}$，取
+\begin{equation}
+ \kappa=\frac{1}{2\cos\delta_e},\qquad
+ \bm c'=\bm p+\kappa d\bm u_\gamma,\qquad r'=\kappa d.
+ \label{eq:q3r-sector-circle}
+\end{equation}
+对任意扇形内位置$\bm x=\bm p+t\bm u_{\gamma+\varepsilon}$，有
+\begin{equation}
+ \|\bm x-\bm c'\|^2-(r')^2
+ =t^2-2\kappa dt\cos\varepsilon\le0,
+ \quad 0\le t\le d,\quad |\varepsilon|\le\delta_e.
+ \label{eq:q3r-circle-proof}
+\end{equation}
+因此$B(\bm c',r')$包含该扇形。首次方向反馈取$d=1500$，得到$r_0\approx750.12$米，已经小于1000米。在当前包围圆心继续检测，真源到测点的距离不超过当前半径，必能获得方向或近距反馈。若返回方向，则新的包围半径约缩小为原来的一半。
+
+保留$\epsilon=10^{-7}$米的数值余量，半径递推为
+\begin{equation}
+ r_{t+1}=\kappa\min\{1500,r_t+\epsilon\}+\epsilon.
+ \label{eq:q3r-radius-recursion}
+\end{equation}
+从$r_0$出发，六次补测后的半径依次约为375.12、187.59、93.81、46.91、23.46和11.73米，最终小于后备清除阈值$r_f=19.5$米。这里的六次是首次方向反馈之后的额外测向次数；若提前出现近距反馈或更小的包围圆，可提前清除。将圆心投影至目标圆域不会增加其到任一合法源的距离。
+
+记$n(r)$为从半径$r$递推至$r_f$所需次数。从实际位置$\bm p_0$开始执行圆心后备，其剩余费用上界为
+\begin{equation}
+ C_j^{\mathrm{fb}}(\bm p_0)=
+ \frac{\|\bm p_0-\bm c_j\|+\sum_{t=1}^{n(r_j)}r_t}{5}
+ +5n(r_j)+5+
+ \mathbf1_{\{n(r_j)>0,\ f_0\ne j\}}.
+ \label{eq:q3r-fallback-price}
+\end{equation}
+求和项界定后续圆心间移动及最后的清除移动。半径已足够小时，无需继续测向；可从$B(\bm c_j,r_f-r_j)$中选择距当前位置最近的清除点，进一步减少末段路程。光学清除不改变测向机频道，不额外收取换台费。
+
+\paragraph{少量光学圆覆盖与提前清除}
+仅依靠包围圆半径判断结束，可能忽略狭长区域可由两个小圆覆盖的情形。为此，对$H_j=\operatorname{conv}(\widehat F_j)$尝试沿若干方向划分为条带或网格，得到非空凸分区$H_{j1},\ldots,H_{j\ell}$。若存在清除点$\bm z_i$满足
+\begin{equation}
+ H_j=\bigcup_{i=1}^{\ell}H_{ji},\qquad
+ H_{ji}\subseteq B(\bm z_i,r_c),\qquad
+ 1\le\ell\le6,\quad r_c=19.99999\ \mathrm m,
+ \label{eq:q3r-clear-cover}
+\end{equation}
+则这些位置构成完整清除路线。每个分区的允许圆心集合为
+\begin{equation}
+ Z_i=\bigcap_{\bm v\in\operatorname{vert}(H_{ji})}B(\bm v,r_c).
+ \label{eq:q3r-clear-centers}
+\end{equation}
+先在$Z_i$中选择靠近上一位置的圆心，再结合相邻清除点及下一任务位置调整。覆盖检验针对整个分区；仅要求原区域顶点分别落在多个圆内，不能保证圆间的内部区域也被覆盖。
+
+设访问$\bm z_1,\ldots,\bm z_\ell$的总路长为$L_\ell$，则最迟在第$\ell$点成功时的剩余费用不超过
+\begin{equation}
+ C_j^{\mathrm{clr}}=\frac{L_\ell}{5}+3(\ell-1)+5.
+ \label{eq:q3r-cover-price}
+\end{equation}
+因此，单圆清除与二圆清除分别是$\ell=1,2$的特例，均可在半径收缩完成前作为结束方案。若存在下一任务代表位置$\bm h$，还计算
+\begin{equation}
+ \widehat C_j^{\mathrm{clr}}(\bm h)=
+ \max_{1\le i\le\ell}\left\{
+ \frac{L_i}{5}+3(i-1)+5+\frac{\|\bm z_i-\bm h\|}{5}\right\},
+ \label{eq:q3r-cover-exit}
+\end{equation}
+其中$L_i$为路线前缀长度。将其与$C_j^{\mathrm{fb}}+\|\bm c_j-\bm h\|/5$比较，选择评分较低的覆盖方案；无下一任务时直接比较不含衔接项的费用。下一任务代表位置与圆心出口均为当前信息下的近似，衔接项只用于排序。覆盖方案一旦选定，便沿完整路线执行，首次成功后立即结束该源服务。
+
+\paragraph{至多25个主动测点的构造与估价}
+若当前未选择光学覆盖，且$r_j>r_f$，则在圆心附近及当前行进方向上构造有限测点。设$\bm n_j$为可行域凸包顶点协方差主轴的法向，基础候选包括圆心、当前位置、二者中点，以及
+\begin{equation}
+ \bm c_j\pm d\bm n_j,\qquad
+ d\in\{\min(100,0.30r_j),\min(150,0.50r_j),
+                   \min(200,0.75r_j)\}.
+ \label{eq:q3r-basic-probes}
+\end{equation}
+当当前位置尚不满足接收距离上界时，再沿其到圆心的线段寻找首个满足保守接收条件的入口点，基础候选至多10个。
+
+令$d_0=\|\bm c_j-\bm p_0\|>0$，$\bm v_0$为行进方向的单位法向，扩展候选为
+\begin{equation}
+ \begin{aligned}
+ \bm q(t,s)&=\bm p_0+t(\bm c_j-\bm p_0)
+                   +s\min(50,0.15r_j)\bm v_0,\\
+ t&\in\{\min(100/d_0,1),\min(200/d_0,1),
+                 \min(300/d_0,1),0.25,0.75\},\quad s\in\{-1,0,1\}.
+ \end{aligned}
+ \label{eq:q3r-extended-probes}
+\end{equation}
+该构造最多增加15点。删除重复点和该频道已测位置后，还须通过接收与检测额度检查，因此实际可比较点数通常少于25。机器人位置不受源分布圆域限制，候选不必全部位于$\mathcal D$内。
+
+每个主动点$\bm q$须对完整可能区域满足保证接收条件。基本条件为全部位置到$\bm q$的距离不超过1000米；结合历史正观测，可采用更宽的充分条件
+\begin{equation}
+ \|\bm x-\bm q\|\le L_j(\bm x)
+ \quad(\forall\bm x\in F_j).
+ \label{eq:q3r-probe-reception}
+\end{equation}
+计算时，在完整外包中保留那些到新点比到所有旧正测点都更远的位置，对此剩余集合检验1000米覆盖；其余位置已由至少一个旧正测点保证接收。
+
+对通过检查的候选，沿当前凸包直径方向取五个截面，在截面与当前包围圆的公共部分各取至多三个代表位置，并分别考察$-\delta_e,0,+\delta_e$三种测向误差。由此形成通常至多45个位置与误差情景。对情景$s$计算
+\begin{equation}
+ C_s(\bm q)=\frac{\|\bm p_0-\bm q\|}{5}
+       +5+\mathbf1_{\{f_0\ne j\}}+V_s(\bm q),
+ \qquad
+ \widehat C_j(\bm q)=0.85\frac{1}{S}\sum_{s=1}^{S}C_s(\bm q)
+                  +0.15\max_s C_s(\bm q).
+ \label{eq:q3r-active-price}
+\end{equation}
+其中，近距情景取$V_s=5$；方向情景根据预测角域更新区域与包围圆，再比较圆心完成费用和至多六点条带覆盖的费用，取较低者。前一项偏重通常情景的费用，后一项对不利情景作适度惩罚。情景均值是选点用的辅助评分，其改善程度仍需通过实际执行评价。
+
+每源首次发现后最多进行$M=12$次额外检测，主动、共享及圆心补测共同计数。设剩余次数为$b_j$，圆心动作要求$n(r_j)\le b_j$，非圆心动作要求
+\begin{equation}
+ 1+n(r_j)\le b_j.
+ \label{eq:q3r-reserve}
+\end{equation}
+这样，即使一次主动测向未带来有效收缩，剩余额度仍允许从旧圆完成清除。以圆心为基准按固定次序比较候选，评分下降超过0.25秒时才替换当前选择。未完成共同情景评分或无合格候选时，执行圆心补测。
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[
+    width=0.96\linewidth,
+    height=0.42\textheight,
+    keepaspectratio
+  ]{figs/q3r_04_candidates.pdf}
+  \caption{主动测点构造及其接收与费用筛选}
+  \label{fig:q3r-candidates}
+\end{figure}
+
+
+\paragraph{源内反馈循环与共享检测}
+每次服务已发现源时，先利用完整区域尝试收紧包围圆，再比较当前光学覆盖与圆心后备；未选覆盖且不能单点清除时，才进入主动测点评价。测得真实方向后，将新角域、接收约束与正负耦合交入可行域；新圆通过包含关系、半径不增、剩余额度及当前位置续行费用检查后替换旧圆，随后重复上述局部决策。实际顺序如图\ref{fig:q3r-local-flow}所示。
+
+搜索停靠点及一个源清除后的终点还可用于共享检测。对未清除源，筛选与其首次测点间距至少200米、到当前包围圆心不超过1000米且未在同点测过的机会，每源共享至多两次，并保留六次圆心补测的额度。此处到圆心的距离只作机会筛选，共享检测允许返回无信号，反馈照常更新几何并保留完成后备。当前源连续服务期间不在每个中间测点切换其他频道。
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[
+    width=0.96\linewidth,
+    height=0.42\textheight,
+    keepaspectratio
+  ]{figs/q3r_05_local_flow.pdf}
+  \caption{完整光学覆盖、主动测向与圆心后备的源内决策流程}
+  \label{fig:q3r-local-flow}
+\end{figure}
+
+\subsubsection{全局结束条件与清除完整性}
+\label{sec:q3r-termination}
+
+全局正常结束条件为
+\begin{equation}
+ \forall j\in\{1,\ldots,20\},\quad
+ \sigma_j=\mathrm{ABSENT}
+ \quad\text{或}\quad
+ (\sigma_j=\mathrm{ACTIVE}\ \text{且}\ e_j=1).
+ \label{eq:q3r-stop}
+\end{equation}
+该条件同时要求不存在尚待排查的频道和尚未清除的已发现源。源总数下界10不能用于提前结束；只有已确认16个不同源时，才可利用数量上界排除其他未知频道。
+
+完整性由搜索与清除两部分共同保证。对UNKNOWN频道，每次有效责任区搜索至少排除一个未完成区域，或发现该源；七区覆盖使每频道至多需要七次发现检测。对已发现源，式\eqref{eq:q3r-reserve}始终保留有限次完成的圆心后备；若提前采用光学路线，则式\eqref{eq:q3r-clear-cover}保证最迟在路线末端成功。因此，每个源首次发现后至多使用12次额外检测和6次光学尝试，总有效动作数满足
+\begin{equation}
+ N_m+N_f+N_c\le7\times20+16\times(12+6)=428.
+ \label{eq:q3r-action-bound}
+\end{equation}
+这一上界不包含移动、换台及通信重试。在题设全向源、合法反馈和保守几何条件下，策略可在有限动作内完成全部发现与清除。现实测试还受计算与通信时限约束，须依据接口剩余时间执行并如实记录未完成情况；理论上的完整性与正式测试的清除率分别报告。
+
+\subsubsection{全局算法与反馈执行流程}
+\label{sec:q3r-global}
+
+机器狗从原点、频道1开始，对尚未判定的频道进行初始扫描，将观测更新为可行域、责任区记录及源状态。随后，任务中心在搜索批次和已发现源之间滚动选择下一任务。每次可选规划调用默认使用0.35秒现实计算预算，受整局剩余时间约束；预算耗尽时采用已完成的完整方案或确定性后备。
+
+\begin{table}[htbp]
+ \centering
+ \caption{全向干扰源搜索、调度与清除的全局算法}
+ \label{alg:q3r-global}
+ \begin{minipage}{0.96\linewidth}
+  \small\hrule\vspace{0.5em}
+  \textbf{输入：}目标圆域、20个频道、题设接收与测向参数。\\
+  \textbf{输出：}各频道存在性及清除标记、总时间与行动记录。
+  \begin{enumerate}[label=\arabic*.,leftmargin=2em,itemsep=0.3em]
+   \item 初始化$\bm p_0=\bm0,f_0=1$；各频道取UNKNOWN、$e_j=0$，建立初始位置外包与七个责任区。
+   \item 在原点按当前频道优先扫描尚未判定频道。每次反馈均更新几何与责任区；方向反馈登记已发现源，近距反馈允许立即清除，满足数量上界时排除其余未知频道。批次结束后按步骤9的规则利用当前停靠点。
+   \item \textbf{循环开始：}检查实际剩余时间与反馈状态；若运行中断，转步骤10。
+   \item 更新空责任区及可判ABSENT的频道，删除已完成任务；若满足式\eqref{eq:q3r-stop}，转步骤10。
+   \item 汇总剩余责任区搜索任务和ACTIVE且$e_j=0$的清除任务；求搜索停靠点，构造源的带权代表位置。
+   \item 计算任务间移动费用，以多起点最近邻和2-opt得到完整开放路线，取其首任务。
+   \item 若首任务为搜索批次，前往覆盖检查通过的停靠点，逐频道检测；每次反馈立即更新可行域和区域记录，近距源及时清除。
+   \item 若首任务为清除任务，循环执行图\ref{fig:q3r-local-flow}的局部决策，直至该源清除；每次测向更新本源几何，光学路线首次成功后停止。
+   \item 在已到达的搜索或服务终点，执行可完成的额外责任区扫描及有限共享检测，更新实际位置、当前频道和全部新增信息，返回步骤3。
+   \item 满足全局结束条件后退出，按式\eqref{eq:q3r-total-time}累计完整行动费用；若提前中断，保留当时的未完成状态。
+  \end{enumerate}
+  \vspace{0.2em}\hrule
+ \end{minipage}
+\end{table}
+
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[
+    width=0.96\linewidth,
+    height=0.42\textheight,
+    keepaspectratio
+  ]{figs/q3r_06_global_flow.pdf}
+  \caption{原点扫描、联合任务调度与信息更新的全局闭环}
+  \label{fig:q3r-global-flow}
+\end{figure}
+
+
+% 本节为模型与算法正文。正式测试结果应另列题面要求的三次测试表，
+% 本地对照实验用于评价自由停靠、主动测向与少点覆盖的实际费用收益。
+
+%============================================================
 % 七、模型检验与敏感性分析
 % ============================================================
 \section{模型检验与敏感性分析}
