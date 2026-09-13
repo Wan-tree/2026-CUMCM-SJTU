@@ -262,7 +262,8 @@ def main() -> int:
     # 11) Identity-leak heuristics. Warnings only because problem context may contain these words.
     identity_words = re.compile(r"(姓名|学号|参赛队号|报名号|指导教师|所在学校|所在学院|赛区)" )
     email = re.compile(r"[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,}", re.I)
-    phone = re.compile(r"(?<!\d)1[3-9]\d{9}(?!\d)")
+    # A decimal's integer or fractional digits are not a standalone phone number.
+    phone = re.compile(r"(?<!\d)(?<!\d\.)1[3-9]\d{9}(?!\d|\.\d)")
     home_path = re.compile(r"(?:[A-Za-z]:\\Users\\[^\\\s]+|/Users/[^/\s]+|/home/[^/\s]+)")
     if identity_words.search(active) or email.search(active) or phone.search(active) or home_path.search(active):
         warnings.append("main.tex 中检测到可能的身份信息字段/邮箱/手机号，请人工确认论文未暴露参赛者身份。")

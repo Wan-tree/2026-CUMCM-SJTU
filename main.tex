@@ -574,7 +574,7 @@ $(0,-500,90^\circ)$后，交集缩小为5个顶点的多边形，
  \widehat F_j=\bigcup_{\ell=1}^{m_j}P_{j\ell}.
  \label{eq:q3r-outer}
 \end{equation}
-其中，圆内约束采用外接多边形，圆外排除采用内接多边形做差，严格半平面向保留侧之外放宽少量容差。目标圆以64边外接多边形初始化，所有剩余单元均予保留。这样的近似允许暂时保留额外位置，从而避免数值裁切误删真源。后续用于规划的凸包还可能填回孔洞，其包含关系仍须保持。
+各凸单元按半平面逐次裁切，采用多边形逐边裁切的基本过程\cite{sutherland1974}。圆内约束用外接多边形，圆外排除用内接多边形做差，严格半平面向保留侧之外放宽少量容差。目标圆以64边外接多边形初始化，保留全部剩余单元，避免误删真源。后续规划用凸包可能填回孔洞，但仍须保持包含关系。
 
 \begin{figure}[htbp]
   \centering
@@ -605,7 +605,7 @@ $(0,-500,90^\circ)$后，交集缩小为5个顶点的多边形，
 \end{equation}
 右端关于$\rho$为凸函数，在区间端点处的距离分别约为565.41米与996.95米，均小于1000米。因此，七站接收圆覆盖整个目标圆域，任一实际存在的源至少能在一站被发现。
 
-以七站的Voronoi单元划分目标圆的外接多边形，得到七个闭责任区$D_k$。各区内部互不重叠，公共边界同时保留，并逐区验证原站对其全部顶点的接收覆盖。对尚未发现的频道$j$，第$k$区尚未排除的位置为
+参照覆盖控制中用Voronoi单元组织空间责任的思路\cite{cortes2004}，以七站划分目标圆的外接多边形，得到七个闭责任区$D_k$。各区内部互不重叠，公共边界同时保留，并逐区验证原站对其全部顶点的接收覆盖。对尚未发现的频道$j$，第$k$区尚未排除的位置为
 \begin{equation}
  \Omega_{jk}=\widehat F_j\cap D_k.
  \label{eq:q3r-residual-region}
@@ -660,7 +660,7 @@ $(0,-500,90^\circ)$后，交集缩小为5个顶点的多边形，
  \quad t=1,\ldots,h-2.
  \label{eq:q3r-triangulation}
 \end{equation}
-每个三角形取重心坐标$(2/3,1/6,1/6)$及其两个排列对应的三个积分节点。设三角形面积为$A_T$，节点为$\bm x_\ell$，令
+采用二次精度的三点对称三角形求积公式\cite{dunavant1985}，节点的重心坐标为$(2/3,1/6,1/6)$及其两个排列。设三角形面积为$A_T$，节点为$\bm x_\ell$，令
 \begin{equation}
  \begin{aligned}
  U_j(\bm x)&=\min\!\left\{1500,
@@ -669,9 +669,9 @@ $(0,-500,90^\circ)$后，交集缩小为5个顶点的多边形，
  \end{aligned}
  \label{eq:q3r-node-weight}
 \end{equation}
-没有负观测时取$U_j=1500$，目标圆域外的积分节点不参与评分。面积项使大面积单元获得相应贡献，区间宽度项体现该位置能够兼容的固定接收半径范围。该权重采用位置按面积均匀、半径均匀的辅助假设；三个积分节点共有的$1/3$系数及半径密度常数在归一化时消去。
+没有负观测时取$U_j=1500$，目标圆域外的节点不参与评分。在位置按面积均匀、半径均匀的辅助假设下，对相容半径积分得到区间宽度项，再乘三角形面积构成本文的近似权重。三个节点共有的$1/3$系数及半径密度常数在归一化时消去；该组合不要求题设具有相应概率分布。
 
-将积分节点沿加权协方差矩阵的主轴投影排序，依次分配到至多七个近等权重组。跨越组界时可拆分节点权重，每组以加权平均坐标及组总权重表示，得到$\mu_j=\{(\bm x_{ja},w_{ja})\}$，其中$\sum_aw_{ja}=1$。三角形数量由区域顶点数决定，七个组是压缩后的代表节点数。积分退化或计算未完成时，用已有包围圆心作为单个代表位置。
+按主成分分析\cite{jolliffe2002}取加权协方差矩阵的主轴，将积分节点沿该轴投影排序，再分配到至多七个近等权重组。跨越组界时可拆分节点权重，每组以加权平均坐标及组总权重表示，得到$\mu_j=\{(\bm x_{ja},w_{ja})\}$，其中$\sum_aw_{ja}=1$。三角形数量由区域顶点数决定，七组为本文采用的节点压缩设置。积分退化或计算未完成时，以已有包围圆心作为单个代表位置。
 
 搜索任务取$\mu_k=\{(\bm p_k,1)\}$。对不同任务$i,j$，定义移动费用估计
 \begin{equation}
@@ -714,7 +714,7 @@ $(0,-500,90^\circ)$后，交集缩小为5个顶点的多边形，
        +\sum_{t=1}^{m-1}\widehat c_{\pi_t,\pi_{t+1}}.
  \label{eq:q3r-route}
 \end{equation}
-按$\widehat c_{0j}$排序，取最近的至多六个任务分别作为起始任务，再逐次选择与当前末任务转场费用最小的未访问任务，补成完整路线。对每条路线按固定索引顺序检查2-opt片段反转，仅接受评分下降的反转，最多进行12轮，并在已生成路线中保留评分最小者。该方法不使用随机反转，也不要求找到全部任务排列中的全局最优解。
+按$\widehat c_{0j}$排序，取最近的至多六个任务分别作为起始任务，再逐次选择与当前末任务转场费用最小的未访问任务，补成完整路线。对每条路线按固定索引顺序检查2-opt片段反转\cite{croes1958}，仅接受评分下降的反转，最多进行12轮，并在已生成路线中保留评分最小者。该方法不使用随机反转，也不要求找到全部任务排列中的全局最优解。
 
 每次只执行所选路线的首个任务。若为搜索任务，完成该位置的频道批次；若为源任务，连续处理至清除。任务完成后，利用实际终点、新观测和更新后的责任区重新生成任务集合。源内每次测向后重选局部动作，但不立即重排全局任务。
 
@@ -784,7 +784,7 @@ $(0,-500,90^\circ)$后，交集缩小为5个顶点的多边形，
 其中$L_i$为路线前缀长度。将其与$C_j^{\mathrm{fb}}+\|\bm c_j-\bm h\|/5$比较，选择评分较低的覆盖方案；无下一任务时直接比较不含衔接项的费用。下一任务代表位置与圆心出口均为当前信息下的近似，衔接项只用于排序。覆盖方案一旦选定，便沿完整路线执行，首次成功后立即结束该源服务。
 
 \paragraph{至多25个主动测点的构造与估价}
-若当前未选择光学覆盖，且$r_j>r_f$，则在圆心附近及当前行进方向上构造有限测点。设$\bm n_j$为可行域凸包顶点协方差主轴的法向，基础候选包括圆心、当前位置、二者中点，以及
+主动测向需同时权衡移动与检测时间\cite{vanderhook2014}。本题在未选光学覆盖且$r_j>r_f$时，于圆心附近及行进方向构造有限测点。设$\bm n_j$为可行域凸包顶点协方差主轴的法向，基础候选包括圆心、当前位置、二者中点，以及
 \begin{equation}
  \bm c_j\pm d\bm n_j,\qquad
  d\in\{\min(100,0.30r_j),\min(150,0.50r_j),
@@ -1083,7 +1083,7 @@ $(0,-500,90^\circ)$后，交集缩小为5个顶点的多边形，
 近似表示接近源、继续测量以及较大位置不确定性造成的代价，并另计最终5秒清除费。近距预测分支直接计入5秒清除费，双负分支按收缩后的尺度计算相应后续费用。式中19米、每步6秒和半径惩罚系数均为费用代理参数，不承担完成证明。对各情景预计完成费用取均值，在通过式\eqref{eq:q4r-recovery}的参数中选择较小者。
 
 \paragraph{有限次择优单测}
-对称探点保证最坏情形下取得进展，却不一定利用了当前停靠位置。为此，在认证测向对之前增加一次可选补测。以当前位置$\bm x$、旧扇形方向$\bm u,\bm v$及完整外包圆心$\bm c$构造候选集合
+对称探点保证最坏情形下取得进展，却未必利用当前停靠位置。借鉴rollout以近似后续费用评价当前动作的思想\cite{bertsekas1997}，在认证测向对前比较一次可选补测。以当前位置$\bm x$、旧扇形方向$\bm u,\bm v$及完整外包圆心$\bm c$构造候选集合
 \begin{equation}
  \begin{split}
  \mathcal P={}&\{\bm x\}\cup
@@ -1264,18 +1264,36 @@ $(0,-500,90^\circ)$后，交集缩小为5个顶点的多边形，
  \item 问题四以21站全朝向发现和认证测向对处理阴性歧义。三次正式测试合计清除36个源，加权平均虚拟时间为\ClaimValue{q4-formal-average}秒/源；两批本地案例均完成全部清除，正式清除率则因缺少总源数而不予推断。
 \end{enumerate}
 
-\CumcmAIUsed{模型分析、程序与数值核验、论文文字完善和图表排版\cite{codex2026}}
+\begingroup
+\titlespacing{\section}{0pt}{0.9em}{0.5em}
+\CumcmAIUsed{模型分析、程序与数值核验、论文文字完善和图表排版}
 
+\linespread{1}\fontsize{10.5pt}{12.6pt}\selectfont
 \begin{thebibliography}{99}
+\setlength{\itemsep}{0pt}
+\setlength{\parsep}{0pt}
 \bibitem{boyd2004}
-Boyd S, Vandenberghe L. Convex Optimization[M]. Cambridge: Cambridge University Press, 2004.
+Boyd S, Vandenberghe L. \href{https://web.stanford.edu/~boyd/cvxbook/}{Convex Optimization}[M]. Cambridge: Cambridge University Press, 2004.
 \bibitem{tokekar2013}
-Tokekar P, Isler V. Sensor placement and selection for bearing sensors with bounded uncertainty[C]//2013 IEEE International Conference on Robotics and Automation. IEEE, 2013: 2515--2520.
+Tokekar P, Isler V. \href{https://tokekar.com/pubs/tokekar2013asensor.pdf}{Sensor placement and selection for bearing sensors with bounded uncertainty}[C]//2013 IEEE International Conference on Robotics and Automation. IEEE, 2013: 2515--2520.
+\bibitem{sutherland1974}
+Sutherland I E, Hodgman G W. \href{https://doi.org/10.1145/360767.360802}{Reentrant polygon clipping}[J]. Communications of the ACM, 1974, 17(1): 32--42.
+\bibitem{cortes2004}
+Cort\'es J, Mart\'inez S, Karata\c{s} T, et al. \href{https://doi.org/10.1109/TRA.2004.824698}{Coverage control for mobile sensing networks}[J]. IEEE Transactions on Robotics and Automation, 2004, 20(2): 243--255.
+\bibitem{dunavant1985}
+Dunavant D A. \href{https://doi.org/10.1002/nme.1620210612}{High degree efficient symmetrical Gaussian quadrature rules for the triangle}[J]. International Journal for Numerical Methods in Engineering, 1985, 21(6): 1129--1148.
+\bibitem{jolliffe2002}
+Jolliffe I T. \href{https://doi.org/10.1007/b98835}{Principal Component Analysis}[M]. 2nd ed. New York: Springer, 2002.
+\bibitem{croes1958}
+Croes G A. \href{https://doi.org/10.1287/opre.6.6.791}{A method for solving traveling-salesman problems}[J]. Operations Research, 1958, 6(6): 791--812.
+\bibitem{vanderhook2014}
+Vander Hook J, Tokekar P, Isler V. \href{https://doi.org/10.1002/rob.21499}{Cautious greedy strategy for bearing-only active localization: Analysis and field experiments}[J]. Journal of Field Robotics, 2014, 31(2): 296--318.
 \bibitem{welzl1991}
-Welzl E. Smallest enclosing disks (balls and ellipsoids)[C]//Maurer H, ed. New Results and New Trends in Computer Science. Lecture Notes in Computer Science, Vol. 555. Berlin: Springer, 1991: 359--370.
-\bibitem{codex2026}
-OpenAI. Codex（本轮系统标识为GPT-6）[CP]. 2026-09-13. 用于模型与程序核对、论文补写及图表排版，使用情况见支撑材料。
+Welzl E. \href{https://doi.org/10.1007/BFb0038202}{Smallest enclosing disks (balls and ellipsoids)}[C]//Maurer H, ed. New Results and New Trends in Computer Science. Lecture Notes in Computer Science, Vol. 555. Berlin: Springer, 1991: 359--370.
+\bibitem{bertsekas1997}
+Bertsekas D P, Tsitsiklis J N, Wu C. \href{https://doi.org/10.1023/A:1009635226865}{Rollout algorithms for combinatorial optimization}[J]. Journal of Heuristics, 1997, 3(3): 245--262.
 \end{thebibliography}
+\endgroup
 
 \CumcmAppendix
 \section{支撑材料与运行说明}\label{app:support}
