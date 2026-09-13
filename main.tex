@@ -217,26 +217,8 @@ A_{k,:}=(a_{k1},a_{k2}),
 \)，
 对应的边界直线为
 \(A_{j,:}\bm{p}=b_j\)，\(A_{k,:}\bm{p}=b_k\)。
-将两式联立，可写为
-\begin{equation}
-\begin{pmatrix}
-a_{j1} & a_{j2}\\
-a_{k1} & a_{k2}
-\end{pmatrix}
-\bm{p}
-=
-\begin{pmatrix}
-b_j\\ b_k
-\end{pmatrix}.
-\label{eq:q1-line-system}
-\end{equation}
-若
-\(
-\Delta_{jk}
-=a_{j1}a_{k2}-a_{j2}a_{k1}\neq0,
-\label{eq:q1-line-det}
-\)
-则两条边界不平行，其交点为
+将两式联立，可解得交点为
+
 \begin{equation}
 \bm{p}_{jk}
 =
@@ -247,28 +229,36 @@ a_{j1}b_k-b_j a_{k1}
 \end{pmatrix}.
 \label{eq:q1-line-intersection}
 \end{equation}
-另外还需将$\bm{p}_{jk}$代入所有半平面约束进行检验以使得两条边界得到的交点未必位于全部角域内，即须满足
+其中
+\(
+\Delta_{jk}
+=a_{j1}a_{k2}-a_{j2}a_{k1}\neq0,
+\label{eq:q1-line-det}
+\)
+表示两条边界不平行
+
+另外还需将$\bm{p}_{jk}$代入所有半平面约束进行检验即须满足
 \(
 A\bm{p}_{jk}\leq\bm{b}
 \label{eq:q1-intersection-check}
 \)
-于是，可行交点集合为
-\begin{equation}
+,则可行交点集合为
+\(
 \mathcal V_0=
 \left\{
 \bm{p}_{jk}:
 1\leq j<k\leq2n,\ 
-\Delta_{jk}\neq0,\ 
+\Delta_{jk}\neq0,
 A\bm{p}_{jk}\leq\bm{b}
 \right\}.
 \label{eq:q1-feasible-points}
-\end{equation}
+\)，
 再求其凸包并删除共线中间点，即可得到按边界顺序排列的定位多边形顶点集合
 \begin{equation}
 V=\{\bm{v}_1,\bm{v}_2,\ldots,\bm{v}_m\}
 =\operatorname{vertex}\!\left(
 \operatorname{conv}(\mathcal V_0)
-\right).
+\right)
 \label{eq:q1-vertex-set}
 \end{equation}
 
@@ -344,22 +334,32 @@ D(P)=\max_{1\le j,k\le m}
 等价于各顶点满足$(\bm{v}_j-\bm{a})^{\mathsf T}(\bm{v}_j-\bm{b})\leq0$。
 
 
-\textbf{计算结果与反例：}采用满足题设的几何算例。两次正交观测取为$(-500,0,0^\circ)$与$(0,-500,90^\circ)$。令$t=\tan1^\circ$，区域满足$|y|\le t(x+500)$、$|x|\le t(y+500)$。求交得到4个顶点，直径为24.6927米，直径圆心为$(0.152386,0.152386)$，覆盖半径为12.3464米，本例满足覆盖条件。
+\textbf{计算结果与反例：}首先构造满足题设的正交观测算例。取两次观测
+$(-500,0,0^\circ)$和$(0,-500,90^\circ)$，令
+$t=\tan1^\circ$，则定位区域满足
+$|y|\leq t(x+500)$和$|x|\leq t(y+500)$。
+该区域有4个顶点，直径为24.6927米；对应直径圆心为
+$(0.152386,0.152386)$，覆盖半径为12.3464米，故能够覆盖定位区域。
 
-但是，直径圆并不总能覆盖定位区域。取三次观测
+直径圆\textbf{并非总能}覆盖定位区域。取三次观测
 \begin{equation}
 \begin{array}{ll}
  \bm s_1=(-1018,0),&\theta_1=1^\circ,\\
  \bm s_2=(518,-500\sqrt3),&\theta_2=121^\circ,\\
- \bm s_3=(500,518\sqrt3),&\theta_3=241^\circ.
+ \bm s_3=(500,518\sqrt3),&\theta_3=241^\circ,
 \end{array}
 \label{eq:q1-example-input}
 \end{equation}
-其中三条误差边界沿等边三角形的有向边保留内侧，另外三条不切入三角形，交集恰为
+其角域交集恰为等边三角形
 $\operatorname{conv}\{(-18,0),(18,0),(0,18\sqrt3)\}$。
-真实源可取$(0,6\sqrt3)$，三次误差均约为$0.4151^\circ$，源到测点的距离均约1018.0530米，取接收半径1500米即可满足全部条件。因而这一反例能够由合法观测实现。
-
-该三角形的直径为36米。取底边为直径时，第三个顶点到中点的距离为$18\sqrt3=31.1769$米，大于圆半径18米，故覆盖失败。再加入观测$(0,-500,90^\circ)$，交集缩小为5个顶点的多边形，直径降为32.3755米，但仍不能被其直径圆覆盖。三组结果见\cref{tab:q1-result}和\cref{fig:q1-geometry}。
+取真实源$(0,6\sqrt3)$时，三次示向误差均约为
+$0.4151^\circ$，源到测点的距离均约1018.0530米，选取
+1500米接收半径即可满足题设。该三角形直径为36米，但第三个
+顶点到直径端点中点的距离为$18\sqrt3=31.1769$米，大于
+直径圆半径18米，因而覆盖失败。再加入观测
+$(0,-500,90^\circ)$后，交集缩小为5个顶点的多边形，
+直径降至32.3755米，但直径圆仍不能完全覆盖。三组结果见
+\cref{tab:q1-result}和\cref{fig:q1-geometry}。
 
 \begin{table}[!htbp]
 \centering\small
@@ -377,7 +377,7 @@ $\operatorname{conv}\{(-18,0),(18,0),(0,18\sqrt3)\}$。
 \end{table}
 \begin{figure}[!htbp]
 \centering
-\includegraphics[width=0.62\textwidth]{ai_version/figures/q1_geometry.pdf}
+\includegraphics[width=0.96\textwidth]{figs/q1_geometry_refined.pdf}
 \caption{三组合法观测的测点布局与定位区域}
 \label{fig:q1-geometry}
 \end{figure}
@@ -735,7 +735,7 @@ $\operatorname{conv}\{(-18,0),(18,0),(0,18\sqrt3)\}$。
     width=0.96\linewidth,
     height=0.42\textheight,
     keepaspectratio
-  ]{figs/q3r_04_candidates.pdf}
+  ]{figs/q3r_04_candidates_landscape_compact.pdf}
   \caption{主动测点构造及其接收与费用筛选}
   \label{fig:q3r-candidates}
 \end{figure}
@@ -752,7 +752,7 @@ $\operatorname{conv}\{(-18,0),(18,0),(0,18\sqrt3)\}$。
     width=0.96\linewidth,
     height=0.42\textheight,
     keepaspectratio
-  ]{figs/q3r_05_local_flow.pdf}
+  ]{figs/q3r_05_local_flow_landscape.pdf}
   \caption{完整光学覆盖、主动测向与圆心后备的源内决策流程}
   \label{fig:q3r-local-flow}
 \end{figure}
@@ -813,7 +813,7 @@ $\operatorname{conv}\{(-18,0),(18,0),(0,18\sqrt3)\}$。
     width=0.96\linewidth,
     height=0.42\textheight,
     keepaspectratio
-  ]{figs/q3r_06_global_flow.pdf}
+  ]{figs/q3r_06_global_flow_matched.pdf}
   \caption{原点扫描、联合任务调度与信息更新的全局闭环}
   \label{fig:q3r-global-flow}
 \end{figure}
@@ -821,6 +821,258 @@ $\operatorname{conv}\{(-18,0),(18,0),(0,18\sqrt3)\}$。
 
 % 本节为模型与算法正文。正式测试结果应另列题面要求的三次测试表，
 % 本地对照实验用于评价自由停靠、主动测向与少点覆盖的实际费用收益。
+
+\clearpage % 先排完问题三的浮动图，避免前一问的流程图进入本问正文。
+\subsection{问题四：基于全朝向发现与成对测向的混合干扰源清除}
+\label{sec:q4r}
+
+定向源的引入改变了无信号反馈的含义，但不会改变源位置固定、示向误差有界以及光学清除只受距离限制的条件。因此式\eqref{eq:q3r-total-time}的总时间目标不变，将模型调整集中在发现条件、测向收缩和任务服务方式上。图\ref{fig:q4r-architecture}给出两问的结构对应：全向情形依靠距离覆盖与圆心补测，混合情形则以全朝向发现和认证测向对维持完成保证；两者均在真实反馈到来后更新任务集合，而费用预测仅决定可执行方案的优先次序。
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.96\linewidth]{figs/q4r_01_architecture.pdf}
+  \caption{问题三与问题四的模型结构对应}
+  \label{fig:q4r-architecture}
+\end{figure}
+
+\subsubsection{定向辐射下的观测相容性与保守位置外包}
+\label{sec:q4r-observation}
+
+对一个确实存在的干扰源，记其隐状态为$\xi=(\bm q,R,\tau,\phi)$，其中$\bm q\in\mathcal D$为位置，$R\in[1000,1500]$为固定接收半径，$\tau\in\{\mathrm O,\mathrm D\}$分别表示全向与定向；定向角$\phi$对应单位法向量$\bm n_\phi=(\cos\phi,\sin\phi)^{\mathsf T}$。检测点$\bm p$能否接收到信号可写为
+\begin{equation}
+ V(\bm p;\xi)=
+ \mathbf 1_{\{\|\bm p-\bm q\|_2\le R\}}
+ \mathbf 1_{\{\tau=\mathrm O\ \text{或}\ \bm n_\phi^{\mathsf T}(\bm p-\bm q)\ge0\}}.
+ \label{eq:q4r-visibility}
+\end{equation}
+测向机返回的是检测点指向源的示向度，并非源的定向角。对于定向源，一次阴性观测只给出“超出接收半径或位于辐射背面”的析取约束，不能据此删除检测点周围的1000米圆域；近距反馈本身也以接收到信号为前提。
+
+为避免直接求解位置、半径与朝向联合约束所产生的非凸集合，采用两层信息表示。第一层维护包含真实位置的凸多边形外包$\overline F_j$，用于动作认证；第二层保存完整正、负观测历史，生成相容情景用于费用预测。设$\overline B(\bm p,r)$为闭圆域$B(\bm p,r)$的外接多边形，计算中取96边形并保留向外容差，示向半宽取$\delta_e=1.005^\circ$。直接观测更新为
+\begin{equation}
+ \overline F_j^+=
+ \begin{cases}
+ \overline F_j\cap\overline B(\bm p,1500)
+       \cap W(\bm p,\gamma,\delta_e),&\text{方向反馈},\\
+ \overline F_j\cap\overline B(\bm p,5),&\text{近距反馈},\\
+ \overline F_j,&\text{普通无信号反馈}.
+ \end{cases}
+ \label{eq:q4r-enclosure}
+\end{equation}
+这里的外包允许保留部分实际不相容的位置：方向反馈所蕴含的5米近距排除及普通阴性约束进入情景筛选，不为压缩位置域而破坏其凸性。若后续获得关于已知正锚点$\bm A$的认证距离界$d$，再以$\overline B(\bm A,d)$裁切外包。任意锚点距离上界与覆盖圆均由全部外包顶点计算并向外校正，不能由有限情景样本代替。
+
+\subsubsection{21站全朝向发现与无源判定}
+\label{sec:q4r-discovery}
+
+只使目标区域内每一点到某个检测站的距离小于1000米，并不能排除该站位于定向源背面的可能。为同时约束距离与朝向，选取含原点的21个固定检测站$S=\{\bm s_0,\ldots,\bm s_{20}\}$，其布局如图\ref{fig:q4r-discovery}所示。对目标区域内任意位置$\bm q$，若其周围1000米内的检测站能够从各侧包围$\bm q$，则任一经过$\bm q$的辐射半平面内都必有可接收检测站。
+
+这一条件通过完整矩形单元认证，而不是对有限位置和朝向抽样。将包围$\mathcal D$的正方形按四叉树细分，对与目标圆域相交的矩形$C$，定义见证站集合
+\begin{equation}
+ S_C=\left\{\bm s\in S:
+ \max_{\bm v\in\operatorname{vert}(C)}\|\bm s-\bm v\|_2
+ <1000-\varepsilon_g\right\},\qquad
+ C\subset\operatorname{int}\operatorname{conv}(S_C),
+ \label{eq:q4r-witness}
+\end{equation}
+其中$\varepsilon_g=10^{-4}$米，第二个包含关系也按凸包边界保留该内侧余量。未满足条件的单元继续细分，完全位于目标圆域之外的单元则不参与覆盖。当前布局得到10455个获证矩形，最深细分层数为17。
+
+式\eqref{eq:q4r-witness}的第一项利用距离函数的凸性，保证见证站到单元内任一点的距离均小于最小接收半径；第二项保证全朝向可见性。事实上，若某一单位向量$\bm n$使所有见证站均满足$\bm n^{\mathsf T}(\bm s-\bm q)\le0$，其凸包便只能位于经过$\bm q$的一侧闭半平面，不可能将$\bm q$包含在内部。因此至少存在一个见证站满足$\bm n^{\mathsf T}(\bm s-\bm q)>0$。于是，无论源的定向角如何，总有一个站能够检测到该源；全向源也自然满足该条件。
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.96\linewidth]{figs/q4r_02_discovery.pdf}
+  \caption{21站发现布局及一个矩形单元的全朝向覆盖见证}
+  \label{fig:q4r-discovery}
+\end{figure}
+
+图\ref{fig:q4r-discovery}(b)取获证单元$C=[900,1125]^2$及其三个见证站。虚线圆表示距示例源位置1000米的范围，浅蓝色为一个示例辐射半平面；实心站可见，空心站位于背面。该朝向仅用于说明，实际认证覆盖所有朝向，并不需要提前知道源的辐射方向。
+
+每个检测站仅扫描仍未判明存在性的频道，优先保持当前频道以减少换台。某频道只要出现一次方向或近距反馈，即确认存在源；若在全部21站均无信号，才由覆盖结论判为无源。若已确认16个不同频道有源，则由题设数量上界排除其余未知频道。检测站位置承担上述证明，不能仅因机器狗已靠近该站就将其视为完成，也不能将一次无信号等同于无源。全部频道存在性已判明后，不再保留剩余搜索站任务。
+
+\subsubsection{认证测向对与有限轮收缩}
+\label{sec:q4r-pair}
+
+在已获得方向反馈的锚点$\bm A$建立局部坐标，轴向单位向量$\bm u$沿示向度$\gamma$，$\bm v$与其正交。以$d$表示从该正锚点到源的保守距离上界，则源位于$0\le r\le d$、$|\theta-\gamma|\le\delta_e$的扇形内，其覆盖圆半径为$d/(2\cos\delta_e)$。由于该圆心可能处于辐射背面，补测点改为关于示向轴对称的一对位置
+\begin{equation}
+ \bm P_\pm=\bm A+ad\bm u\pm bd\bm v,
+ \qquad 0<a<1,\quad b>a\tan\delta_e.
+ \label{eq:q4r-points}
+\end{equation}
+对旧扇形内所有可能源位置，到任一探点的距离均不超过$\beta(a,b)d$，其中
+\begin{equation}
+ \beta(a,b)=\max\left\{
+ \sqrt{a^2+b^2},\ 
+ \sqrt{(\cos\delta_e-a)^2+(\sin\delta_e+b)^2}
+ \right\}.
+ \label{eq:q4r-beta}
+\end{equation}
+该最大值分别对应扇形顶点和远端角边界。要求$\beta d<1000$，即可保证两个探点均不因距离过远而失去信号，但不预先要求它们位于辐射正面。
+
+先检测离当前位置较近的探点。若获得方向反馈，则以该点及其新示向度建立扇形，并将距离界更新为$\beta d$；若获得近距反馈，直接原地清除。首个探点无信号时，必须继续检测同一对的另一个探点。两个探点均无信号意味着二者都位于定向源背面，此时可以得到另一类收缩
+\begin{equation}
+ d^+=\alpha(a)d,\qquad \alpha(a)=\frac{a}{\cos\delta_e},
+ \label{eq:q4r-alpha}
+\end{equation}
+而正锚点及其示向度保持不变。
+
+双负收缩的依据见图\ref{fig:q4r-pair}。若源的轴向坐标大于$ad$，则从正锚点到源的线段必与横截线$x=ad$相交；由$b>a\tan\delta_e$，交点位于$\bm P_-\bm P_+$之间。正锚点位于辐射闭半平面内，源位于其边界上，故该线段及交点均位于辐射闭半平面内；另一方面，两个探点均在背面的开半平面内，连接二者的线段也全部在背面，产生矛盾。因此轴向坐标不超过$ad$，由误差角约束即得式\eqref{eq:q4r-alpha}。这一推断依赖同一认证测向对的两次真实阴性反馈，单次阴性不具备此性质。
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.96\linewidth]{figs/q4r_03_pair_contraction.pdf}
+  \caption{认证测向对的构造与双负反馈下的距离收缩}
+  \label{fig:q4r-pair}
+\end{figure}
+
+图\ref{fig:q4r-pair}中，旧正锚点为$(0,0)$，$d=1500$米，两个探点为$(750,\pm120)$。若示例源位于$(600,0)$且向西辐射，即使两个探点均距源不足200米，也都会返回无信号；这时旧锚点仍可接收，双负反馈将距离界缩至约750.115米。图中的示例真实位置只用于解释几何关系，不参与实际选点。
+
+\begin{samepage}
+标准参数取$(a,b)=(0.50,0.08)$，有$\beta\approx0.509274$、$\alpha\approx0.500077$。从$d_0=1500$米出发，连续采用标准对，六轮后的覆盖圆半径不超过
+\begin{equation}
+ r_6\le\frac{1500\,[\max(\alpha,\beta)]^6}{2\cos\delta_e}
+ \approx13.087\text{ 米}<20\text{ 米}.
+ \label{eq:q4r-six}
+\end{equation}
+\end{samepage}
+故每个已发现源至多需要12次核心检测即可获得单点清除保证。完整位置外包还可能提前提供更小的覆盖圆；每次服务均比较它与扇形覆盖圆，采用已有保证中较紧者。
+
+为缩短常见情形下的移动和测量费用，从11组固定参数中择优选择认证测向对。设当前还可执行$k$轮，候选除满足距离条件外，还必须通过
+\begin{equation}
+ \frac{d\max\{\alpha(a),\beta(a,b)\}\rho^{k-1}}
+ {2\cos\delta_e}<20-\varepsilon_g,
+ \qquad \rho=0.510.
+ \label{eq:q4r-recovery}
+\end{equation}
+这使当前候选的任一反馈分支都能在余下轮次内退回标准方案完成清除，而不是要求每个自适应候选均以相同的比例收缩。每轮得到新距离界后，将其重新裁入位置外包；既有正观测还可进一步收紧距离界。
+
+\subsubsection{有限情景下的补测与光学清除竞选}
+\label{sec:q4r-local-cost}
+
+\paragraph{联合情景与认证测向对估价}
+费用模型需要同时预测源的位置和探点的可见性。依据完整外包构造不超过10个位置候选，结合历史正观测的距离下界生成至多4个半径候选，再以正、负观测相对于候选位置的方位边界划分可能朝向，保留满足全部历史反馈的全向或定向假设，最终选取至多24个联合情景$\mathcal H$。这里采用等权情景均值，没有假定题设误差服从某种概率分布。未采样到相容情景时，不据此排除源，而是执行标准认证测向对。
+
+对每组获准参数，按实际就近顺序预测第一探点及必要时的第二探点，累计移动和每次5秒的检测费用。正向分支采用$-0.8^\circ,0,0.8^\circ$三种误差情景裁切位置外包，再估计后续定位费用。记预测外包的覆盖圆半径为$r$，使用
+\begin{equation}
+ \widehat V(\bm p,\bm q,r)=
+ \frac{\max(0,\|\bm p-\bm q\|_2-19)}{5}
+ +6\left\lceil\frac{\log(\max(r,20)/20)}{\log(1/0.51)}\right\rceil
+ +0.2\max(0,r-20)
+ \label{eq:q4r-value}
+\end{equation}
+近似表示接近源、继续测量以及较大位置不确定性造成的代价，并另计最终5秒清除费。近距预测分支直接计入5秒清除费，双负分支按收缩后的尺度计算相应后续费用。式中19米、每步6秒和半径惩罚系数均为费用代理参数，不承担完成证明。对各情景预计完成费用取均值，在通过式\eqref{eq:q4r-recovery}的参数中选择较小者。
+
+\paragraph{有限次择优单测}
+对称探点保证最坏情形下取得进展，却不一定利用了当前停靠位置。为此，在认证测向对之前增加一次可选补测。以当前位置$\bm x$、旧扇形方向$\bm u,\bm v$及完整外包圆心$\bm c$构造候选集合
+\begin{equation}
+ \begin{split}
+ \mathcal P={}&\{\bm x\}\cup
+ \{\bm x+\lambda d\bm u+h\bm v:
+ \lambda\in\{0,0.15,0.30\},\ h\in H\}\\
+ &\cup\{\bm c+h\bm v:h\in H\},
+ \qquad H=\{-150,-75,75,150\}\text{ 米}.
+ \end{split}
+ \label{eq:q4r-single-points}
+\end{equation}
+过滤前至多17个候选，仅保留距当前位置不超过600米、位于3000米规划圆域内且本频道尚未测过的点。设$B(\bm x;\xi)$为从$\bm x$执行当前认证对的预计完成费用，则额外单测$\bm p$的评分为
+\begin{equation}
+ Q(\bm p)=\frac{\|\bm x-\bm p\|_2}{5}+5+
+ \frac{1}{|\mathcal H|}\sum_{\xi\in\mathcal H}
+ \begin{cases}
+ C_+(\bm p;\xi),&V(\bm p;\xi)=1,\\
+ B(\bm p;\xi),&V(\bm p;\xi)=0,
+ \end{cases}
+ \label{eq:q4r-single-price}
+\end{equation}
+其中$C_+$按新观测形成的位置外包估计清除费用：预测为近距时取5秒，预测外包已能单点覆盖时估算前往认证清除点的移动与成功费用，否则使用式\eqref{eq:q4r-value}并加5秒。阴性分支保留旧认证对作为后备，$B$也采用这一可提前清除的后续估价。只有$\min_{\bm p}Q(\bm p)+5<|\mathcal H|^{-1}\sum_\xi B(\bm x;\xi)$时才采用额外单测；不进行补测和进行补测所共有的首次换台费在此比较中抵消。
+
+每源额外单测至多3次，且每次源服务至多执行一次。真实阳性更新完整外包，并收紧原正锚点的距离界，不直接将额外测点替换为新锚点；真实阴性只更新历史，也不作为认证对的一半。若尚未达到清除条件，则基于新状态重新选择认证测向对。额外测量既不增加核心收缩轮数，也不重置核心预算。
+
+\paragraph{少量光学圆覆盖}
+光学清除不受辐射朝向影响，因此在外包较小但仍不能单点清除时，可直接以少量圆域覆盖代替继续射频定位。沿有限候选轴划分完整位置外包，将各凸分区$F_i$分别交给一个清除圆，要求
+\begin{equation}
+ \overline F_j=\bigcup_{i=1}^m F_i,\qquad
+ \max_{\bm v\in\operatorname{vert}(F_i)}\|\bm z_i-\bm v\|_2
+ \le r_o,\qquad m\le3,\quad r_o=19.99999\text{ 米}.
+ \label{eq:q4r-optical-cover}
+\end{equation}
+每个凸分区由一个圆完整覆盖，故这里不只是检验原多边形顶点是否落在几个圆的并集中。当前策略在覆盖半径不超过60米且存在可用情景时尝试二点或三点覆盖，并在可行清除中心集合内缩短移动路线。
+
+对情景$\xi$，设依次访问$\bm z_1,\ldots,\bm z_m$时首次成功位置为$\bm z_{\ell(\xi)}$，到该处的累计移动距离为$L_{\ell(\xi)}$，下一任务的参考入口为$\bm h$。预计光学费用为
+\begin{equation}
+ \widehat C_{\mathrm{opt}}=
+ \frac1{|\mathcal H|}\sum_{\xi\in\mathcal H}
+ \left[\frac{L_{\ell(\xi)}}5+3\bigl(\ell(\xi)-1\bigr)+5
+       +\frac{\|\bm z_{\ell(\xi)}-\bm h\|_2}{5}\right],
+ \label{eq:q4r-optical-cost}
+\end{equation}
+无后续任务时省略末项。认证对的预计费用则加上必要换台费及从情景源位置前往$\bm h$的预计路程，得到$\widehat C_{\mathrm{RF}}$。仅当$\widehat C_{\mathrm{opt}}+1<\widehat C_{\mathrm{RF}}$时采用光学路线。各分支离开位置仍是近似值，因而该比较不构成逐情景费用优势证明；清除成功的保证来自式\eqref{eq:q4r-optical-cover}。
+
+实际服务按图\ref{fig:q4r-service}执行：先检查单点清除，再评估至多一次额外单测；得到新反馈后再次检查单点清除，必要时重选认证对并与光学覆盖竞选。光学路线一经选定便连续执行，首次成功即停止，单个圆未命中按3秒正常计费。若未采用光学路线，则完整执行认证反馈步骤后返回全局调度。
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.96\linewidth]{figs/q4r_04_service_flow.pdf}
+  \caption{一次源服务中的局部决策顺序}
+  \label{fig:q4r-service}
+\end{figure}
+
+\subsubsection{基于入口与出口的有向任务调度}
+\label{sec:q4r-scheduling}
+
+任务集合仍由未知频道的搜索任务和已发现源的服务任务组成，但源任务的费用不能仅用一个位置代表。机器狗通常先到某个探点，完成定位清除后才从源附近离开，因此为任务$j$设置候选入口集合$E_j$、预计出口$\bm x_j$和固定服务代理$f_j$。搜索站的入口、出口均为实际站点坐标；已有单点清除保证时，两者取认证圆心并令$f_j=5$；尚需测向时，入口取当前证书的两个探点，出口取完整位置外包的面积质心，退化时取覆盖圆心。
+
+对尚需测向的源，以$\lceil\log_2(r_j/20)\rceil$估计剩余收缩次数，将其限制在至少1轮和当前剩余轮数之间，记为$h_j$，并取$f_j=5h_j+5$。搜索站的固定服务代理取0，站内实际检测次数和换台费不在此层展开。设前一任务的预计出口为$\bm x_i$，按离该出口最近的入口确定转场费用
+\begin{equation}
+ \begin{split}
+ \bm e_j(i)&=\arg\min_{\bm e\in E_j}\|\bm x_i-\bm e\|_2,\\
+ w_{ij}&=\frac{\|\bm x_i-\bm e_j(i)\|_2+
+                     \|\bm e_j(i)-\bm x_j\|_2}{5}+f_j.
+ \end{split}
+ \label{eq:q4r-directed}
+\end{equation}
+入口选择首先比较接近距离，并非直接最小化整条边权。由于入口和出口并不重合，一般有$w_{ij}\ne w_{ji}$。以机器狗实际位置为起点，对开放任务序列$\pi$按$\sum_k w_{\pi_{k-1},\pi_k}$评分，不附加返回原点的路程。
+
+求解时，先形成完整待访站序列，再将各已发现源逐一插入使总评分增加最少的位置；同时构造先服务已知源的候选，与前者比较。对较优序列进行至多3轮区间反转改进，每次均重新计算全部有向费用，避免套用对称路线的局部边差。该过程得到的是当前任务代理下的启发式访问顺序，未来观测、扫描费用和真实清除终点尚未完全展开，不能等同于真实总时间的最优路线。
+
+每次仅执行序列的首任务。搜索站完成当前未知频道的扫描批次后重排；源任务则在一次完整认证反馈步骤或清除结束后重排，无须持续服务到该源全部清除。这里“完整”是指首探获得有效方向即可更新证书，首探无信号则必须完成第二探；两次阴性之间不插入其他频道任务。各源的正锚点、距离界、累计轮数以及额外单测次数跨任务切换持续保存。固定位置、半径与辐射朝向使旧证据在服务恢复时仍然有效，这一持久状态是细粒度调度不损失完成保证的基础。
+
+\subsubsection{有限完成性与数值检验}
+\label{sec:q4r-completion}
+
+算法仍以所有频道均已排除或其源已清除为结束条件，见式\eqref{eq:q3r-stop}。全朝向发现保证每个存在的源会进入服务集合；认证测向对保证每个源至多六轮后可清除；额外单测受到独立配额限制，多点光学路线则覆盖完整位置外包。因此每次高层任务都完成一个搜索站、获得一次合法收缩或清除一个源，不会因反复补测而无限推迟必要步骤。至多21次站点扫描与每源六次收缩、一次清除给出
+\begin{equation}
+ N_{\mathrm{task}}\le21+16\times7=133,\qquad
+ N_m\le21\times20+16\times12+16\times3=660.
+ \label{eq:q4r-actions}
+\end{equation}
+每源至多执行一条三点光学路线，故成功清除至多16次、正常未命中至多32次。21段站点移动、192段核心检测移动和48段光学移动均位于3000米规划圆域内，每段以6000米作保守估计；额外48段单测移动各不超过600米。将这些上界代入统一费用式，得到默认策略的虚拟时间上界
+\begin{equation}
+ \begin{split}
+ T&\le\frac{261\times6000+48\times600}{5}
+       +660\times6+32\times3+16\times5\\
+  &=323096\text{ 秒}<360000\text{ 秒}.
+ \end{split}
+ \label{eq:q4r-time-bound}
+\end{equation}
+该界以题设反馈正确、动作确认及几何证书有效为前提，针对每源12次核心检测、3次额外单测和最多3点光学覆盖的默认配置。它是虚拟行动费用的最坏情形界，不代表典型运行时间，也不替代现实计算与通信截止控制。认证清除失败、完整覆盖路线全部未命中或正观测外包为空时，应报告证据矛盾，不能将异常转换为无源或完成状态。
+
+表\ref{tab:q4r-results}汇总两批本地合成案例的执行结果。普通随机批次包含20局，扩展批次包含100局，后者还包含外向环形、网格节点、全向源及示向度跨零等情形。平均每源时间按各局总虚拟时间之和除以总源数计算，包含全部移动、检测、换台、光学未命中和完成未知频道排除的费用。
+\begin{table}[htbp]
+ \centering
+ \caption{混合源策略在既有本地合成案例中的执行结果}
+ \label{tab:q4r-results}
+ \begin{tabular}{lrrrr}
+  \toprule
+  案例批次 & 局数 & 清除源数/总源数 & 平均每源时间/秒 & 光学未命中次数\\
+  \midrule
+  普通随机 &20&257/257&449.081&43\\
+  扩展分布 &100&1359/1359&429.809&271\\
+  \bottomrule
+ \end{tabular}
+\end{table}
+两批案例中的全部源均完成清除，与有限完成性分析一致，但有限案例不能替代连续几何证明；不同批次的源配置与分布不同，其平均费用也不宜直接解释为策略改善幅度。这些记录属于本地验证，并非题目要求的正式模拟器成绩。
+
+
+
 
 %============================================================
 % 七、模型检验与敏感性分析
