@@ -121,6 +121,23 @@
     "maximum_first_probe_source_distance_m": 763.9112505202178,
     "standard_six_round_radius_m": 13.086935422086993,
     "loose_0510_six_round_radius_m": 13.199246312727878,
+    "scalar_roundoff": {
+      "scope": "outward scalar arithmetic only, using stored contraction factors; not an interval proof of all geometry",
+      "distance_upper_m": 1500.0,
+      "outward_tol_m": 1e-08,
+      "largest_stored_branch_factor": 0.6670832032063168,
+      "all_pairs_factor_upper": 0.6671,
+      "scalar_roundoff_per_step_upper_m": 2e-08,
+      "contraction_rounds": 6,
+      "distance_error_recurrence": "E_0=0; E_(t+1) <= 0.6671*E_t + 2e-8 m",
+      "distance_error_sum": "2e-8 * sum(0.6671**j for j in range(6)) m",
+      "distance_error_upper_m": 5.4783151763820424e-08,
+      "radius_error_formula": "E_6/(2*cos(delta)) + 2e-8 m; includes final circle outward rounding",
+      "radius_error_upper_m": 4.739579022181125e-08,
+      "stated_conservative_radius_error_m": 1e-06,
+      "pair_admission_radius_margin_m": 0.0001,
+      "tightening_does_not_increase_distance": true
+    },
     "adaptive_pairs": [
       [
         0.5,

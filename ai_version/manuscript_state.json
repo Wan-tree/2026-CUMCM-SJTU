@@ -3,14 +3,14 @@
   "project": {
     "id": "cumcm2026-b-ai",
     "title": "B题四问模型与计算",
-    "lifecycle_stage": "four_question_reconstructed_manuscript",
+    "lifecycle_stage": "reconstructed_framework_with_verified_calculations",
     "main_manuscript": "../main_ai.tex",
     "evidence_scope": "离线几何与本地合成案例；官方成绩和人工核验尚未提供"
   },
   "artifacts": [
     {
       "path": "../main_ai.tex",
-      "role": "四问、共同费用度量、检验、参考文献与附录",
+      "role": "按main.tex框架组织的四问模型、求解、检验、评价与附录",
       "status": "CURRENT"
     },
     {
@@ -89,9 +89,9 @@
   ],
   "model_scope": {
     "Q1": "区分角域交集与物理相容集；检验直径及圆域覆盖",
-    "Q2": "首次环扇形未裁切时的四圆精确保证域；保证接收域内的有限网格最坏后验直径上界求解",
-    "Q3": "全向源责任区搜索、冻结任务标签上的加权伪度量、完整清除与圆心后备",
-    "Q4": "混合源连续全方向覆盖、成对认证收缩、择优单测与有向服务费用"
+    "Q2": "首次环扇形未裁切时四圆精确保证域；有限网格内以最坏直径上界估计选点",
+    "Q3": "全向源责任区搜索、加权平均距离排序、完整光学覆盖与圆心补测",
+    "Q4": "混合源连续全朝向搜索、成对测向收缩、额外单测与有向费用排序"
   },
   "numerical_evidence": {
     "Q2": {
@@ -100,7 +100,7 @@
         550
       ],
       "guaranteed_upper_m": 110.99577582371631,
-      "interpretation": "保证接收域内有限网格候选的保守后验直径上界，不作连续全域最优性声明"
+      "interpretation": "有限网格候选的保守几何上界数值估计，不作连续全域最优或全部浮点误差保证"
     },
     "Q3": {
       "execution_scope": "本文采用策略的20组实际运行记录",
@@ -108,7 +108,7 @@
       "sources": 247,
       "all_cleared": true,
       "time_per_source_s": 232.80166795951416,
-      "metric_geometry_evidence": "q3_results.json: geometry_example"
+      "distance_geometry_evidence": "q3_results.json: geometry_example"
     },
     "Q4": {
       "execution_scope": "重算既有20组正常案例与100组扩展案例；本轮另实际运行1个正常案例",
@@ -137,7 +137,7 @@
   },
   "metrics": {
     "virtual_time": "完整行动费用，包含清除最后一个源后的未知频道排除",
-    "mean_per_source": "总虚拟时间除以总源数，非各局每源时间的不加权平均",
+    "mean_per_source": "总虚拟时间除以总清除数；所列案例全部清除，故等于除以总源数，非逐局均值的简单平均",
     "wall_time": "独立报告，与虚拟时间分开",
     "uncertainty": "案例统计描述本文策略在已保存本地合成案例上的结果，不外推官方分布"
   },
@@ -168,27 +168,58 @@
   "ai_disclosure": {
     "tool": "Codex",
     "model": "GPT-6",
-    "date": "2026-09-12",
+    "date": "2026-09-12至2026-09-13",
     "details": "AI工具使用详情.tex",
     "human_verification": "NOT_CONFIRMED"
   },
   "delivery": {
     "official_submission_ready": false,
     "final_pdf_checks": {
-      "status": "PASS",
-      "total_pages": 227,
+      "total_pages": 232,
       "abstract_pages": 1,
-      "body_and_references_pages": 23,
-      "appendix_pages": 203,
-      "pdf_bytes": 3781566,
+      "body_and_references_pages": 20,
+      "appendix_pages": 211,
+      "pdf_bytes": 3896083,
       "paper_size": "A4",
       "pdf_format": "1.4",
       "missing_characters": false,
       "undefined_references": false,
       "overfull_boxes": false,
       "first_abstract_paragraph_indent_em": 2,
-      "complete_unique_source_listings": 41
+      "complete_unique_source_listings": 41,
+      "body_code_paths_or_function_names": 0,
+      "body_figures": 4,
+      "numerical_macros_used": 27,
+      "all_fonts_embedded": true,
+      "ai_disclosure_pages": 2,
+      "status": "PASS"
     },
     "reason": "论文、计算材料和PDF已完成本地核验；正式测试材料及人工确认尚未提供"
+  },
+  "manuscript_structure": {
+    "template": "../main.tex",
+    "numbered_sections": [
+      "问题重述",
+      "问题分析",
+      "模型假设",
+      "符号说明",
+      "数据与预处理",
+      "模型建立与求解",
+      "模型检验与敏感性分析",
+      "模型评价与推广",
+      "结论",
+      "参考文献"
+    ],
+    "questions_under_model_section": 4,
+    "body_figures": [
+      "figures/q1_geometry.pdf",
+      "figures/q2_geometry.pdf",
+      "figures/q3_geometry.pdf",
+      "figures/q4_geometry.pdf"
+    ],
+    "figure_script": "make_paper_figures.py",
+    "figure_evidence": "figures/paper_figures.json",
+    "reference_papers_use": "六篇用户提供PDF仅用于结构和图文组织参考，未借用数值结论",
+    "body_focus": "几何关系、关键推导、行动选择和计算结果；程序、复算命令及补充边界计算集中附录"
   }
 }

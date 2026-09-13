@@ -166,7 +166,6 @@
         "movement_proxy_s": 281.6552506059644
       }
     ],
-    "triangle_inequality_passed": true,
     "self_distance_zero": true,
     "production_open_route_matches_exhaustive": true,
     "best_weighted_route": "SBCA",
@@ -1175,5 +1174,149 @@
     "actions_sha256": "238580b3c632fd60c3acff62aec329789fcff0e68cbff3fb8de30a12ea150dba",
     "all_audits_passed": true,
     "same_as_saved_execution": true
+  },
+  "discovery_geometry": {
+    "scope": "Exact-circle formulas and full-vertex checks of the current outer-polygon responsibility regions; no case execution.",
+    "target_radius_m": 1800.0,
+    "reception_radius_lower_m": 1000.0,
+    "ring_radius_m": 1130.0,
+    "reference_stations_m": [
+      [
+        0.0,
+        0.0
+      ],
+      [
+        1130.0,
+        0.0
+      ],
+      [
+        565.0000000000001,
+        978.6087062764157
+      ],
+      [
+        -564.9999999999998,
+        978.6087062764158
+      ],
+      [
+        -1130.0,
+        1.3838508830365092e-13
+      ],
+      [
+        -565.0000000000005,
+        -978.6087062764154
+      ],
+      [
+        565.0000000000001,
+        -978.6087062764157
+      ]
+    ],
+    "source_domain_sides": 64,
+    "station_distance_added_margin_m": 1e-06,
+    "station_distance_upper_definition": "max_computed_vertex_distance_m + station_distance_added_margin_m",
+    "continuous_annulus_radius_interval_m": [
+      1000.0,
+      1800.0
+    ],
+    "continuous_nearest_outer_station_angle_bound_deg": 30.0,
+    "continuous_annulus_endpoint_bounds": [
+      {
+        "source_radius_m": 1000.0,
+        "distance_upper_m": 565.4047996322356
+      },
+      {
+        "source_radius_m": 1800.0,
+        "distance_upper_m": 996.9496764656195
+      }
+    ],
+    "continuous_annulus_distance_upper_m": 996.9496764656195,
+    "continuous_feasible_ring_radius_interval_m": [
+      1122.955832457922,
+      1732.0508075688772
+    ],
+    "continuous_interval_note": "Closed interval for the exact circle and non-strict reception inequality; numerical outer regions require a separate strict check.",
+    "regions": [
+      {
+        "region_index": 0,
+        "reference_station_m": [
+          0.0,
+          0.0
+        ],
+        "vertex_count": 6,
+        "max_computed_vertex_distance_m": 652.4058043228413,
+        "station_distance_upper_m": 652.4058053228413,
+        "reception_margin_m": 347.5941946771587
+      },
+      {
+        "region_index": 1,
+        "reference_station_m": [
+          1130.0,
+          0.0
+        ],
+        "vertex_count": 15,
+        "max_computed_vertex_distance_m": 997.1482337792887,
+        "station_distance_upper_m": 997.1482347792887,
+        "reception_margin_m": 2.851765220711286
+      },
+      {
+        "region_index": 2,
+        "reference_station_m": [
+          565.0000000000001,
+          978.6087062764157
+        ],
+        "vertex_count": 15,
+        "max_computed_vertex_distance_m": 998.7389609124658,
+        "station_distance_upper_m": 998.7389619124658,
+        "reception_margin_m": 1.261038087534189
+      },
+      {
+        "region_index": 3,
+        "reference_station_m": [
+          -564.9999999999998,
+          978.6087062764158
+        ],
+        "vertex_count": 15,
+        "max_computed_vertex_distance_m": 998.7389609124657,
+        "station_distance_upper_m": 998.7389619124657,
+        "reception_margin_m": 1.2610380875343026
+      },
+      {
+        "region_index": 4,
+        "reference_station_m": [
+          -1130.0,
+          1.3838508830365092e-13
+        ],
+        "vertex_count": 15,
+        "max_computed_vertex_distance_m": 997.1482337792891,
+        "station_distance_upper_m": 997.148234779289,
+        "reception_margin_m": 2.851765220710945
+      },
+      {
+        "region_index": 5,
+        "reference_station_m": [
+          -565.0000000000005,
+          -978.6087062764154
+        ],
+        "vertex_count": 15,
+        "max_computed_vertex_distance_m": 998.738960912466,
+        "station_distance_upper_m": 998.738961912466,
+        "reception_margin_m": 1.2610380875339615
+      },
+      {
+        "region_index": 6,
+        "reference_station_m": [
+          565.0000000000001,
+          -978.6087062764157
+        ],
+        "vertex_count": 15,
+        "max_computed_vertex_distance_m": 998.738960912466,
+        "station_distance_upper_m": 998.738961912466,
+        "reception_margin_m": 1.2610380875339615
+      }
+    ],
+    "max_computed_vertex_distance_m": 998.738960912466,
+    "max_station_distance_upper_m": 998.738961912466,
+    "minimum_reception_margin_m": 1.2610380875339615,
+    "all_regions_strictly_covered": true,
+    "numerical_scope": "Double-precision construction with outward geometry margins and complete vertex checks; no interval-arithmetic rounding proof."
   }
 }

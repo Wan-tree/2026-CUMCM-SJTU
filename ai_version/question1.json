@@ -173,5 +173,98 @@
       "covered": false
     }
   },
-  "verification": "analytic and edge-case assertions passed"
+  "verification": "analytic, edge-case and numerical-boundary assertions passed",
+  "numerical_boundary_checks": {
+    "nearly_parallel": {
+      "observations": [
+        [
+          0.0,
+          1.0,
+          359.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.00000000001
+        ]
+      ],
+      "compatible_source": [
+        100.0,
+        0.5
+      ],
+      "compatible_reception_radius_m": 1000.0,
+      "result": {
+        "status": "numerical_uncertain",
+        "vertices": []
+      },
+      "explanation": "The exact-angle region is bounded; the stored-coefficient test cannot certify a recession ray accepted only by ANGLE_TOL"
+    },
+    "circle_boundary": {
+      "vertices": [
+        [
+          -1.0,
+          0.0
+        ],
+        [
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.00000005
+        ]
+      ],
+      "result": {
+        "diameter": 2.0,
+        "endpoints": [
+          [
+            -1.0,
+            0.0
+          ],
+          [
+            1.0,
+            0.0
+          ]
+        ],
+        "center": [
+          0.0,
+          0.0
+        ],
+        "radius": 1.0,
+        "radius_needed": 1.00000005,
+        "covered": false
+      },
+      "explanation": "A vertex 5e-8 m outside the diameter circle is rejected by the exact stored-vertex dot-product predicate"
+    },
+    "transformed_cases": [
+      {
+        "rotation_deg": 15,
+        "diameter_error_m": -6.750155989720952e-14,
+        "coverage_changed": true,
+        "coverage_boundary_difference_m": 4.618527782440651e-14
+      },
+      {
+        "rotation_deg": 80,
+        "diameter_error_m": 7.815970093361102e-14,
+        "coverage_changed": false,
+        "coverage_boundary_difference_m": 3.552713678800501e-15
+      },
+      {
+        "rotation_deg": 179,
+        "diameter_error_m": -1.4566126083082054e-13,
+        "coverage_changed": true,
+        "coverage_boundary_difference_m": 2.6645352591003757e-14
+      },
+      {
+        "rotation_deg": 270,
+        "diameter_error_m": -1.0658141036401503e-13,
+        "coverage_changed": true,
+        "coverage_boundary_difference_m": 1.4210854715202004e-14
+      }
+    ],
+    "transformed_check": "Diameter agrees within 1e-6 m; any changed coverage decision occurs within 1e-10 m of the circle boundary, not exact Boolean invariance",
+    "all_checks_passed": true
+  },
+  "numerical_scope": "Exact rational coverage predicates apply to stored vertex values; trigonometry and half-plane intersections remain floating point",
+  "uncertain_status": "numerical_uncertain: a recession direction passes the tolerance check but fails the exact stored-coefficient check"
 }

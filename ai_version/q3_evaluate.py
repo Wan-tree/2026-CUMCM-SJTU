@@ -1,6 +1,7 @@
 """问题三当前全向源策略的便携本地复算。
 
 默认复算 seed=8293100；--batch normal20 复算完整 20 例。
+--geometry-only 只计算路线算例与七责任区覆盖，不运行任何案例。
 --output 可选，只保存紧凑汇总；默认不写文件、不连接官方接口。
 真实位置只由模拟器和运行结束后的独立审计使用，不传入控制器。
 """
@@ -155,8 +156,6 @@ def geometric_example():
     weighted = {a: {b: 0. if a == b else math.fsum(
         w*v*math.dist(p, q) for p, w in nodes[a] for q, v in nodes[b])
         for b in nodes} for a in nodes}
-    assert all(weighted[a][c] <= weighted[a][b]+weighted[b][c]+1e-9
-               for a, b, c in itertools.product(nodes, repeat=3))
     paths = []
     for order in itertools.permutations("ABC"):
         edges = list(zip(("S",)+order, order))
@@ -171,11 +170,84 @@ def geometric_example():
     assert math.isclose(actual[1], best["weighted_length_m"], abs_tol=1e-9)
     return {"scope": "Exact discrete task-distance calculation; no RF/clear costs or online replan.",
             "nodes": nodes, "weighted_distance_m": weighted, "all_open_paths": paths,
-            "triangle_inequality_passed": True, "self_distance_zero": True,
+            "self_distance_zero": True,
             "production_open_route_matches_exhaustive": True,
             "best_weighted_route": best["route"],
             "best_weighted_length_m": best["weighted_length_m"],
             "best_movement_proxy_s": best["movement_proxy_s"]}
+
+
+def discovery_geometry():
+    """Rebuild the actual outer-polygon regions and audit every vertex.
+
+    The annulus calculation uses the exact radius-1800 circle. Region bounds
+    instead use the controller's 64-sided enclosing polygon, including its
+    outward clipping tolerances. The recorded station_distance_upper adds
+    DISTANCE_MARGIN after taking the maximum computed vertex distance; it is
+    not an interval-arithmetic bound on every floating-point operation.
+    """
+    sys.path.insert(0, str(PROGRAM))
+    from run_q3 import DEFAULT_POLICY
+    from q3_discovery_regions import (build_regions, DISTANCE_MARGIN,
+                                      RECEPTION_LOWER)
+    from q3_state import TARGET_RADIUS
+
+    ring_radius = float(DEFAULT_POLICY["station_radius"])
+    stations = [(0., 0.)] + [
+        (ring_radius * math.cos(k * math.pi / 3),
+         ring_radius * math.sin(k * math.pi / 3)) for k in range(6)]
+    regions = build_regions(stations)
+    rows = []
+    for region in regions:
+        raw = max(math.dist(vertex, region["station"])
+                  for vertex in region["vertices"])
+        upper = region["station_distance_upper"]
+        assert math.isclose(upper, raw + DISTANCE_MARGIN, abs_tol=1e-12,
+                            rel_tol=0.)
+        assert upper < RECEPTION_LOWER
+        rows.append({"region_index": region["index"],
+                     "reference_station_m": list(region["station"]),
+                     "vertex_count": len(region["vertices"]),
+                     "max_computed_vertex_distance_m": raw,
+                     "station_distance_upper_m": upper,
+                     "reception_margin_m": RECEPTION_LOWER - upper})
+
+    angle = math.pi / 6
+    endpoints, intervals = [], []
+    for rho in (RECEPTION_LOWER, TARGET_RADIUS):
+        distance = math.sqrt(rho*rho + ring_radius*ring_radius
+                             - 2*rho*ring_radius*math.cos(angle))
+        endpoints.append({"source_radius_m": rho,
+                          "distance_upper_m": distance})
+        half_width = math.sqrt(RECEPTION_LOWER**2
+                               - (rho*math.sin(angle))**2)
+        intervals.append((rho*math.cos(angle) - half_width,
+                          rho*math.cos(angle) + half_width))
+    feasible_interval = [max(0., *(p[0] for p in intervals)),
+                         min(p[1] for p in intervals)]
+    assert feasible_interval[0] < ring_radius < feasible_interval[1]
+    return {
+        "scope": "Exact-circle formulas and full-vertex checks of the current outer-polygon responsibility regions; no case execution.",
+        "target_radius_m": TARGET_RADIUS,
+        "reception_radius_lower_m": RECEPTION_LOWER,
+        "ring_radius_m": ring_radius,
+        "reference_stations_m": stations,
+        "source_domain_sides": regions[0]["source_domain_sides"],
+        "station_distance_added_margin_m": DISTANCE_MARGIN,
+        "station_distance_upper_definition": "max_computed_vertex_distance_m + station_distance_added_margin_m",
+        "continuous_annulus_radius_interval_m": [RECEPTION_LOWER, TARGET_RADIUS],
+        "continuous_nearest_outer_station_angle_bound_deg": 30.,
+        "continuous_annulus_endpoint_bounds": endpoints,
+        "continuous_annulus_distance_upper_m": max(p["distance_upper_m"] for p in endpoints),
+        "continuous_feasible_ring_radius_interval_m": feasible_interval,
+        "continuous_interval_note": "Closed interval for the exact circle and non-strict reception inequality; numerical outer regions require a separate strict check.",
+        "regions": rows,
+        "max_computed_vertex_distance_m": max(p["max_computed_vertex_distance_m"] for p in rows),
+        "max_station_distance_upper_m": max(p["station_distance_upper_m"] for p in rows),
+        "minimum_reception_margin_m": min(p["reception_margin_m"] for p in rows),
+        "all_regions_strictly_covered": True,
+        "numerical_scope": "Double-precision construction with outward geometry margins and complete vertex checks; no interval-arithmetic rounding proof.",
+    }
 
 
 def main():
@@ -183,11 +255,23 @@ def main():
     selection = parser.add_mutually_exclusive_group()
     selection.add_argument("--seed", type=int)
     selection.add_argument("--batch", choices=("normal20",))
+    selection.add_argument("--geometry-only", action="store_true")
     parser.add_argument("--output", type=Path)
     parser.add_argument("--worker-seed", type=int, help=argparse.SUPPRESS)
     args = parser.parse_args()
     if args.worker_seed is not None:
         print(json.dumps(worker(args.worker_seed), ensure_ascii=False, allow_nan=False))
+        return 0
+    if args.geometry_only:
+        report = {"scope": "Pure geometric calculations; no case execution.",
+                  "geometry_example": geometric_example(),
+                  "discovery_geometry": discovery_geometry()}
+        encoded = json.dumps(report, ensure_ascii=False, separators=(",", ":"),
+                             allow_nan=False)+"\n"
+        if args.output:
+            args.output.parent.mkdir(parents=True, exist_ok=True)
+            args.output.write_text(encoded, encoding="utf-8")
+        print(encoded, end="")
         return 0
     saved_path = Path(__file__).with_name("q3_results.json")
     saved = json.loads(saved_path.read_text(encoding="utf-8-sig"))
@@ -216,7 +300,8 @@ def main():
     report = {"scope": "Local synthetic, not official test results",
               "source_sha256": before, "support_provenance": support_provenance(),
               "reference_results_sha256": hashlib.sha256(saved_path.read_bytes()).hexdigest(),
-              "geometry_example": geometric_example(), "summary": summarize(rows),
+              "geometry_example": geometric_example(),
+              "discovery_geometry": discovery_geometry(), "summary": summarize(rows),
               "all_reproduced": all(r["reproduced"] for r in rows), "cases": rows}
     encoded = json.dumps(report, ensure_ascii=False, separators=(",", ":"), allow_nan=False)+"\n"
     if args.output:

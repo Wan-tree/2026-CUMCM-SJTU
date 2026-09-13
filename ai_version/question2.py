@@ -153,15 +153,21 @@ def score(q, delta, tolerance=.05, first_point=(0., 0.), bearing_deg=0.):
     for i in range(bins):
         add(lo+(hi-lo)*i/bins, lo+(hi-lo)*(i+1)/bins)
     splits = 0
-    while -heap[0][0]-sampled > tolerance and splits < 20000:
+    split_limit = 20000
+    while -heap[0][0]-sampled > tolerance and splits < split_limit:
         _, a, b = heapq.heappop(heap)
         add(a, (a+b)/2)
         add((a+b)/2, b)
         splits += 1
     direction = max(sampled, -heap[0][0])
+    angle_gap = direction-sampled
+    reached_tolerance = angle_gap <= tolerance
     return dict(a_m=q[0], b_m=q[1], direction_sampled_m=sampled,
                 direction_upper_m=direction, near_upper_m=2*NEAR,
-                angle_gap_m=direction-sampled,
+                angle_gap_m=angle_gap, angle_tolerance_m=tolerance,
+                reached_tolerance=reached_tolerance,
+                termination_reason='tolerance' if reached_tolerance else 'split_limit',
+                split_limit=split_limit,
                 objective_upper_m=max(2*NEAR, direction),
                 worst_sample_angle_deg=math.degrees(worst_angle) % 360,
                 exact_margin_m=R_MIN-exact_safe_distance(q, delta),

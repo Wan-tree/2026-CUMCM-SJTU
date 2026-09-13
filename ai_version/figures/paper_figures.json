@@ -1,0 +1,33 @@
+{
+  "scope": "Deterministic geometry from saved model calculations, no random sampling",
+  "style_reference": "main.tex and figs: blue stations, pale regions, gold dashed circles, white background",
+  "source_sha256": {
+    "question1.json": "054662f9cc65e1a361bed5c814d229a5c7a59b72cb556d0cfb96f64fa29d2ece",
+    "question2_results.json": "7ad9b7c2050493f6563ee940e1d5a4688f289dd52547a39eadc5352cf00809e0",
+    "q3_results.json": "7b8f160143275ac1a017c01608c7677de90326d250b651d2d24fb6ab4177dd04",
+    "q4_geometry_results.json": "bb6cdfe4b522f26b802766338f3895b7724c9b5f064ff8c21e5661d29466aad6"
+  },
+  "outputs": [
+    "q1_geometry.pdf",
+    "q1_geometry.png",
+    "q2_geometry.pdf",
+    "q2_geometry.png",
+    "q3_geometry.pdf",
+    "q3_geometry.png",
+    "q4_geometry.pdf",
+    "q4_geometry.png"
+  ],
+  "format": "vector PDF and 300 dpi PNG",
+  "q1_cases": [
+    "orthogonal",
+    "equilateral",
+    "extra_observation"
+  ],
+  "q2_second_point_m": [
+    840,
+    550
+  ],
+  "q4_station_count": 21,
+  "q4_feedback_panels": "x/y scales differ to show the narrow sector and probe offset; axes carry actual meters",
+  "confirmation": "免确认（用户明确指定main.tex图形风格并授权合理配图）"
+}
