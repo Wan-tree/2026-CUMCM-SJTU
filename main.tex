@@ -3,7 +3,7 @@
 % 编译：XeLaTeX / latexmk
 % ------------------------------------------------------------
 % 1. 比赛写作主要修改本 main.tex；
-% 2. 图片全部放 figs/；源码和支撑材料放 support/；
+% 2. 正式图件、源码与支撑材料集中放 support/；
 % 4. 正式提交前运行：python tools/preflight.py
 % ============================================================
 
@@ -367,7 +367,7 @@ $(0,-500,90^\circ)$后，交集缩小为5个顶点的多边形，
 \end{table}
 \begin{figure}[!htbp]
 \centering
-\includegraphics[width=0.96\textwidth]{figs/q1_geometry_refined.pdf}
+\includegraphics[width=0.96\textwidth]{support/figures/q1_geometry.pdf}
 \caption{三组合法观测的测点布局与定位区域}
 \label{fig:q1-geometry}
 \end{figure}
@@ -504,7 +504,7 @@ $(0,-500,90^\circ)$后，交集缩小为5个顶点的多边形，
 
 \begin{figure}[!htbp]
  \centering
- \includegraphics[width=0.96\linewidth]{figs/q2r_second_point.pdf}
+ \includegraphics[width=0.96\linewidth]{support/figures/q2_second_point.pdf}
  \caption{保证接收候选域与第二检测点的最坏直径比较}
  \label{fig:q2-design}
 \end{figure}
@@ -582,7 +582,7 @@ $(0,-500,90^\circ)$后，交集缩小为5个顶点的多边形，
     width=0.96\linewidth,
     height=0.48\textheight,
     keepaspectratio
-  ]{figs/q3r_01_observation_compact.pdf}
+  ]{support/figures/q3_observation.pdf}
   \caption{正负观测的联合裁切与保守外包示意}
   \label{fig:q3r-q1}
 \end{figure}
@@ -630,7 +630,7 @@ $(0,-500,90^\circ)$后，交集缩小为5个顶点的多边形，
     width=0.96\linewidth,
     height=0.42\textheight,
     keepaspectratio
-  ]{figs/q3r_02_discovery_landscape.pdf}
+  ]{support/figures/q3_discovery.pdf}
   \caption{七责任区自由停靠与频道存在性判定树}
   \label{fig:q3r-discovery}
 \end{figure}
@@ -702,7 +702,7 @@ $(0,-500,90^\circ)$后，交集缩小为5个顶点的多边形，
     width=0.96\linewidth,
     height=0.42\textheight,
     keepaspectratio
-  ]{figs/q3r_03_task_cost_landscape.pdf}
+  ]{support/figures/q3_task_cost.pdf}
   \caption{从可行域积分节点到带权任务转场费用}
   \label{fig:q3r-task-cost}
 \end{figure}
@@ -837,7 +837,7 @@ $(0,-500,90^\circ)$后，交集缩小为5个顶点的多边形，
     width=0.96\linewidth,
     height=0.42\textheight,
     keepaspectratio
-  ]{figs/q3r_04_candidates_landscape_compact.pdf}
+  ]{support/figures/q3_candidates.pdf}
   \caption{主动测点构造及其接收与费用筛选}
   \label{fig:q3r-candidates}
 \end{figure}
@@ -854,7 +854,7 @@ $(0,-500,90^\circ)$后，交集缩小为5个顶点的多边形，
     width=0.96\linewidth,
     height=0.42\textheight,
     keepaspectratio
-  ]{figs/q3r_05_local_flow_landscape.pdf}
+  ]{support/figures/q3_local_flow.pdf}
   \caption{完整光学覆盖、主动测向与圆心后备的源内决策流程}
   \label{fig:q3r-local-flow}
 \end{figure}
@@ -915,7 +915,7 @@ $(0,-500,90^\circ)$后，交集缩小为5个顶点的多边形，
     width=0.96\linewidth,
     height=0.42\textheight,
     keepaspectratio
-  ]{figs/q3r_06_global_flow_matched.pdf}
+  ]{support/figures/q3_global_flow.pdf}
   \caption{原点扫描、联合任务调度与信息更新的全局闭环}
   \label{fig:q3r-global-flow}
 \end{figure}
@@ -952,7 +952,7 @@ $(0,-500,90^\circ)$后，交集缩小为5个顶点的多边形，
 
 \begin{figure}[htbp]
   \centering
-  \includegraphics[width=0.96\linewidth]{figs/q4r_01_architecture.pdf}
+  \includegraphics[width=0.96\linewidth]{support/figures/q4_architecture.pdf}
   \caption{问题三与问题四的模型结构对应}
   \label{fig:q4r-architecture}
 \end{figure}
@@ -1001,7 +1001,7 @@ $(0,-500,90^\circ)$后，交集缩小为5个顶点的多边形，
 
 \begin{figure}[htbp]
   \centering
-  \includegraphics[width=0.96\linewidth]{figs/q4r_02_discovery.pdf}
+  \includegraphics[width=0.96\linewidth]{support/figures/q4_discovery.pdf}
   \caption{21站发现布局及一个矩形单元的全朝向覆盖见证}
   \label{fig:q4r-discovery}
 \end{figure}
@@ -1040,7 +1040,7 @@ $(0,-500,90^\circ)$后，交集缩小为5个顶点的多边形，
 
 \begin{figure}[htbp]
   \centering
-  \includegraphics[width=0.96\linewidth]{figs/q4r_03_pair_contraction.pdf}
+  \includegraphics[width=0.96\linewidth]{support/figures/q4_contraction.pdf}
   \caption{认证测向对的构造与双负反馈下的距离收缩}
   \label{fig:q4r-pair}
 \end{figure}
@@ -1132,7 +1132,7 @@ $(0,-500,90^\circ)$后，交集缩小为5个顶点的多边形，
 
 \begin{figure}[htbp]
   \centering
-  \includegraphics[width=0.96\linewidth]{figs/q4r_04_service_flow.pdf}
+  \includegraphics[width=0.96\linewidth]{support/figures/q4_service_flow.pdf}
   \caption{一次源服务中的局部决策顺序}
   \label{fig:q4r-service}
 \end{figure}
@@ -1278,153 +1278,130 @@ OpenAI. Codex（本轮系统标识为GPT-6）[CP]. 2026-09-13. 用于模型与�
 \end{thebibliography}
 
 \CumcmAppendix
-\section{支撑材料与复算说明}
-文件路径均相对于本项目根目录。几何计算只使用题设参数和构造算例；控制程序通过接口读取真实反馈，不读取隐藏源位置。问题一、二分别运行\texttt{python -B ai\_version/question1.py}与\texttt{python -B ai\_version/question2.py}。问题三、四分别以\texttt{run\_q3.py}和\texttt{run\_q4.py}为入口，通过命令行参数传入队号，运行方法见各程序目录的\texttt{README.md}。以下列出本论文使用的计算与结果文件，不包括模板中的回归演示程序。
+\section{支撑材料与运行说明}\label{app:support}
 
-\begin{longtable}{p{0.76\linewidth}p{0.17\linewidth}}
-\caption{实际使用的计算与结果文件}\label{tab:support-files}\\
-\toprule 文件路径 & 用途\\\midrule\endfirsthead
-\toprule 文件路径 & 用途\\\midrule\endhead
-\bottomrule\endlastfoot
-\path{ai_version/question1.py} & 几何计算\\
-\path{ai_version/question2.py} & 几何计算\\
-\texttt{\detokenize{B题/第三问程序/q3_active_measure.py}} & 全向源控制\\
-\texttt{\detokenize{B题/第三问程序/q3_clear_cover.py}} & 全向源控制\\
-\texttt{\detokenize{B题/第三问程序/q3_client.py}} & 全向源控制\\
-\texttt{\detokenize{B题/第三问程序/q3_controller.py}} & 全向源控制\\
-\texttt{\detokenize{B题/第三问程序/q3_cost_to_clear.py}} & 全向源控制\\
-\texttt{\detokenize{B题/第三问程序/q3_discovery_regions.py}} & 全向源控制\\
-\texttt{\detokenize{B题/第三问程序/q3_geometry.py}} & 全向源控制\\
-\texttt{\detokenize{B题/第三问程序/q3_performance.py}} & 全向源控制\\
-\texttt{\detokenize{B题/第三问程序/q3_range_posterior.py}} & 全向源控制\\
-\texttt{\detokenize{B题/第三问程序/q3_region_policy.py}} & 全向源控制\\
-\texttt{\detokenize{B题/第三问程序/q3_route_scenarios.py}} & 全向源控制\\
-\texttt{\detokenize{B题/第三问程序/q3_shrink.py}} & 全向源控制\\
-\texttt{\detokenize{B题/第三问程序/q3_state.py}} & 全向源控制\\
-\texttt{\detokenize{B题/第三问程序/run_q3.py}} & 全向源控制\\
-\texttt{\detokenize{B题/第四问程序/q4_clear_cover.py}} & 混合源控制\\
-\texttt{\detokenize{B题/第四问程序/q4_client.py}} & 混合源控制\\
-\texttt{\detokenize{B题/第四问程序/q4_controller.py}} & 混合源控制\\
-\texttt{\detokenize{B题/第四问程序/q4_discovery_cover.py}} & 混合源控制\\
-\texttt{\detokenize{B题/第四问程序/q4_geometry.py}} & 混合源控制\\
-\texttt{\detokenize{B题/第四问程序/q4_joint_schedule.py}} & 混合源控制\\
-\texttt{\detokenize{B题/第四问程序/q4_probe_planner.py}} & 混合源控制\\
-\texttt{\detokenize{B题/第四问程序/q4_research.py}} & 混合源控制\\
-\texttt{\detokenize{B题/第四问程序/q4_route.py}} & 混合源控制\\
-\texttt{\detokenize{B题/第四问程序/q4_shrink.py}} & 混合源控制\\
-\texttt{\detokenize{B题/第四问程序/q4_single_voi.py}} & 混合源控制\\
-\texttt{\detokenize{B题/第四问程序/q4_state.py}} & 混合源控制\\
-\texttt{\detokenize{B题/第四问程序/q4_v5_base.py}} & 混合源控制\\
-\texttt{\detokenize{B题/第四问程序/run_q4.py}} & 混合源控制\\
-\path{ai_version/q4_evaluate.py} & 本地检验与结果汇总\\
-\path{ai_version/q4_geometry_calculations.py} & 本地检验与结果汇总\\
-\path{ai_version/recalculate_paper.py} & 本地检验与结果汇总\\
-\path{ai_version/validation/q4_support/evaluate_q4.py} & 本地检验与结果汇总\\
-\path{ai_version/validation/q4_support/fixture_snapshot/local_environment.py} & 本地检验与结果汇总\\
-\path{ai_version/validation/q4_support/fixture_snapshot/local_http_mock.py} & 本地检验与结果汇总\\
-\path{ai_version/question1.json} & 问题一结果\\
-\path{ai_version/question2_results.json} & 问题二结果\\
-\path{ai_version/question2_grid.json} & 候选点结果\\
-\path{ai_version/q3_results.json} & 历史本地数据\\
-\path{ai_version/q4_results.json} & 混合源本地数据\\
-\path{ai_version/q4_geometry_results.json} & 混合源几何复核\\
-\path{ai_version/paper_computations.json} & 统计复算结果\\
-\texttt{\detokenize{B题/第三问程序/config.json}} & 全向源参数\\
-\texttt{\detokenize{B题/第四问程序/config.json}} & 混合源参数\\
-\texttt{\detokenize{B题/第三问程序/README.md}} & 全向源运行说明\\
-\texttt{\detokenize{B题/第四问程序/README.md}} & 混合源运行说明\\
-\path{support/result/formal_results.csv} & 六次正式统计\\
-\texttt{\detokenize{support/AI工具使用详情.pdf}} & AI使用说明\\
-\end{longtable}
-正式行为日志保持模拟器导出的文件名及文件内容，保存位置如下。
-\begin{itemize}
-\item \path{support/result/formal_logs/formal-p3-1-5EQN-D2F3-G847-BT2M.jlog}
-\item \path{support/result/formal_logs/formal-p3-2-VGBG-WSDC-WEZ6-KED4.jlog}
-\item \path{support/result/formal_logs/formal-p3-3-2TCY-RYC6-BM7N-DHB2.jlog}
-\item \path{support/result/formal_logs/formal-p4-1-3J83-7F9E-KNGB-UENE.jlog}
-\item \path{support/result/formal_logs/formal-p4-2-9TET-SQQC-EMVK-DC7T.jlog}
-\item \path{support/result/formal_logs/formal-p4-3-DJ2E-AW9C-YE8J-GWJ3.jlog}
+\noindent\textbf{说明文件}
+\begin{itemize}[nosep,leftmargin=1.5em]
+\SupportFile{AI工具使用详情.pdf}{工具使用及采纳核验说明}
+\SupportFile{README.md}{环境、输入与复算方法}
 \end{itemize}
-正式统计仅整理案例编码和计时字段；未对加密行为日志作修改。既有本地混合源记录可用\texttt{ai\_version/recalculate\_paper.py}复算，本次编写不重新执行正式测试。该汇总程序还读取已有全向源记录，但本文未用它替代正式统计。控制与几何程序采用Python标准库，运行需要Python 3.10或更高版本。
 
-\section{几何计算程序}
-\subsection{\texttt{question1.py}}
-\lstinputlisting[language=Python]{ai_version/question1.py}
-\subsection{\texttt{question2.py}}
-\lstinputlisting[language=Python]{ai_version/question2.py}
+\noindent\textbf{计算与控制程序}
+\begin{itemize}[nosep,leftmargin=1.5em]
+\SupportFile{code/client.py}{串行通信、响应验证与幂等重试}
+\SupportFile{code/q1.py}{测向交会、直径与覆盖判定}
+\SupportFile{code/q2.py}{保证接收选点与最坏后验直径计算}
+\SupportFile{code/q3/__init__.py}{问题3：程序包入口}
+\SupportFile{code/q3/controller.py}{问题3：反馈驱动控制闭环}
+\SupportFile{code/q3/coverage.py}{问题3：发现与清除的完整覆盖}
+\SupportFile{code/q3/geometry.py}{问题3：基础几何}
+\SupportFile{code/q3/planning.py}{问题3：任务路线与探测评分}
+\SupportFile{code/q3/state.py}{问题3：相容状态与收缩证书}
+\SupportFile{code/q4/__init__.py}{问题4：程序包入口}
+\SupportFile{code/q4/controller.py}{问题4：反馈驱动控制闭环}
+\SupportFile{code/q4/coverage.py}{问题4：发现与清除的完整覆盖}
+\SupportFile{code/q4/geometry.py}{问题4：基础几何}
+\SupportFile{code/q4/planning.py}{问题4：任务路线与探测评分}
+\SupportFile{code/q4/state.py}{问题4：相容状态与收缩证书}
+\SupportFile{code/run.py}{四问统一入口与逐动作计费检查}
+\SupportFile{code/validation/environment.py}{自建场景与内存协议接口}
+\SupportFile{code/validation/evaluate.py}{离线运行、计费与几何证书审计}
+\SupportFile{code/validation/geometry.py}{问题四覆盖、收缩与界的独立复算}
+\SupportFile{code/validation/summary.py}{历史和正式结果的统计复算}
+\end{itemize}
 
-\section{全向源控制程序}
-\subsection{\texttt{q3\_active\_measure.py}}
-\lstinputlisting[language=Python]{B题/第三问程序/q3_active_measure.py}
-\subsection{\texttt{q3\_clear\_cover.py}}
-\lstinputlisting[language=Python]{B题/第三问程序/q3_clear_cover.py}
-\subsection{\texttt{q3\_client.py}}
-\lstinputlisting[language=Python]{B题/第三问程序/q3_client.py}
-\subsection{\texttt{q3\_controller.py}}
-\lstinputlisting[language=Python]{B题/第三问程序/q3_controller.py}
-\subsection{\texttt{q3\_cost\_to\_clear.py}}
-\lstinputlisting[language=Python]{B题/第三问程序/q3_cost_to_clear.py}
-\subsection{\texttt{q3\_discovery\_regions.py}}
-\lstinputlisting[language=Python]{B题/第三问程序/q3_discovery_regions.py}
-\subsection{\texttt{q3\_geometry.py}}
-\lstinputlisting[language=Python]{B题/第三问程序/q3_geometry.py}
-\subsection{\texttt{q3\_performance.py}}
-\lstinputlisting[language=Python]{B题/第三问程序/q3_performance.py}
-\subsection{\texttt{q3\_range\_posterior.py}}
-\lstinputlisting[language=Python]{B题/第三问程序/q3_range_posterior.py}
-\subsection{\texttt{q3\_region\_policy.py}}
-\lstinputlisting[language=Python]{B题/第三问程序/q3_region_policy.py}
-\subsection{\texttt{q3\_route\_scenarios.py}}
-\lstinputlisting[language=Python]{B题/第三问程序/q3_route_scenarios.py}
-\subsection{\texttt{q3\_shrink.py}}
-\lstinputlisting[language=Python]{B题/第三问程序/q3_shrink.py}
-\subsection{\texttt{q3\_state.py}}
-\lstinputlisting[language=Python]{B题/第三问程序/q3_state.py}
-\subsection{\texttt{run\_q3.py}}
-\lstinputlisting[language=Python]{B题/第三问程序/run_q3.py}
+\noindent\textbf{逐例数据}
+\begin{itemize}[nosep,leftmargin=1.5em]
+\SupportFile{data/q3_cases.json}{问题三历史本地逐例数据}
+\SupportFile{data/q4_cases.json}{问题四历史本地逐例数据}
+\end{itemize}
 
-\section{混合源控制程序}
-\subsection{\texttt{q4\_clear\_cover.py}}
-\lstinputlisting[language=Python]{B题/第四问程序/q4_clear_cover.py}
-\subsection{\texttt{q4\_client.py}}
-\lstinputlisting[language=Python]{B题/第四问程序/q4_client.py}
-\subsection{\texttt{q4\_controller.py}}
-\lstinputlisting[language=Python]{B题/第四问程序/q4_controller.py}
-\subsection{\texttt{q4\_discovery\_cover.py}}
-\lstinputlisting[language=Python]{B题/第四问程序/q4_discovery_cover.py}
-\subsection{\texttt{q4\_geometry.py}}
-\lstinputlisting[language=Python]{B题/第四问程序/q4_geometry.py}
-\subsection{\texttt{q4\_joint\_schedule.py}}
-\lstinputlisting[language=Python]{B题/第四问程序/q4_joint_schedule.py}
-\subsection{\texttt{q4\_probe\_planner.py}}
-\lstinputlisting[language=Python]{B题/第四问程序/q4_probe_planner.py}
-\subsection{\texttt{q4\_research.py}}
-\lstinputlisting[language=Python]{B题/第四问程序/q4_research.py}
-\subsection{\texttt{q4\_route.py}}
-\lstinputlisting[language=Python]{B题/第四问程序/q4_route.py}
-\subsection{\texttt{q4\_shrink.py}}
-\lstinputlisting[language=Python]{B题/第四问程序/q4_shrink.py}
-\subsection{\texttt{q4\_single\_voi.py}}
-\lstinputlisting[language=Python]{B题/第四问程序/q4_single_voi.py}
-\subsection{\texttt{q4\_state.py}}
-\lstinputlisting[language=Python]{B题/第四问程序/q4_state.py}
-\subsection{\texttt{q4\_v5\_base.py}}
-\lstinputlisting[language=Python]{B题/第四问程序/q4_v5_base.py}
-\subsection{\texttt{run\_q4.py}}
-\lstinputlisting[language=Python]{B题/第四问程序/run_q4.py}
+\noindent\textbf{计算结果与正式证据}
+\begin{itemize}[nosep,leftmargin=1.5em]
+\SupportFile{results/formal_logs/formal-p3-1-5EQN-D2F3-G847-BT2M.jlog}{官方加密行为文件，原名保留}
+\SupportFile{results/formal_logs/formal-p3-2-VGBG-WSDC-WEZ6-KED4.jlog}{官方加密行为文件，原名保留}
+\SupportFile{results/formal_logs/formal-p3-3-2TCY-RYC6-BM7N-DHB2.jlog}{官方加密行为文件，原名保留}
+\SupportFile{results/formal_logs/formal-p4-1-3J83-7F9E-KNGB-UENE.jlog}{官方加密行为文件，原名保留}
+\SupportFile{results/formal_logs/formal-p4-2-9TET-SQQC-EMVK-DC7T.jlog}{官方加密行为文件，原名保留}
+\SupportFile{results/formal_logs/formal-p4-3-DJ2E-AW9C-YE8J-GWJ3.jlog}{官方加密行为文件，原名保留}
+\SupportFile{results/formal_results.csv}{六次正式测试的成绩原始统计}
+\SupportFile{results/q1.json}{问题一构造算例与检验结果}
+\SupportFile{results/q2.json}{问题二选点、误差与边界检验}
+\SupportFile{results/q2_grid.json}{问题二完整候选网格结果}
+\SupportFile{results/q4_geometry.json}{问题四几何证书与费用界复核}
+\SupportFile{results/summary.json}{历史案例与正式成绩统计汇总}
+\end{itemize}
 
-\section{本地检验与结果汇总程序}
-\subsection{\texttt{q4\_evaluate.py}}
-\lstinputlisting[language=Python]{ai_version/q4_evaluate.py}
-\subsection{\texttt{q4\_geometry\_calculations.py}}
-\lstinputlisting[language=Python]{ai_version/q4_geometry_calculations.py}
-\subsection{\texttt{recalculate\_paper.py}}
-\lstinputlisting[language=Python]{ai_version/recalculate_paper.py}
-\subsection{\texttt{evaluate\_q4.py}}
-\lstinputlisting[language=Python]{ai_version/validation/q4_support/evaluate_q4.py}
-\subsection{\texttt{local\_environment.py}}
-\lstinputlisting[language=Python]{ai_version/validation/q4_support/fixture_snapshot/local_environment.py}
-\subsection{\texttt{local\_http\_mock.py}}
-\lstinputlisting[language=Python]{ai_version/validation/q4_support/fixture_snapshot/local_http_mock.py}
+\noindent\textbf{正文图件}
+\begin{itemize}[nosep,leftmargin=1.5em]
+\SupportFile{figures/q1_geometry.pdf}{问题一交会几何}
+\SupportFile{figures/q2_second_point.pdf}{问题二保证接收选点}
+\SupportFile{figures/q3_candidates.pdf}{问题三主动测点}
+\SupportFile{figures/q3_discovery.pdf}{问题三责任区发现}
+\SupportFile{figures/q3_global_flow.pdf}{问题三全局闭环}
+\SupportFile{figures/q3_local_flow.pdf}{问题三源内决策}
+\SupportFile{figures/q3_observation.pdf}{问题三观测更新}
+\SupportFile{figures/q3_task_cost.pdf}{问题三任务费用}
+\SupportFile{figures/q4_architecture.pdf}{问题四整体结构}
+\SupportFile{figures/q4_contraction.pdf}{问题四成对收缩}
+\SupportFile{figures/q4_discovery.pdf}{问题四发现覆盖}
+\SupportFile{figures/q4_service_flow.pdf}{问题四服务流程}
+\end{itemize}
+
+\section{完整源程序}\label{app:source}
+
+\subsection{统一入口与串行通信}
+\subsubsection{\texttt{\detokenize{code/run.py}}}
+\lstinputlisting[language=Python]{support/code/run.py}
+\subsubsection{\texttt{\detokenize{code/client.py}}}
+\lstinputlisting[language=Python]{support/code/client.py}
+
+\subsection{问题一、二几何计算}
+\subsubsection{\texttt{\detokenize{code/q1.py}}}
+\lstinputlisting[language=Python]{support/code/q1.py}
+\subsubsection{\texttt{\detokenize{code/q2.py}}}
+\lstinputlisting[language=Python]{support/code/q2.py}
+
+\noindent\begin{minipage}{\linewidth}
+\subsection{问题3控制程序}
+\subsubsection{\texttt{\detokenize{code/q3/__init__.py}}}
+\lstinputlisting[language=Python]{support/code/q3/__init__.py}
+\end{minipage}
+\subsubsection{\texttt{\detokenize{code/q3/geometry.py}}}
+\lstinputlisting[language=Python]{support/code/q3/geometry.py}
+\subsubsection{\texttt{\detokenize{code/q3/state.py}}}
+\lstinputlisting[language=Python]{support/code/q3/state.py}
+\subsubsection{\texttt{\detokenize{code/q3/coverage.py}}}
+\lstinputlisting[language=Python]{support/code/q3/coverage.py}
+\subsubsection{\texttt{\detokenize{code/q3/planning.py}}}
+\lstinputlisting[language=Python]{support/code/q3/planning.py}
+\subsubsection{\texttt{\detokenize{code/q3/controller.py}}}
+\lstinputlisting[language=Python]{support/code/q3/controller.py}
+
+\noindent\begin{minipage}{\linewidth}
+\subsection{问题4控制程序}
+\subsubsection{\texttt{\detokenize{code/q4/__init__.py}}}
+\lstinputlisting[language=Python]{support/code/q4/__init__.py}
+\end{minipage}
+\subsubsection{\texttt{\detokenize{code/q4/geometry.py}}}
+\lstinputlisting[language=Python]{support/code/q4/geometry.py}
+\subsubsection{\texttt{\detokenize{code/q4/state.py}}}
+\lstinputlisting[language=Python]{support/code/q4/state.py}
+\subsubsection{\texttt{\detokenize{code/q4/coverage.py}}}
+\lstinputlisting[language=Python]{support/code/q4/coverage.py}
+\subsubsection{\texttt{\detokenize{code/q4/planning.py}}}
+\lstinputlisting[language=Python]{support/code/q4/planning.py}
+\subsubsection{\texttt{\detokenize{code/q4/controller.py}}}
+\lstinputlisting[language=Python]{support/code/q4/controller.py}
+
+\subsection{离线验证与统计复算}
+\subsubsection{\texttt{\detokenize{code/validation/environment.py}}}
+\lstinputlisting[language=Python]{support/code/validation/environment.py}
+\subsubsection{\texttt{\detokenize{code/validation/evaluate.py}}}
+\lstinputlisting[language=Python]{support/code/validation/evaluate.py}
+\subsubsection{\texttt{\detokenize{code/validation/geometry.py}}}
+\lstinputlisting[language=Python]{support/code/validation/geometry.py}
+\subsubsection{\texttt{\detokenize{code/validation/summary.py}}}
+\lstinputlisting[language=Python]{support/code/validation/summary.py}
 
 \end{document}

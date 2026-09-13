@@ -187,15 +187,10 @@ def main() -> int:
     if listing_not_listed:
         errors.append("论文附录排入了源文件，但支撑材料列表未列出：" + ", ".join(listing_not_listed))
 
-    # Detect real files in data/result that were forgotten in the file list.
-    ignored_names = {"README.md", ".gitkeep"}
-    for folder in (SUPPORT / "data", SUPPORT / "result"):
-        if folder.exists():
-            for p in folder.rglob("*"):
-                if p.is_file() and p.name not in ignored_names:
-                    rel = p.relative_to(SUPPORT).as_posix()
-                    if rel not in listed_set:
-                        warnings.append(f"{rel} 存在但未列入附录支撑材料文件列表；若实际用于论文，应列入并提交。")
+    # support/ is the submission itself, so the appendix must list every file.
+    actual_set = {p.relative_to(SUPPORT).as_posix() for p in SUPPORT.rglob("*") if p.is_file()}
+    if actual_set - listed_set:
+        errors.append("support/ 中有文件未列入附录：" + ", ".join(sorted(actual_set - listed_set)))
 
     # 6) Python syntax check without producing .pyc files.
     for p in actual_paths:
